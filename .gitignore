@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Notas privadas e imagens não usadas
+JOel site.md
+src/assets/images/
+.claude/

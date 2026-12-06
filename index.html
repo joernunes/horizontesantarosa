@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizonte Santa Rosa | Guest House · Ilha do Príncipe</title>
+    <meta name="description" content="Guest house na Ilha do Príncipe · Guest house on Príncipe Island · Maison d’hôtes sur l’île de Príncipe." />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="pt" href="__SITE_URL__/pt/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/" />
+    <link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <script>
+      // Alternativa quando o servidor não faz o redirecionamento (ver functions/index.ts).
+      (function () {
+        var langs = ['pt', 'en', 'fr'];
+        var saved = null;
+        try { saved = localStorage.getItem('hsr_lang'); } catch (e) {}
+        var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+        var lang = langs.indexOf(saved) > -1 ? saved : (langs.indexOf(nav) > -1 ? nav : 'pt');
+        location.replace('/' + lang + '/' + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=/pt/" /></noscript>
+  </head>
+  <body>
+    <main style="max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
+      <h1>Horizonte Santa Rosa</h1>
+      <p>Guest house na Ilha do Príncipe · Guest house on Príncipe Island · Maison d’hôtes sur l’île de Príncipe</p>
+      <p><a href="/pt/">Português</a> · <a href="/en/">English</a> · <a href="/fr/">Français</a></p>
+    </main>
+  </body>
+</html>

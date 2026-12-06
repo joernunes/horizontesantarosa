@@ -1,0 +1,65 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+import {defineConfig, type Plugin} from 'vite';
+
+const SITE_URL = (process.env.SITE_URL || 'https://horizontesantarosa.com').replace(/\/$/, '');
+
+// Substitui __SITE_URL__ nos HTML e gera sitemap.xml + robots.txt.
+// Para o domínio final: SITE_URL=https://dominio.com npm run build
+function seoFiles(): Plugin {
+  return {
+    name: 'seo-files',
+    transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', SITE_URL),
+    generateBundle() {
+      const today = new Date().toISOString().slice(0, 10);
+      const alt = (l: string) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/"/>`;
+      const url = (l: string) =>
+        `<url><loc>${SITE_URL}/${l}/</loc><lastmod>${today}</lastmod>${alt('pt')}${alt('en')}${alt('fr')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/></url>`;
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${url('pt')}${url('en')}${url('fr')}</urlset>
+`,
+      });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`,
+      });
+    },
+  };
+}
+
+export default defineConfig(() => {
+  return {
+    plugins: [react(), tailwindcss(), seoFiles()],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          pt: path.resolve(__dirname, 'pt/index.html'),
+          en: path.resolve(__dirname, 'en/index.html'),
+          fr: path.resolve(__dirname, 'fr/index.html'),
+        },
+      },
+    },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
+});

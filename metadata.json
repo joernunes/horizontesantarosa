@@ -1,0 +1,6 @@
+{
+  "name": "Horizonte Santa Rosa",
+  "description": "Guest House & Rural Tourism Experience. Uma estadia simples, tranquila e próxima da natureza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
