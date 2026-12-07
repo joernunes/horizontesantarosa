@@ -2,7 +2,7 @@
  * Número oficial de WhatsApp da guest house: só dígitos, com indicativo (ex.: '2390000000').
  * NUNCA inventar. Enquanto estiver vazio, todas as ações externas ficam desativadas.
  */
-export const WHATSAPP_NUMBER = '';
+export const WHATSAPP_NUMBER = '212669668001'; // +212 669 668 001, indicado pelo cliente
 
 const TEST_KEY = 'hsr_test_whatsapp';
 

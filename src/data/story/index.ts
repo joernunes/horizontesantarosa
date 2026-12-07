@@ -1,13 +1,13 @@
-import {placeholderImage} from '../images';
+import {placeholderImage, REAL_IMAGES} from '../images';
 
 /**
  * Página "A nossa história": só imagens provisórias e a estrutura. Texto factual (origem, anfitrião,
  * missão, filosofia, ligação local) em locales/<lang>/content.ts → content.story. NÃO inventar histórias.
  */
 export const STORY_IMAGES = {
-  hero: placeholderImage('landscape'),
+  hero: REAL_IMAGES.exterior,
   origin: placeholderImage('portrait'),
-  island: placeholderImage('landscape'),
+  island: REAL_IMAGES.panorama,
   approach: placeholderImage('portrait'),
 };
 

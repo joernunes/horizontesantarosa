@@ -63,20 +63,24 @@ export function SelectField({label, required, error, children, ...rest}: {label:
   );
 }
 
-export function CheckboxGroup({legend, options, value, onChange}: {legend: string; options: {id: string; label: string}[]; value: string[]; onChange: (next: string[]) => void}) {
+export function CheckboxGroup({legend, options, value, onChange}: {legend: string; options: {id: string; label: string; locked?: boolean; note?: string}[]; value: string[]; onChange: (next: string[]) => void}) {
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium text-ink">{legend}</legend>
       <div className="space-y-1">
         {options.map((o) => (
-          <label key={o.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-base">
+          <label key={o.id} className={`flex min-h-11 items-center gap-3 text-base ${o.locked ? 'cursor-default text-muted' : 'cursor-pointer'}`}>
             <input
               type="checkbox"
-              className="h-5 w-5 accent-[#294d3c]"
-              checked={value.includes(o.id)}
+              className="h-5 w-5 shrink-0 accent-[#294d3c]"
+              checked={o.locked ? true : value.includes(o.id)}
+              disabled={o.locked}
               onChange={(e) => onChange(e.target.checked ? [...value, o.id] : value.filter((v) => v !== o.id))}
             />
-            {o.label}
+            <span>
+              {o.label}
+              {o.note ? <span className="ml-2 text-xs font-medium uppercase tracking-wide text-forest">{o.note}</span> : null}
+            </span>
           </label>
         ))}
       </div>

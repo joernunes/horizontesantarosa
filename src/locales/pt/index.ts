@@ -143,6 +143,7 @@ export const pt: Dictionary = {
       checkIn: 'Data de entrada',
       checkOut: 'Data de saída',
       guests: 'Número de hóspedes',
+      includedInRoom: 'Incluído neste quarto',
       services: 'Serviços adicionais',
       name: 'Nome do hóspede',
       country: 'País de residência',

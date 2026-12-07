@@ -29,6 +29,13 @@ export function BookingPage() {
     setStatus('idle');
     setForm((f) => ({...f, [k]: v}));
   };
+  // Serviços já incluídos no quarto escolhido: aparecem marcados e bloqueados, e nunca como serviço adicional.
+  const includedIds: ServiceId[] = getRoomById(form.room)?.includedServices.value ?? [];
+  const onRoomChange = (room: string) => {
+    const inc = getRoomById(room)?.includedServices.value ?? [];
+    setStatus('idle');
+    setForm((f) => ({...f, room, services: f.services.filter((s) => !inc.includes(s))}));
+  };
 
   const configured = isWhatsAppConfigured();
   const today = todayISO();
@@ -61,7 +68,7 @@ export function BookingPage() {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <form onSubmit={onSubmit} noValidate aria-label={b.title} className="space-y-1">
-          <SelectField label={b.fields.room} required value={form.room} onChange={(e) => set('room', e.target.value)} onBlur={touch('room')} error={show('room')} name="room">
+          <SelectField label={b.fields.room} required value={form.room} onChange={(e) => onRoomChange(e.target.value)} onBlur={touch('room')} error={show('room')} name="room">
             <option value="">{b.fields.roomPlaceholder}</option>
             {roomOptions().map((id) => (
               <option key={id} value={id}>
@@ -79,7 +86,10 @@ export function BookingPage() {
 
           <CheckboxGroup
             legend={b.fields.services}
-            options={serviceOptions().map((id) => ({id, label: t.services[id].name}))}
+            options={serviceOptions().map((id) => {
+              const locked = includedIds.includes(id);
+              return {id, label: t.services[id].name, locked, note: locked ? b.fields.includedInRoom : undefined};
+            })}
             value={form.services}
             onChange={(next) => set('services', next as ServiceId[])}
           />

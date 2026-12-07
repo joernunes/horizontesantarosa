@@ -109,8 +109,8 @@ export function PropertyExperience() {
             <ContentSlot value={s.body} className="text-lg" label={s.title} />
           </SectionHeading>
           <div className="mt-8 grid grid-cols-2 gap-4">
-            <Picture image={PROPERTY_IMAGES.intro} ratio="aspect-square" label={`D1 · ${ph}`} />
-            <Picture image={PROPERTY_IMAGES.location} ratio="aspect-square" label={`A2 · ${ph}`} />
+            <Picture image={PROPERTY_IMAGES.detail} ratio="aspect-square" label={`D1 · ${ph}`} />
+            <Picture image={PROPERTY_IMAGES.moment} ratio="aspect-square" label={`A2 · ${ph}`} />
           </div>
           <div className="mt-8">
             <Button to={href({name: 'story'})} variant="secondary">

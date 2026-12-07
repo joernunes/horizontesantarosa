@@ -50,7 +50,7 @@ export function messageFor(f: Partial<BookingForm>, t: Dictionary): string {
     checkIn: f.checkIn,
     checkOut: f.checkOut,
     guests: f.guests?.trim(),
-    services: f.services?.map((s) => t.services[s].name),
+    services: f.services?.filter((s) => !(getRoomById(f.room ?? '')?.includedServices.value ?? []).includes(s)).map((s) => t.services[s].name),
   });
 }
 

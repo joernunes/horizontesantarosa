@@ -145,6 +145,7 @@ export const en = {
       checkIn: 'Check-in date',
       checkOut: 'Check-out date',
       guests: 'Number of guests',
+      includedInRoom: 'Included in this room',
       services: 'Additional services',
       name: 'Guest name',
       country: 'Country of residence',
