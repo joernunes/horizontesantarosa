@@ -30,8 +30,14 @@ export function buildWhatsAppUrl(number: string, message: string): string {
 
 export interface EnquiryLabels {
   greeting: string;
+  general: string;
   about: string;
   thanks: string;
+}
+
+/** Mensagem curta para quem só clicou no botão (sem formulário): nunca leva campos em branco. */
+export function buildGeneralMessage(l: EnquiryLabels): string {
+  return [l.greeting, l.general, '', l.thanks].join('\n');
 }
 
 /** Pedido de informação contextual (serviço, experiência, chegada…), sem dados de reserva. */

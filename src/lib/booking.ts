@@ -1,6 +1,6 @@
 import {SERVICES, type ServiceId} from '../data/services';
 import {ROOMS, getRoomById} from '../data/accommodation/rooms';
-import {buildBookingMessage, buildEnquiryMessage, buildWhatsAppUrl, getWhatsAppNumber} from '../config/booking';
+import {buildBookingMessage, buildEnquiryMessage, buildGeneralMessage, buildWhatsAppUrl, getWhatsAppNumber} from '../config/booking';
 import type {Dictionary} from '../locales/en';
 
 export interface BookingForm {
@@ -58,6 +58,12 @@ export function messageFor(f: Partial<BookingForm>, t: Dictionary): string {
 export function enquiryUrlFor(topic: string, t: Dictionary): string | null {
   const number = getWhatsAppNumber();
   return number ? buildWhatsAppUrl(number, buildEnquiryMessage(t.enquiry, topic)) : null;
+}
+
+/** URL de contacto geral (botão sem formulário): mensagem curta, sem campos vazios. */
+export function generalUrlFor(t: Dictionary): string | null {
+  const number = getWhatsAppNumber();
+  return number ? buildWhatsAppUrl(number, buildGeneralMessage(t.enquiry)) : null;
 }
 
 /** URL do WhatsApp ou null se o número oficial não estiver configurado. */

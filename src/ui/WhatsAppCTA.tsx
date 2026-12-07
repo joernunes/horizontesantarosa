@@ -1,6 +1,6 @@
 import {MessageCircle} from 'lucide-react';
 import {useI18n} from '../lib/i18n';
-import {enquiryUrlFor, whatsAppUrlFor} from '../lib/booking';
+import {enquiryUrlFor, generalUrlFor} from '../lib/booking';
 import type {RoomId} from '../data/accommodation/rooms';
 
 export type CtaVariant = 'header' | 'room' | 'sticky' | 'final' | 'floating' | 'inline';
@@ -23,7 +23,9 @@ const styles: Record<CtaVariant, string> = {
  */
 export function WhatsAppCTA({variant, roomId, topic, label, className = ''}: {variant: CtaVariant; roomId?: RoomId; topic?: string; label?: string; className?: string}) {
   const {t} = useI18n();
-  const url = topic ? enquiryUrlFor(topic, t) : whatsAppUrlFor(roomId ? {room: roomId} : {}, t);
+  // Sem formulário preenchido, o botão abre uma mensagem curta (geral, do quarto ou do tema), nunca um modelo com campos vazios.
+  const subject = topic ?? (roomId ? t.rooms[roomId].name : null);
+  const url = subject ? enquiryUrlFor(subject, t) : generalUrlFor(t);
   const text = label ?? (variant === 'floating' || variant === 'header' ? t.common.cta.enquireShort : t.common.cta.enquire);
   const content = (
     <>

@@ -2,7 +2,7 @@ import type {extra as EnExtra} from '../en/extra';
 
 /** Phase 2 : libellés d'INTERFACE (FR). Même structure que l'EN. */
 export const extra: typeof EnExtra = {
-  enquiry: {greeting: 'Bonjour Horizonte Santa Rosa !', about: 'Je souhaite obtenir plus d’informations sur', thanks: 'Merci !'},
+  enquiry: {greeting: 'Bonjour Horizonte Santa Rosa !', general: 'Je souhaite obtenir des informations sur un séjour chez vous.', about: 'Je souhaite obtenir plus d’informations sur', thanks: 'Merci !'},
   slots: {
     intro: 'Introduction à fournir',
     propertyStory: 'Histoire de la propriété à fournir',

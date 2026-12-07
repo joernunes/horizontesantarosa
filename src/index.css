@@ -18,6 +18,12 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* Telemóvel: tudo um pouco mais compacto (texto, botões e espaços escalam juntos). */
+  @media (max-width: 767px) {
+    html {
+      font-size: 93.75%;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -64,14 +70,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.5rem;
+    min-height: 2.875rem;
+    padding: 0.65rem 1.25rem;
     border: 1px solid transparent;
     border-radius: 2px;
     font-family: var(--font-sans);
     font-weight: 500;
-    font-size: 0.875rem;
-    letter-spacing: 0.06em;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     text-align: center;
     cursor: pointer;
@@ -106,5 +112,25 @@
     background: var(--color-sand);
     border-color: var(--color-sand);
     color: var(--color-muted);
+  }
+}
+
+/* Menu mobile: entrada suave; sem movimento para quem o reduz. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
   }
 }

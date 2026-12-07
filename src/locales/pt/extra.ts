@@ -2,7 +2,7 @@ import type {extra as EnExtra} from '../en/extra';
 
 /** Fase 2: rótulos de INTERFACE (PT). Mesma estrutura do EN. */
 export const extra: typeof EnExtra = {
-  enquiry: {greeting: 'Olá Horizonte Santa Rosa!', about: 'Gostaria de obter mais informações sobre', thanks: 'Obrigado!'},
+  enquiry: {greeting: 'Olá Horizonte Santa Rosa!', general: 'Gostaria de obter informações sobre a estadia.', about: 'Gostaria de obter mais informações sobre', thanks: 'Obrigado!'},
   slots: {
     intro: 'Introdução a fornecer',
     propertyStory: 'História da propriedade a fornecer',

@@ -1,6 +1,6 @@
 /** Fase 2: rótulos de INTERFACE (EN). O conteúdo factual vive em ./content.ts. */
 export const extra = {
-  enquiry: {greeting: 'Hello Horizonte Santa Rosa!', about: 'I would like more information about', thanks: 'Thank you!'},
+  enquiry: {greeting: 'Hello Horizonte Santa Rosa!', general: 'I would like some information about staying with you.', about: 'I would like more information about', thanks: 'Thank you!'},
   slots: {
     intro: 'Introduction to be provided',
     propertyStory: 'Property story to be provided',

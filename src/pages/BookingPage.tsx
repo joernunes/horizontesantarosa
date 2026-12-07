@@ -44,7 +44,11 @@ export function BookingPage() {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    if (Object.keys(errors).length) return;
+    if (Object.keys(errors).length) {
+      // Formulário incompleto: nada é enviado; leva o visitante ao primeiro campo em falta.
+      setTimeout(() => document.querySelector<HTMLElement>('form [aria-invalid="true"]')?.focus(), 0);
+      return;
+    }
     const url = whatsAppUrlFor(form, t);
     if (!url) {
       setStatus('dev'); // sem número oficial: nada é enviado para o exterior
