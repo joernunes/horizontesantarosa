@@ -1,34 +1,52 @@
 <!doctype html>
-<html lang="pt">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Horizonte Santa Rosa | Guest House · Ilha do Príncipe</title>
-    <meta name="description" content="Guest house na Ilha do Príncipe · Guest house on Príncipe Island · Maison d’hôtes sur l’île de Príncipe." />
-    <link rel="canonical" href="__SITE_URL__/" />
-    <link rel="alternate" hreflang="pt" href="__SITE_URL__/pt/" />
-    <link rel="alternate" hreflang="en" href="__SITE_URL__/en/" />
-    <link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/" />
-    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+    <!--seo-start-->
+    <title>Horizonte Santa Rosa | Authentic Island Hospitality</title>
+    <meta name="description" content="Horizonte Santa Rosa: authentic island hospitality on Príncipe Island, São Tomé and Príncipe." />
+    <!--seo-end-->
     <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
+    <meta name="theme-color" content="#294D3C" />
+    <style>
+      /* Ecrã de carregamento (e conteúdo de reserva para motores de busca) até a aplicação arrancar. */
+      body { margin: 0; }
+      #root > main.boot { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #294d3c; color: #f7f5ef; text-align: center; font-family: Georgia, serif; }
+      #root > main.boot > :not(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #root > main.boot h1 { font-size: 1.75rem; font-weight: 500; margin: 0; padding: 0 1rem; }
+    </style>
+    <noscript>
+      <style>
+        #root > main.boot { position: static; display: block; background: #f7f5ef; color: #252b26; text-align: left; max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+        #root > main.boot > :not(h1) { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
+      </style>
+    </noscript>
+    <!--redirect-start-->
     <script>
-      // Alternativa quando o servidor não faz o redirecionamento (ver functions/index.ts).
+      // Só na raiz "/": abre na língua guardada, do navegador ou EN (a função de Pages faz o mesmo no servidor).
       (function () {
-        var langs = ['pt', 'en', 'fr'];
+        if (location.pathname !== '/') return;
+        var langs = ['en', 'pt', 'fr'];
         var saved = null;
         try { saved = localStorage.getItem('hsr_lang'); } catch (e) {}
-        var nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
-        var lang = langs.indexOf(saved) > -1 ? saved : (langs.indexOf(nav) > -1 ? nav : 'pt');
-        location.replace('/' + lang + '/' + location.hash);
+        var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        var lang = langs.indexOf(saved) > -1 ? saved : (langs.indexOf(nav) > -1 ? nav : 'en');
+        location.replace('/' + lang + '/' + location.search + location.hash);
       })();
     </script>
-    <noscript><meta http-equiv="refresh" content="0;url=/pt/" /></noscript>
+    <!--redirect-end-->
   </head>
   <body>
-    <main style="max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
-      <h1>Horizonte Santa Rosa</h1>
-      <p>Guest house na Ilha do Príncipe · Guest house on Príncipe Island · Maison d’hôtes sur l’île de Príncipe</p>
-      <p><a href="/pt/">Português</a> · <a href="/en/">English</a> · <a href="/fr/">Français</a></p>
-    </main>
+    <div id="root">
+      <main class="boot">
+        <h1>Horizonte Santa Rosa</h1>
+        <p>Authentic Island Hospitality · Príncipe Island, São Tomé and Príncipe</p>
+        <nav aria-label="Language">
+          <a href="/en/">English</a> · <a href="/pt/">Português</a> · <a href="/fr/">Français</a>
+        </nav>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

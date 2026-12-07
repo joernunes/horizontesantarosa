@@ -1,6 +1,110 @@
 @import "tailwindcss";
 
+/* Design system: Authentic Tropical Boutique Hospitality */
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-forest: #294d3c;
+  --color-sand: #e8e0cf;
+  --color-ivory: #f7f5ef;
+  --color-earth: #a66f4f;
+  --color-ink: #252b26;
+  --color-muted: #77776e;
+
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-earth);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Rótulo editorial pequeno */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn-primary {
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #1f3c2f;
+  }
+  .btn-secondary {
+    border-color: var(--color-forest);
+    color: var(--color-forest);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .btn-light {
+    background: var(--color-ivory);
+    color: var(--color-forest);
+  }
+  .btn-light:hover {
+    background: #fff;
+  }
+  .btn[aria-disabled='true'],
+  .btn:disabled {
+    cursor: not-allowed;
+    background: var(--color-sand);
+    border-color: var(--color-sand);
+    color: var(--color-muted);
+  }
 }

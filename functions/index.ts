@@ -4,7 +4,7 @@
  * Ordem: 1) idioma que o visitante já escolheu (cookie hsr_lang)
  *        2) idioma do navegador (Accept-Language), o sinal mais fiável
  *        3) país (cf-ipcountry) só se o navegador não disser nada útil
- *        4) português por defeito (também para motores de busca sem Accept-Language)
+ *        4) inglês por defeito (língua principal; também para motores de busca sem Accept-Language)
  */
 const LANGS = ['pt', 'en', 'fr'] as const;
 type Lang = (typeof LANGS)[number];
@@ -40,7 +40,7 @@ export const onRequestGet = ({ request }: { request: Request }) => {
       const country = request.headers.get('cf-ipcountry')?.toUpperCase() ?? '';
       if (PT_COUNTRIES.has(country)) lang = 'pt';
       else if (FR_COUNTRIES.has(country)) lang = 'fr';
-      else lang = accept === 'other' ? 'en' : 'pt';
+      else lang = 'en';
     }
   }
 

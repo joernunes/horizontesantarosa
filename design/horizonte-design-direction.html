@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Horizonte Santa Rosa — UX/UI Design Direction (internal)</title>
+<style>
+:root{--forest:#294D3C;--sand:#E8E0CF;--ivory:#F7F5EF;--earth:#A66F4F;--ink:#252B26;--muted:#77776E;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.65 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--ivory)}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--forest);line-height:1.1}
+h1{font-size:clamp(2.6rem,6vw,4.8rem)}h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}h3{font-size:1.7rem;margin:2rem 0 .6rem}h4{font:600 .8rem Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--earth);margin:1.4rem 0 .4rem}
+p{max-width:68ch;margin-bottom:.8rem}
+a{color:var(--forest)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{background:var(--forest);color:var(--ivory);padding:72px 0 56px}
+header.top h1{color:var(--ivory)}header.top p{color:var(--sand)}
+.eyebrow{font:600 .75rem Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--earth)}
+header.top .eyebrow{color:var(--sand)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--ivory);border-bottom:1px solid var(--sand);overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;padding:14px 12px;font-size:.78rem;text-decoration:none;color:var(--ink)}
+nav.toc a:hover{color:var(--earth)}
+section.s{padding:72px 0;border-bottom:1px solid var(--sand)}
+.note{border-left:3px solid var(--earth);background:var(--white);padding:14px 18px;margin:1rem 0;font-size:.92rem;max-width:80ch}
+table{border-collapse:collapse;width:100%;font-size:.86rem;background:var(--white)}
+th,td{border:1px solid var(--sand);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--sand);font-weight:600}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.sw{height:110px;padding:12px;font-size:.75rem;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--sand)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;font:500 .78rem Montserrat;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--forest);background:var(--forest);color:var(--ivory);border-radius:2px}
+.btn.sec{background:transparent;color:var(--forest)}.btn.ghost{border:0;border-bottom:1px solid var(--earth);padding:0;min-height:32px;background:transparent;color:var(--forest);border-radius:0}
+.btn.dis{opacity:.45}
+/* wireframes */
+.frame{background:var(--white);border:1px solid var(--sand);padding:0;overflow-x:auto}
+.frame>.cap{font:600 .68rem Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;background:var(--sand);color:var(--ink)}
+.frame .body{padding:0}
+.ph{background:repeating-linear-gradient(135deg,#efe9da 0 10px,#e8e0cf 10px 20px);border:1px dashed var(--earth);color:var(--earth);font:600 .62rem Montserrat;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;min-height:60px}
+.mk{background:var(--ivory);border:1px dashed var(--muted);padding:6px 8px;font:600 .62rem Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wf{display:grid;gap:14px;padding:18px}
+.wf .t{font:500 1.5rem "Cormorant Garamond",serif;color:var(--forest);line-height:1.05}
+.wf .s{font-size:.7rem;color:var(--muted)}
+.wf.dark{background:var(--forest)}.wf.dark .t{color:var(--ivory)}.wf.dark .s{color:var(--sand)}
+.wf.sandbg{background:rgba(232,224,207,.45)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.asym{display:grid;grid-template-columns:7fr 5fr;gap:14px}
+.mob{max-width:402px;width:100%}
+.devices{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:1.2rem 0}
+@media(min-width:1000px){.devices.two{grid-template-columns:minmax(0,3fr) 402px;align-items:start}}
+.card{border:1px solid var(--sand);background:var(--white);display:flex;flex-direction:column}
+.card .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.journey{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.journey span{border:1px solid var(--forest);padding:6px 12px;font-size:.75rem;background:var(--white)}
+.journey i{font-style:normal;color:var(--earth)}
+.type1{font:500 4.5rem/1 "Cormorant Garamond",serif;color:var(--forest)}
+.field{display:grid;gap:4px;font-size:.78rem}
+.field .in{border:1px solid var(--muted);background:var(--white);min-height:44px;padding:10px;color:var(--muted)}
+.field.err .in{border-color:#9b3d2e}.field.err small{color:#9b3d2e}.field.ok .in{border-color:var(--forest)}
+.state{padding:18px;border:1px dashed var(--muted);background:var(--white);text-align:center;font-size:.85rem;color:var(--muted)}
+ul.t{padding-left:1.1rem}ul.t li{margin-bottom:.3rem;max-width:70ch}
+.tag{display:inline-block;font:600 .62rem Montserrat;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--earth);color:var(--earth);padding:2px 8px}
+@media(max-width:700px){.cols3,.cols4{grid-template-columns:1fr 1fr}.asym{grid-template-columns:1fr}}
+.mob .cols2,.mob .cols3,.mob .cols4,.mob .asym{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Internal design document · Not for publication</p>
+  <h1>Horizonte Santa Rosa<br>UX/UI Design Direction</h1>
+  <p style="margin-top:1.2rem;max-width:60ch">Creative direction, visual identity and the complete website experience for an authentic guest house on Príncipe Island. Human first impression, property-first identity, guided journey.</p>
+  <p class="eyebrow" style="margin-top:2rem">Authentic island hospitality · “Discover the island. Feel at home.”</p>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+<a href="#summary">Summary</a><a href="#research">1 Research</a><a href="#direction">2 Direction</a><a href="#identity">3 Identity</a><a href="#components">4 Components</a><a href="#photo">5 Photography</a><a href="#home">6 Homepage</a><a href="#pages">7 Pages</a><a href="#booking">8 Enquiry</a><a href="#journey">9 Journey</a><a href="#empty">10 Empty states</a><a href="#i18n">11 Languages & responsive</a><a href="#open">12 Open items</a>
+</div></nav>
+
+<section class="s" id="summary"><div class="wrap">
+<p class="eyebrow">Summary</p>
+<h2>One idea, three decisions</h2>
+<p>The first impression is <strong>human</strong>: a real host, in the real property, welcoming the visitor. The identity is the <strong>property</strong>: architecture, veranda, rooms, garden. The journey is <strong>guided</strong>: each section answers one visitor question and offers one logical next step.</p>
+<div class="grid g3" style="margin-top:1.5rem">
+<div class="note"><strong>Human hero.</strong> Documentary portrait of a real person connected to the property. Until real photography exists the hero is a labelled placeholder with a precise shot brief. No stock models, no invented people.</div>
+<div class="note"><strong>Property-first.</strong> After the hero, every large image is architecture, space or room. The host appears again only on Our Story, at the size of the other content, never as the brand.</div>
+<div class="note"><strong>Guided journey.</strong> Ten homepage sections in a fixed order, one primary action each, WhatsApp as the single closing channel. Nothing is forced: the header is always available.</div>
+</div>
+<div class="note"><strong>Reading note.</strong> All business facts in the wireframes are placeholders (marked <span class="tag">Placeholder</span> or in square brackets). Prices, room data, services, policies, distances, contacts, history, hosts and reviews are not invented anywhere in this document. Where this document says “verified”, it means supplied by the property.</div>
+<div class="note"><strong>Headline change to confirm.</strong> This brief sets the hero headline to “A Warm Welcome Awaits in Príncipe.” The current local build uses “Discover the island. Feel at home.” as the hero headline. In this direction the second sentence becomes the brand tagline (header lockup, footer, social) and the hero headline follows the brief. PT and FR versions of the new headline need approval; they are listed in section 12.</div>
+</div></section>
+
+<!-- 1 RESEARCH -->
+<section class="s" id="research"><div class="wrap">
+<p class="eyebrow">1 · Competitive design analysis</p>
+<h2>What nine reference sites teach us</h2>
+<p>Method: the pages were read as extracted text and markup (headings, links, image names, structure), not seen rendered. Typography and photography judgements are therefore inferred, and one site (Piaule) returned almost no body content, so it is marked as not assessable. Nothing here copies branding, layout, images or wording; only patterns are noted, in our own words. Roça Sundy’s page states it is temporarily closed for refurbishment, so its booking elements may differ when open.</p>
+<div class="tablewrap"><table>
+<tr><th>Reference</th><th>What makes it effective</th><th>Navigation</th><th>Accommodation</th><th>Trust</th><th>Booking CTA</th><th>Use for Horizonte</th></tr>
+<tr><td><strong>Roça Sundy</strong><br>Príncipe Collection</td><td>Photo-led, little text; one clear idea per page (restored historic buildings, garden, ocean).</td><td>Top bar with language switch and persistent “Book now”; identical sub-page order on every property.</td><td>Grouped by building, not cards: capacity and size line, room count, photo strip, captions naming each room and view. No prices.</td><td>Sustainability and biosphere marks, press page, FAQ, phone and email, payment methods listed.</td><td>Repeated after each room group; one external engine.</td><td>Group rooms by character; caption every photo with room and view; one stable sub-page order; a short “included” list high on the accommodation page.</td></tr>
+<tr><td><strong>Sundy Praia</strong></td><td>Short sections in sequence, one photo and one link each; heritage and wildlife give a point of view.</td><td>Hotel sub-menu (accommodation, dining, experiences, getting here…); secondary menu for FAQ and press.</td><td>Count plus one paragraph and a link; no types or prices on the overview.</td><td>Membership and certification logos in footer; contact details.</td><td>Header button plus a date and guest widget near the footer.</td><td>The “sequence of short sections with a single link” rhythm for our homepage; inclusions made concrete.</td></tr>
+<tr><td><strong>Bom Bom</strong></td><td>A mood-setting gallery before any copy; slow-paced story tied to place.</td><td>Same system as sister hotels.</td><td>Single paragraph about the bungalows with one link.</td><td>Same footer marks and contacts.</td><td>Same pattern.</td><td>Show the setting before the room; link stay and experiences (without implying we run them).</td></tr>
+<tr><td><strong>Be Zanzibar</strong></td><td>Full-bleed opening, warm voice, a logo that carries identity, magazine-like section cards.</td><td>Sticky bar with a highlighted “Book your stay”; footer repeats the menu.</td><td>One teaser card on the home page.</td><td>Press logos, long guest reviews, FAQ that argues for booking direct.</td><td>Header, hero and a footer “book direct” that goes to WhatsApp.</td><td>Warm editorial voice; FAQ answering practical questions (breakfast, transfers, sockets) once answers exist. We will not show press or reviews until they are real.</td></tr>
+<tr><td><strong>SeVi Boutique</strong></td><td>Calm editorial voice, short headlines, plain stating of facts such as key count.</td><td>Top menu with a “Reserve” button; full footer sitemap.</td><td>Card grid: photo, type, size, guests; one page per room.</td><td>Family ownership story, travel times in the location block, FAQ.</td><td>Date and guest picker in the hero plus repeated “check availability”.</td><td>Room cards that show facts at a glance; a location block with real travel times once verified. We use enquiry, not live availability.</td></tr>
+<tr><td><strong>Smile Boutique</strong></td><td>Plain, clear framing (“six rooms”).</td><td>Simple nine-item menu, one page per topic.</td><td>Rooms grouped by view; scannable feature bullets. The fetched text showed no prices or photos.</td><td>A security note and a gallery link.</td><td>“Book direct” and “Enquire” both lead to a tariffs page; the link text is vague.</td><td>Grouping by character; scannable lists. Avoid vague link labels like “click here”.</td></tr>
+<tr><td><strong>Djeu Guest House</strong></td><td>Short calm taglines in large type, full-width image bands, uniform room crops; relaxed island mood.</td><td>Sticky bar, “Book now”, five-item menu, language switch.</td><td>Named tiers with one photo each and “see all”.</td><td>Room count, breakfast stated, address, phone, email, hours, social links and legal notices.</td><td>“Book now” in header and first block; softer “Contact us” lower down.</td><td>The closest model in scale: small menu, uniform room grid, visible contact and hours. Our contact block stays a placeholder until supplied.</td></tr>
+<tr><td><strong>Piaule Catskill</strong></td><td><em>Not assessable</em> (page returned only navigation and footer).</td><td>Separate pages per area (cabins, spa, restaurant, landscape, experiences); secondary row with FAQ and contact.</td><td>Not visible in the extract.</td><td>Address only.</td><td>A live local-time element links to booking.</td><td>Only the sub-page structure; art-direction ideas (whitespace, type) come from the brief itself, not from this site.</td></tr>
+<tr><td><strong>Zero George</strong></td><td>Restrained hero line, consistent 4:5 photo crops in calm rows, heritage tone.</td><td>“Book now” in header; dropdowns for rooms and an About group (history, amenities, FAQ); skip link.</td><td>One page per room with thumbnails; services split into enhancements and offers.</td><td>Press and awards cards, dedicated FAQ and amenities pages, accessibility link, address and phone.</td><td>Header button to a separate booking page.</td><td>Dedicated amenities and FAQ pages; consistent crops; accessibility link. Awards are not used (we have none verified).</td></tr>
+</table></div>
+
+<h3>Synthesis: eight patterns we adopt</h3>
+<ul class="t">
+<li><strong>One idea, one image, one link per section</strong> (Príncipe Collection, Djeu): short sections prevent overload.</li>
+<li><strong>Same sub-page order everywhere</strong> (Príncipe Collection): visitors learn the site once.</li>
+<li><strong>Uniform room crops and facts at a glance</strong> (SeVi, Djeu, Zero George): comparison without reading.</li>
+<li><strong>Captions that name the room and view</strong> (Roça Sundy): helps scanning and search.</li>
+<li><strong>Contact and hours always visible</strong> (Djeu): trust for a small independent house.</li>
+<li><strong>Practical FAQ near the end of the journey</strong> (Be Zanzibar, Zero George).</li>
+<li><strong>Direct enquiry rather than an engine</strong>: closer to Be Zanzibar’s WhatsApp footer than to the date-picker approach of the larger hotels.</li>
+<li><strong>Quiet header</strong>: one persistent action, not a banner of offers.</li>
+</ul>
+<h3>Four things we deliberately avoid</h3>
+<ul class="t">
+<li>Press, awards, certification strips and star ratings: we have none verified.</li>
+<li>Date pickers implying live availability.</li>
+<li>Vague link labels (“click here”), and booking buttons repeated in every block.</li>
+<li>Resort language and luxury cues; Horizonte is a guest house.</li>
+</ul>
+</div></section>
+
+<!-- 2 DIRECTION -->
+<section class="s" id="direction"><div class="wrap">
+<p class="eyebrow">2 · Creative direction</p>
+<h2>An art-directed independent guest house</h2>
+<p>Think of a printed travel journal rather than a hotel brochure: generous margins, large photographs with quiet captions, serif headlines set against calm sans-serif text, and warm paper tones. Structure is rectangular and ruled by thin lines, not by heavily rounded cards.</p>
+<div class="grid g3">
+<div class="note"><strong>Editorial.</strong> Asymmetric two-column layouts (7/5), oversized serif headlines, captions in small caps.</div>
+<div class="note"><strong>Organic.</strong> Natural textures in photography, warm neutrals, one earth-brown accent line. No gradients, no glassy effects.</div>
+<div class="note"><strong>Honest.</strong> Placeholders are visible and labelled. A missing fact is shown as missing, never smoothed over.</div>
+</div>
+<h3>Voice</h3>
+<p>Warm, plain, first-person plural where the property speaks (“we”), and never superlative. Short sentences. No claims that cannot be shown by a photograph or a fact supplied by the property. Placeholder copy in the design is written in square brackets, for example <em>[Property introduction to be provided]</em>.</p>
+<h3>Design principles</h3>
+<ol class="t">
+<li>Photography carries the identity; type and space frame it.</li>
+<li>One primary action per screen.</li>
+<li>Each section answers a single visitor question (see the journey map).</li>
+<li>Rectangles, hairlines and space instead of boxes and shadows.</li>
+<li>Every layout survives a 30–40% longer translation.</li>
+<li>Missing information is a designed state, not an error.</li>
+</ol>
+</div></section>
+
+<!-- 3 IDENTITY -->
+<section class="s" id="identity"><div class="wrap">
+<p class="eyebrow">3 · Visual identity</p>
+<h2>Colour, type, space, buttons, navigation</h2>
+<h3>Colour</h3>
+<div class="grid g4">
+<div class="sw" style="background:#294D3C;color:#F7F5EF"><strong>Forest Green</strong>#294D3C<br>Identity · headlines · primary button · footer</div>
+<div class="sw" style="background:#E8E0CF"><strong>Sand</strong>#E8E0CF<br>Hairlines · alternating bands</div>
+<div class="sw" style="background:#F7F5EF"><strong>Warm Ivory</strong>#F7F5EF<br>Page background · breathing space</div>
+<div class="sw" style="background:#A66F4F;color:#fff"><strong>Earth Brown</strong>#A66F4F<br>Eyebrows · active underline · placeholder marks</div>
+<div class="sw" style="background:#252B26;color:#F7F5EF"><strong>Dark Text</strong>#252B26<br>Body text</div>
+<div class="sw" style="background:#77776E;color:#fff"><strong>Muted Text</strong>#77776E<br>Captions · helper text (large text only on Sand)</div>
+<div class="sw" style="background:#fff"><strong>White</strong>#FFFFFF<br>Cards, form fields</div>
+</div>
+<div class="note"><strong>Usage ratio.</strong> About 60% Ivory and White, 20% photography, 12% Forest, 6% Sand, 2% Earth. Earth Brown is an accent only: do not put long text in it. Earth Brown on Ivory has modest contrast, so it is used for small caps labels at 12px bold or larger and for lines, never for body copy. Muted Text should not be used for text under 14px on Sand backgrounds.</div>
+<h3>Typography</h3>
+<div class="grid g2">
+<div><div class="type1">Aa</div><p><strong>Cormorant Garamond</strong>: headings, large quotes, numerals in cards. Weight 500, tight leading (1.05–1.15).</p></div>
+<div><div class="type1" style="font-family:Montserrat;font-weight:400;font-size:3.6rem">Aa</div><p><strong>Montserrat</strong>: body (400), buttons and labels (500). Buttons and eyebrows are uppercase with 0.12–0.16em tracking.</p></div>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Role</th><th>Mobile 402</th><th>Tablet 768</th><th>Desktop 1440</th><th>Notes</th></tr>
+<tr><td>Display (hero H1)</td><td>44px / 1.05</td><td>56px</td><td>72px / 1.0</td><td>Cormorant 500, max 3 lines at 402px</td></tr>
+<tr><td>H2 section</td><td>34px</td><td>40px</td><td>48px</td><td>Cormorant 500</td></tr>
+<tr><td>H3 card / block</td><td>26px</td><td>28px</td><td>30px</td><td>Cormorant 500</td></tr>
+<tr><td>Lead paragraph</td><td>17px / 1.6</td><td>18px</td><td>19px / 1.65</td><td>Montserrat 400, 60–68ch</td></tr>
+<tr><td>Body</td><td>16px / 1.65</td><td>16px</td><td>16px / 1.7</td><td>Never below 16px for reading text</td></tr>
+<tr><td>Eyebrow / label</td><td>12px</td><td>12px</td><td>12px</td><td>Montserrat 600 uppercase, +0.16em</td></tr>
+<tr><td>Button</td><td>13px</td><td>13px</td><td>13px</td><td>Montserrat 500 uppercase, +0.12em</td></tr>
+<tr><td>Caption</td><td>13px</td><td>13px</td><td>13px</td><td>Muted; names room and view when known</td></tr>
+</table></div>
+<h3>Spacing system</h3>
+<p>Base unit 4px; the scale is 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96. Section padding is 64px on mobile and 96px on desktop. Content container is 1180px with 24px side padding on mobile and 40px from tablet up. Grid: 4 columns on mobile, 8 on tablet, 12 on desktop, with 16/24px gutters. Images keep a small family of ratios only: 4:5 portrait, 3:2 landscape, 16:9 wide, 1:1 detail, 5:6 hero portrait.</p>
+<h3>Buttons</h3>
+<div class="grid g3" style="align-items:start">
+<div><p class="mk">Primary</p><p style="margin-top:8px"><a class="btn">Explore our accommodation</a></p><p class="s" style="font-size:.8rem;color:var(--muted)">Forest fill, ivory text. One per view.</p></div>
+<div><p class="mk">Secondary</p><p style="margin-top:8px"><a class="btn sec">Plan your stay</a></p><p style="font-size:.8rem;color:var(--muted)">Outline. Beside a primary or alone in a section.</p></div>
+<div><p class="mk">Text link</p><p style="margin-top:8px"><a class="btn ghost">Explore the island →</a></p><p style="font-size:.8rem;color:var(--muted)">Earth underline. Section ends.</p></div>
+<div><p class="mk">Disabled (WhatsApp number missing)</p><p style="margin-top:8px"><a class="btn dis">Enquire on WhatsApp</a></p><p style="font-size:.8rem;color:var(--muted)">Plus a visible reason in development.</p></div>
+</div>
+<ul class="t"><li>Minimum height 48px (44px hit area minimum), 2px corner radius at most.</li><li>Flexible width with horizontal padding; labels may wrap to two lines on mobile, never truncate.</li><li>Focus ring: 2px Earth Brown offset 3px. Hover: fill inverts (primary to outline, outline to forest fill).</li></ul>
+<h3>Navigation system</h3>
+<div class="devices two">
+<div class="frame"><div class="cap">Desktop · 1440 · header</div><div class="wf"><div style="display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center"><div class="t" style="font-size:1.4rem">Horizonte Santa Rosa</div><div class="mk" style="text-align:center">Accommodation · Experiences · Services · Our Story · Location · FAQ</div><div style="display:flex;gap:8px"><span class="mk">EN PT FR</span><span class="mk" style="background:var(--forest);color:var(--ivory)">WhatsApp</span></div></div><p class="s">Sticky, 80px, hairline underline. Active page marked by an earth underline. The wide menu appears from 1024px; below, the drawer takes over (six items would crowd FR and PT). Reviews and Pre-booking live in the footer and in contextual links, not in the bar.</p></div></div>
+<div class="frame mob"><div class="cap">Mobile · 402 · header and drawer</div><div class="wf"><div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center"><div class="t" style="font-size:1.25rem">Horizonte Santa Rosa</div><span class="mk">EN</span><span class="mk">☰</span></div><div class="mk">Drawer: full-height, ivory, large serif links (Home, six pages, Pre-booking), WhatsApp button at the bottom. Escape closes; body scroll locked.</div></div></div>
+</div>
+<p><strong>Language selector:</strong> three short codes (EN · PT · FR) with accessible full names, always in the header, including mobile; it keeps the visitor on the same page in the new language. <strong>Breadcrumbs</strong> on inner pages. <strong>Skip link</strong> to main content.</p>
+</div></section>
+
+<!-- 4 COMPONENTS -->
+<section class="s" id="components"><div class="wrap">
+<p class="eyebrow">4 · Component library</p>
+<h2>Components used across the pages</h2>
+<div class="grid g3">
+<div class="frame"><div class="cap">Room card (all lists)</div><div class="card"><div class="ph" style="aspect-ratio:3/2">[Room photo 3:2]</div><div class="b"><div class="t" style="font:500 1.5rem 'Cormorant Garamond'">[Room name]</div><div class="s" style="font-size:.8rem;color:var(--muted);min-height:3.2em;overflow:hidden">[Description, clamped to 2 lines whatever its length]</div><div class="mk">Price: [to be confirmed] / [unit]</div><div class="mk">[Capacity] · [Beds]</div><div class="mk">[Amenity] · [Amenity] · [Amenity]</div><div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px"><a class="btn sec" style="min-height:44px;padding:0 14px">Details</a><a class="btn" style="min-height:44px;padding:0 14px">Enquire</a></div></div></div></div>
+<div class="frame"><div class="cap">Service block</div><div class="card"><div class="b"><span class="mk" style="width:fit-content">Icon or photo</span><div class="t" style="font:500 1.5rem 'Cormorant Garamond'">[Service title]</div><div class="mk">Availability: [pending]</div><div class="mk">Conditions: [pending]</div><span class="tag" style="width:fit-content">Pending verification</span><a class="btn ghost" style="margin-top:auto;width:fit-content">Enquire about this service</a></div></div></div>
+<div class="frame"><div class="cap">Experience block (3 kinds)</div><div class="card"><div class="ph" style="aspect-ratio:4/3">[Destination photo]</div><div class="b"><span class="tag" style="width:fit-content">Inspiration</span><span class="tag" style="width:fit-content;background:var(--forest);color:var(--ivory);border-color:var(--forest)">Offered by Horizonte</span><span class="tag" style="width:fit-content;border-style:dashed">External recommendation</span><div class="s" style="font-size:.78rem;color:var(--muted)">Three visually distinct labels; only “Offered” appears once the property confirms the activity.</div></div></div></div>
+<div class="frame"><div class="cap">FAQ accordion</div><div class="wf"><div class="mk">Search questions</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="mk">All</span><span class="mk">Reservations</span><span class="mk">Arrival</span><span class="mk">Payments</span></div><div style="border-top:1px solid var(--sand);padding:10px 0;display:flex;justify-content:space-between"><span class="t" style="font-size:1.2rem">[Question]</span>＋</div><div style="border-top:1px solid var(--sand);padding:10px 0"><span class="t" style="font-size:1.2rem">[Question] −</span><div class="state" style="margin-top:8px">[Answer to be provided]</div></div></div></div>
+<div class="frame"><div class="cap">Review card + empty state</div><div class="wf"><div class="state">No guest reviews have been collected yet.<br>Real reviews will appear here, with the guest’s own words and source.</div><div class="mk">Structure when filled: quote · first name or initial as the guest allows · country · stay month · source link. No stars unless the source provides them.</div></div></div>
+<div class="frame"><div class="cap">Map placeholder</div><div class="wf"><div class="ph" style="aspect-ratio:16/9">Map shown only once verified coordinates exist</div><div class="mk">Address: [to be provided] · Open in Maps: [link pending]</div></div></div>
+<div class="frame"><div class="cap">Gallery (mobile swipe)</div><div class="wf"><div style="display:grid;grid-template-columns:repeat(3,70%);gap:8px;overflow:hidden"><div class="ph" style="aspect-ratio:4/5">1</div><div class="ph" style="aspect-ratio:4/5">2</div><div class="ph" style="aspect-ratio:4/5">3</div></div><div class="mk">Scroll-snap, visible next slide, “2 / 8” counter, captions underneath. Desktop: one large image plus a thumbnail rail.</div></div></div>
+<div class="frame"><div class="cap">Contextual CTA band</div><div class="wf dark"><div class="t">[Section-specific headline]</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="mk" style="background:var(--ivory)">Primary action</span><span class="mk">Secondary</span></div></div></div>
+<div class="frame"><div class="cap">Sticky WhatsApp (mobile)</div><div class="wf"><div class="mk" style="text-align:center;background:var(--forest);color:var(--ivory)">Enquire on WhatsApp</div><div class="mk">Full width, 56px, bottom, safe-area padding. Hidden on the pre-booking page and while the drawer is open. Never covers the footer text (footer has bottom padding).</div></div></div>
+</div>
+</div></section>
+
+<!-- 5 PHOTOGRAPHY -->
+<section class="s" id="photo"><div class="wrap">
+<p class="eyebrow">5 · Photography art direction</p>
+<h2>Photography carries the brand</h2>
+<p><strong>Style:</strong> natural daylight, documentary and editorial quality, warm neutral tones, real textures, controlled contrast, authentic environments, light retouching, no CGI look. Shoot in the soft hours (morning, late afternoon); avoid midday flat sun and flash. Keep a consistent warm white balance across all categories so the site reads as one set.</p>
+<div class="note"><strong>Never</strong> present stock or reference photography as Horizonte Santa Rosa. Each placeholder below is labelled and gets replaced by a real photograph. People appear only with consent; no models posing as owners.</div>
+<div class="tablewrap"><table>
+<tr><th>Code</th><th>Category · purpose</th><th>Ratio</th><th>Framing and subject position</th><th>Instructions</th><th>Used in</th></tr>
+<tr><td>A1</td><td><strong>Human · hero.</strong> Immediate emotional connection.</td><td>5:6 portrait (desktop), 4:3 (mobile crop)</td><td>Host at eye level, slightly off-centre on the left third; veranda or entrance visible behind; space on the right or top for no text (text is outside the image).</td><td>Real host, natural light, unposed or lightly directed welcome gesture, relaxed expression, real clothing. Include a sense of the building (roof, columns, steps, plants). Shoot a landscape and a portrait version.</td><td>Home hero</td></tr>
+<tr><td>A2</td><td><strong>Human · moments.</strong> Hospitality in action.</td><td>3:2</td><td>Medium shot; host and guest, or host preparing something; hands visible.</td><td>Only genuine moments; no staged group smiles. Needs consent.</td><td>Story, property experience</td></tr>
+<tr><td>B1</td><td><strong>Exterior.</strong> The property’s identity.</td><td>16:9 and 3:2</td><td>Façade straight-on or three-quarter; veranda and entrance in the lower two thirds; sky ≤ 30%.</td><td>Vertical lines straight; soft light; people absent or small. One image from the street side and one from the garden.</td><td>Introduction, Story, Location</td></tr>
+<tr><td>B2</td><td><strong>Veranda, entrance, garden.</strong></td><td>4:5 and 3:2</td><td>Layered depth: foreground plant or furniture, middle space, background architecture.</td><td>Show how people use the space (a chair, a table), not decoration.</td><td>Property experience, Story</td></tr>
+<tr><td>C1</td><td><strong>Room, wide.</strong> The room as protagonist.</td><td>3:2 (cards), 16:9 (detail hero)</td><td>From the door corner, bed centred on the lower third, window light on one side.</td><td>Real bed linen, no staging props not in the room; daylight only; show the actual view if there is one.</td><td>Room cards, detail</td></tr>
+<tr><td>C2</td><td><strong>Room, details.</strong> Bed, bathroom, window, storage.</td><td>1:1 and 4:5</td><td>Close, one subject; consistent order across rooms (bed, bathroom, window, detail).</td><td>Use the same sequence for every room to enable comparison.</td><td>Room gallery</td></tr>
+<tr><td>D1</td><td><strong>Property details.</strong> Materials, furniture, decoration.</td><td>1:1 and 4:5</td><td>Tight crop; texture fills the frame.</td><td>Wood, tile, fabric, door handles, plants. Real items from the house.</td><td>Property experience, Story</td></tr>
+<tr><td>E1</td><td><strong>Services.</strong> Breakfast, shared spaces, verified amenities.</td><td>3:2 and 1:1</td><td>Table from above or at an angle; one service per image.</td><td>Only photograph services that are confirmed.</td><td>Services page and block</td></tr>
+<tr><td>F1</td><td><strong>Destination.</strong> Beaches, nature, culture.</td><td>3:2, 16:9</td><td>Wide landscape plus one human-scale detail per place.</td><td>Credit where not by us. Place names only when verified. Always visually secondary to property photography.</td><td>Discover Príncipe, Experiences</td></tr>
+</table></div>
+<h3>Placeholder rules in the interface</h3>
+<ul class="t">
+<li>A hatched sand box with a dashed earth border, a bracketed label (for example “[Hero photograph · host on the veranda]”) and the ratio.</li>
+<li>The placeholder carries the code (A1, B1…) so the shot list and the layout stay linked.</li>
+<li>Alt text is written when the photograph is supplied and describes what is seen; placeholders use a neutral “Placeholder image” alt.</li>
+<li>Image weights: 1600px wide maximum for full-bleed, AVIF or WebP with fallback, lazy loading below the fold, hero preloaded.</li>
+</ul>
+</div></section>
+
+<!-- 6 HOME -->
+<section class="s" id="home"><div class="wrap">
+<p class="eyebrow">6 · Page 01</p>
+<h2>Homepage, ten sections in a fixed order</h2>
+<p>Each block shows the question it answers. Desktop frame on the left, mobile on the right where it differs materially.</p>
+
+<h3>Section 1 · Human-led hero <span class="tag">Question: Is this a welcoming place?</span></h3>
+<div class="devices two">
+<div class="frame"><div class="cap">Desktop 1440</div><div class="wf" style="grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;padding:30px">
+<div style="display:grid;gap:12px"><span class="eyebrow">Príncipe Island · Guest house</span><div class="t" style="font-size:2.6rem">A Warm Welcome Awaits in Príncipe.</div><div class="mk">[Approved brand introduction to be provided]</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn" style="min-height:44px;padding:0 14px;font-size:.6rem">Explore our accommodation</span><span class="btn sec" style="min-height:44px;padding:0 14px;font-size:.6rem">Plan your stay</span></div></div>
+<div class="ph" style="aspect-ratio:5/6">A1 · [Hero photograph: host welcoming guests on the veranda · 5:6 · host on left third]</div></div></div>
+<div class="frame mob"><div class="cap">Mobile 402</div><div class="wf"><div class="ph" style="aspect-ratio:4/3">A1 · [Hero photograph · 4:3]</div><span class="eyebrow">Príncipe Island · Guest house</span><div class="t" style="font-size:2.4rem">A Warm Welcome Awaits in Príncipe.</div><div class="mk">[Introduction]</div><span class="btn" style="width:100%;justify-content:center">Explore our accommodation</span><span class="btn sec" style="width:100%;justify-content:center">Plan your stay</span></div></div>
+</div>
+<p>The photograph comes first on mobile so the face is the first thing seen. The tagline “Discover the island. Feel at home.” sits in the header lockup. No overlay text on the image; this keeps it legible in every language.</p>
+
+<h3>Section 2 · Introducing the property <span class="tag">Question: What is this place?</span></h3>
+<div class="frame"><div class="cap">Desktop</div><div class="wf" style="padding:30px"><div class="asym"><div class="ph" style="aspect-ratio:3/2">B1 · [Property exterior or veranda · 3:2 large]</div><div style="display:grid;gap:10px;align-content:center"><span class="eyebrow">The property</span><div class="t" style="font-size:2.2rem">Discover Horizonte Santa Rosa.</div><div class="mk">[Property introduction to be provided]</div><a class="btn ghost" style="width:fit-content">Discover the property →</a></div></div></div></div>
+
+<h3>Section 3 · Accommodation <span class="tag">Question: Where would I sleep and what does it cost?</span></h3>
+<div class="frame"><div class="cap">Desktop · 4 equal cards, 2×2 at tablet, one column on mobile</div><div class="wf sandbg"><div class="t">Rooms</div><div class="cols4" id="rooms"></div><a class="btn sec" style="width:fit-content">Explore all rooms</a></div></div>
+<p>Cards are equal height through a fixed image ratio, a two-line clamp on the description, fixed-height rows for price, capacity and amenities, and the actions pinned to the bottom. A name that wraps to two lines moves nothing. Category distinction: a thin earth label with the category name above the room name (for example the room type given by the property) and a distinct caption, not a different card style.</p>
+
+<h3>Section 4 · The property experience <span class="tag">Question: What does staying here feel like?</span></h3>
+<div class="frame"><div class="cap">Desktop · editorial composition</div><div class="wf" style="padding:30px"><div style="display:grid;grid-template-columns:repeat(12,1fr);gap:12px"><div class="ph" style="grid-column:1/6;aspect-ratio:4/5">B2 · [Veranda]</div><div style="grid-column:6/13;display:grid;gap:12px"><div class="t" style="font-size:2.4rem">More Than a Place to Stay.</div><div class="mk">[Short property experience text]</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="ph" style="aspect-ratio:1">D1 · [Interior detail]</div><div class="ph" style="aspect-ratio:1">A2 · [Hospitality moment]</div></div><a class="btn ghost" style="width:fit-content">Discover your stay →</a></div></div></div></div>
+
+<h3>Section 5 · Discover Príncipe <span class="tag">Question: What is there to do around here?</span></h3>
+<div class="frame"><div class="cap">Desktop</div><div class="wf dark" style="padding:30px"><div class="t" style="font-size:2.4rem">Discover the Beauty of Príncipe.</div><div class="cols4"><div class="ph" style="aspect-ratio:3/4">F1 · Nature</div><div class="ph" style="aspect-ratio:3/4">F1 · Beaches</div><div class="ph" style="aspect-ratio:3/4">F1 · Culture</div><div class="ph" style="aspect-ratio:3/4">F1 · Local experiences</div></div><span class="btn" style="background:var(--ivory);color:var(--forest);width:fit-content">Explore the island</span><p class="s">Labelled “Inspiration”. Smaller than the property sections above it and always one section only.</p></div></div>
+
+<h3>Section 6 · Services and arrival <span class="tag">Question: What do I need to know before I come?</span></h3>
+<div class="frame"><div class="cap">Desktop · hairline list, not cards</div><div class="wf" style="padding:30px"><div class="t" style="font-size:2.2rem">Everything You Need for Your Stay.</div><div class="cols3"><div class="mk">Breakfast · [pending]</div><div class="mk">Wi-Fi · [pending]</div><div class="mk">Hot water · [pending]</div><div class="mk">Transfers · [pending]</div><div class="mk">Guest assistance · [pending]</div><div class="mk">Additional · [pending]</div></div><p class="s">Each row: small line icon, name, one-line status. Rows with status “pending” are hidden in production and shown labelled in development; “confirmed” rows show the verified sentence. A link to the Services page ends the block.</p></div></div>
+
+<h3>Section 7 · Guest reviews <span class="tag">Question: Can I trust them?</span></h3>
+<div class="frame"><div class="cap">Empty state (today) and filled state (later)</div><div class="wf"><div class="state">Guest reviews will appear here once guests have shared them.</div><div class="cols3"><div class="mk">Filled: quote · guest as they allow · country · month · source</div><div class="mk">No stars or averages unless supplied</div><div class="mk">Link: all reviews</div></div></div></div>
+<p>While empty, the section stays short and calm and points to the FAQ and the property story as other trust sources; it never shows invented figures. If at the time of launch there are no reviews, the section may be removed from the homepage and kept on its own page.</p>
+
+<h3>Section 8 · Location <span class="tag">Question: Where exactly is it and how do I get there?</span></h3>
+<div class="frame"><div class="cap">Desktop</div><div class="wf sandbg"><div class="cols2"><div style="display:grid;gap:10px;align-content:center"><div class="t">Location</div><div class="mk">[Address to be provided]</div><div class="mk">[Airport · transfer · travel time: to be confirmed]</div><a class="btn ghost" style="width:fit-content">See location and arrival →</a></div><div class="ph" style="aspect-ratio:4/3">Map placeholder · no coordinates yet</div></div></div></div>
+
+<h3>Section 9 · Final CTA <span class="tag">Question: How do I start?</span></h3>
+<div class="frame"><div class="cap">Desktop and mobile</div><div class="wf dark" style="text-align:center;padding:40px"><div class="t" style="font-size:2.6rem">Your Stay in Príncipe Starts Here.</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><span class="btn" style="background:var(--ivory);color:var(--forest)">Plan your stay via WhatsApp</span><span class="btn sec" style="color:var(--ivory);border-color:var(--ivory)">Pre-booking form</span></div><p class="s" style="margin:auto">When no number is configured the WhatsApp button is shown disabled with a clear note in development.</p></div></div>
+
+<h3>Section 10 · Footer</h3>
+<div class="frame"><div class="cap">Desktop</div><div class="wf dark" style="grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px"><div><div class="t">Horizonte Santa Rosa</div><p class="s">Discover the island. Feel at home.</p><span class="mk">EN · PT · FR</span></div><div><span class="eyebrow" style="color:var(--sand)">Explore</span><p class="s">Home · Accommodation · Experiences · Services · Our Story · Location · FAQ · Reviews · Pre-booking</p></div><div><span class="eyebrow" style="color:var(--sand)">Contact</span><div class="mk" style="background:transparent;color:var(--sand)">[Phone / email / address pending]</div><div class="mk" style="background:transparent;color:var(--sand)">WhatsApp</div></div><div><span class="eyebrow" style="color:var(--sand)">Follow</span><div class="mk" style="background:transparent;color:var(--sand)">[Instagram · Facebook placeholders]</div></div></div></div>
+</div></section>
+
+<!-- 7 PAGES -->
+<section class="s" id="pages"><div class="wrap">
+<p class="eyebrow">7 · Inner pages</p>
+<h2>Seven templates, one language</h2>
+<p>Every inner page starts with breadcrumbs, an eyebrow and an H1, has one main content flow and ends in one contextual action.</p>
+
+<h3>Accommodation overview <span class="tag">Next: Room details · Enquire</span></h3>
+<div class="devices two">
+<div class="frame"><div class="cap">Desktop · compare at a glance</div><div class="wf"><div class="t">Accommodation</div><div class="mk">Short “what is included in every stay” line · [pending]</div><div class="cols2"><div class="mk">Filter or group: by room type / sleeps (only when the property supplies enough rooms to need it)</div><div class="mk">Compare strip: price · sleeps · bed · key amenity as a table below the grid at ≥1024px</div></div><div class="cols4" id="rooms2"></div><div class="mk">Footer of page: “Not sure which room? Ask us on WhatsApp”</div></div></div>
+<div class="frame mob"><div class="cap">Mobile</div><div class="wf"><div class="t">Accommodation</div><div id="roomsM"></div></div></div>
+</div>
+
+<h3>Room detail template <span class="tag">Next: Enquire for this room</span></h3>
+<div class="devices two">
+<div class="frame"><div class="cap">Desktop · room as protagonist</div><div class="wf"><div class="ph" style="aspect-ratio:16/8">C1 · [Gallery hero 16:9 · thumbnails rail underneath]</div><div class="asym"><div style="display:grid;gap:10px"><div class="t" style="font-size:2.2rem">[Room name]</div><div class="mk">Introduction [to be provided]</div><div class="mk">Amenities · Included services · Additional services (each a hairline list with pending marks)</div><div class="mk">Practical information [pending]</div></div><div style="display:grid;gap:8px;align-content:start;border:1px solid var(--sand);padding:14px"><div class="mk">Price [to be confirmed] / unit</div><div class="mk">Capacity · Beds</div><span class="btn" style="justify-content:center">Enquire on WhatsApp</span><span class="mk" style="text-align:center">No live availability · enquiry only</span></div></div><div class="mk">Related accommodation: 2–3 other rooms, same card</div></div></div>
+<div class="frame mob"><div class="cap">Mobile</div><div class="wf"><div class="ph" style="aspect-ratio:4/3">C1 · swipe gallery · 1/8</div><div class="t">[Room name]</div><div class="mk">Price · capacity · beds (one row)</div><div class="mk">Introduction</div><div class="mk">Amenities / Included / Additional / Practical: accordions, first open</div><div class="mk" style="background:var(--forest);color:var(--ivory);text-align:center">Sticky: Enquire on WhatsApp</div></div></div>
+</div>
+
+<h3>Experiences <span class="tag">Next: Plan your stay · WhatsApp</span></h3>
+<div class="frame"><div class="cap">Desktop · six categories, three kinds</div><div class="wf"><div class="t">Experiences</div><div class="mk">Legend: Inspiration · Offered by Horizonte · External recommendation (each with its own visible label and a one-line meaning)</div><div class="asym"><div class="ph" style="aspect-ratio:3/2">F1 · Beaches and coastline</div><div style="display:grid;gap:8px;align-content:center"><span class="eyebrow">Inspiration</span><div class="t">[Category title]</div><div class="mk">[Short text pending]</div></div></div><div class="asym" style="direction:rtl"><div class="ph" style="aspect-ratio:3/2;direction:ltr">F1 · Nature and biodiversity</div><div style="display:grid;gap:8px;align-content:center;direction:ltr"><span class="eyebrow">Inspiration</span><div class="t">[Category title]</div></div></div><div class="mk">…Hiking and landscapes · Local culture · Food and gastronomy · Island discovery (alternating)</div><div class="cols2"><div class="state">Activities offered by Horizonte Santa Rosa: none confirmed yet</div><div class="state">External recommendations: none confirmed yet</div></div><div class="t" style="font-size:1.6rem">Let us help you discover the island.</div></div></div>
+
+<h3>Our Story <span class="tag">Next: Accommodation · Plan your stay</span></h3>
+<div class="frame"><div class="cap">Desktop · eight blocks, property first</div><div class="wf"><div class="t">Our Story</div><div class="ph" style="aspect-ratio:21/9">B1 · [Property introduction]</div><div class="asym"><div class="mk">Architectural identity [pending]</div><div class="ph" style="aspect-ratio:4/5">B2 · [Architecture]</div></div><div class="asym"><div class="ph" style="aspect-ratio:3/2">B2 · [Environment]</div><div class="mk">The environment [pending]</div></div><div class="cols2"><div class="state">[PROPERTY HISTORY TO BE PROVIDED]</div><div class="state">[HOST INTRODUCTION TO BE PROVIDED] · A2 portrait, same size as other blocks</div></div><div class="mk">Hospitality philosophy [pending] · Gallery (6) · Closing CTA</div></div></div>
+
+<h3>Services <span class="tag">Next: Ask about a service</span></h3>
+<div class="frame"><div class="cap">Desktop · grouped sections</div><div class="wf"><div class="t">Services</div><div class="mk">Breakfast · Wi-Fi · Hot water · Transfers · Guest assistance · Additional services</div><div class="cols3"><div class="card"><div class="b"><span class="mk" style="width:fit-content">Icon/photo</span><div class="t" style="font-size:1.3rem">[Service]</div><div class="mk">Availability</div><div class="mk">Conditions</div><span class="tag" style="width:fit-content">Pending</span><a class="btn ghost" style="width:fit-content">Enquire</a></div></div><div class="card"><div class="b"><div class="t" style="font-size:1.3rem">[Service]</div><div class="mk">Availability</div><div class="mk">Conditions</div></div></div><div class="card"><div class="b"><div class="t" style="font-size:1.3rem">[Service]</div><div class="mk">Availability</div><div class="mk">Conditions</div></div></div></div><p class="s">Status chips: Confirmed (solid forest), Pending (dashed earth, development only), Not available (muted, struck label; shown only when it prevents a wrong assumption).</p></div></div>
+
+<h3>Location <span class="tag">Next: Plan your stay</span></h3>
+<div class="frame"><div class="cap">Desktop · arrival experience</div><div class="wf"><div class="t">Location and arrival</div><div class="asym"><div class="ph" style="aspect-ratio:4/3">Map placeholder (verified coordinates required)</div><div style="display:grid;gap:8px"><div class="mk">Property location [address pending]</div><div class="mk">Airport information [pending]</div><div class="mk">How to arrive [pending]</div><div class="mk">Transfer information [pending]</div><div class="mk">Local transportation [pending]</div><div class="mk">Contact details [pending]</div></div></div></div></div>
+
+<h3>FAQ <span class="tag">Next: Still a question? WhatsApp</span></h3>
+<div class="frame"><div class="cap">Desktop · two columns: category navigation + accordions</div><div class="wf"><div class="t">Frequently asked questions</div><div class="mk">Search</div><div style="display:grid;grid-template-columns:220px 1fr;gap:24px"><div style="display:grid;gap:6px"><span class="mk">Reservations</span><span class="mk">Accommodation</span><span class="mk">Arrival</span><span class="mk">Services</span><span class="mk">Payments</span><span class="mk">Policies</span></div><div style="display:grid;gap:0"><div style="border-top:1px solid var(--sand);padding:12px 0" class="t">[Question] ＋</div><div style="border-top:1px solid var(--sand);padding:12px 0" class="t">[Question] −</div><div class="state">[Answer pending]</div></div></div><p class="s">On mobile the categories become a horizontally scrollable chip row above a single column. One accordion open at a time is optional; keyboard: Enter/Space toggles, headings stay in the outline.</p></div></div>
+</div></section>
+
+<!-- 8 BOOKING -->
+<section class="s" id="booking"><div class="wrap">
+<p class="eyebrow">8 · Contact and WhatsApp experience</p>
+<h2>An enquiry, not a reservation</h2>
+<p>The page states in its first line that sending the form opens a WhatsApp conversation and that nothing is confirmed until the property replies. No calendar and no availability.</p>
+<div class="devices two">
+<div class="frame"><div class="cap">Desktop · form</div><div class="wf"><div class="t">Send a reservation enquiry</div><div class="mk" style="background:var(--sand);color:var(--ink)">This is an enquiry. Your reservation is not confirmed until Horizonte Santa Rosa replies on WhatsApp.</div>
+<div class="cols2"><div class="field"><label>Room</label><div class="in">Select a room</div></div><div class="field"><label>Guests</label><div class="in">Number of guests</div></div><div class="field"><label>Check-in</label><div class="in">dd/mm/yyyy</div></div><div class="field"><label>Check-out</label><div class="in">dd/mm/yyyy</div></div></div>
+<div class="field"><label>Additional services (optional)</label><div class="in">☐ Transfer · ☐ [Other, only confirmed services appear]</div></div>
+<div class="cols2"><div class="field"><label>Name</label><div class="in">Full name</div></div><div class="field"><label>Country</label><div class="in">Country</div></div></div>
+<span class="btn" style="width:fit-content">Continue on WhatsApp</span></div></div>
+<div class="frame mob"><div class="cap">Mobile · single column</div><div class="wf"><div class="mk" style="background:var(--sand);color:var(--ink)">Enquiry only. Not confirmed until we reply.</div><div class="field"><label>Room</label><div class="in">Select a room</div></div><div class="field"><label>Check-in</label><div class="in">dd/mm/yyyy</div></div><div class="field"><label>Check-out</label><div class="in">dd/mm/yyyy</div></div><div class="field"><label>Guests</label><div class="in">1</div></div><div class="field"><label>Name</label><div class="in"></div></div><div class="mk">…Country · Additional services</div><span class="btn" style="justify-content:center">Continue on WhatsApp</span></div></div>
+</div>
+<h3>Field hierarchy</h3>
+<p>Stay first (room, dates, guests), then optional services, then identity (name, country), then the action: it reads like a sentence a guest would say. Required fields marked with a text label, not only an asterisk.</p>
+<h3>Validation, confirmation, handoff</h3>
+<div class="grid g3">
+<div class="frame"><div class="cap">Error</div><div class="wf"><div class="field err"><label>Check-out</label><div class="in">12/06/2027</div><small>Check-out must be after check-in.</small></div><p class="s">Inline under the field, text plus border colour (not colour alone), a summary at the top with links to fields after a failed submit, focus moved to the summary.</p></div></div>
+<div class="frame"><div class="cap">Valid</div><div class="wf"><div class="field ok"><label>Name</label><div class="in">[Guest name]</div></div><p class="s">Valid fields show a quiet forest border; no green ticks needed.</p></div></div>
+<div class="frame"><div class="cap">Confirmation and handoff</div><div class="wf"><div class="t" style="font-size:1.4rem">Your enquiry is ready.</div><div class="mk">Message preview (editable text)</div><span class="btn" style="width:fit-content">Open WhatsApp</span><p class="s">Opens WhatsApp with the message already written. A note: “We reply as soon as we can; nothing is confirmed yet.” If no number is configured: a clear message and the preview to copy.</p></div></div>
+</div>
+</div></section>
+
+<!-- 9 JOURNEY -->
+<section class="s" id="journey"><div class="wrap">
+<p class="eyebrow">9 · Guided customer journey</p>
+<h2>From first look to WhatsApp enquiry</h2>
+<div class="journey"><span>Discovery</span><i>→</i><span>Human welcome</span><i>→</i><span>Property introduction</span><i>→</i><span>Accommodation</span><i>→</i><span>Room details</span><i>→</i><span>Property experience</span><i>→</i><span>Discover Príncipe</span><i>→</i><span>Services and arrival</span><i>→</i><span>Reviews and FAQ</span><i>→</i><span>Plan the stay</span><i>→</i><span>WhatsApp enquiry</span></div>
+<div class="tablewrap" style="margin-top:1.4rem"><table>
+<tr><th>Stage</th><th>Visitor question</th><th>Where it is answered</th><th>Next action (contextual CTA)</th></tr>
+<tr><td>Discover → Feel welcomed</td><td>Is this a real, welcoming place?</td><td>Hero (human photograph)</td><td>Explore our accommodation · Plan your stay</td></tr>
+<tr><td>Explore the property</td><td>What is this place?</td><td>Introduction, Our Story</td><td>Discover the property</td></tr>
+<tr><td>Accommodation</td><td>Where would I sleep? Price?</td><td>Room cards, overview, detail</td><td>Details · Enquire</td></tr>
+<tr><td>Understand the stay</td><td>What is the stay like and what is included?</td><td>Property experience, Services</td><td>Discover your stay</td></tr>
+<tr><td>Explore the island</td><td>What is around?</td><td>Discover Príncipe, Experiences</td><td>Explore the island · Let us help you discover the island</td></tr>
+<tr><td>Build trust</td><td>Can I rely on them? Practical doubts?</td><td>Reviews, FAQ, Location</td><td>Ask on WhatsApp</td></tr>
+<tr><td>Plan the stay</td><td>How do I start?</td><td>Final CTA, Pre-booking form</td><td>Plan your stay via WhatsApp</td></tr>
+</table></div>
+<h3>Rules that keep the journey guided but free</h3>
+<ul class="t"><li>Every page ends with one next step that matches what it just taught; no dead ends (the 404 page offers Home and Accommodation).</li><li>Header navigation stays available at all times; the journey is a suggestion, not a funnel.</li><li>The WhatsApp action appears: in the header (desktop), sticky (mobile), after the room, and in the final band. No more than one per viewport, and no pop-ups, newsletter overlays or cookie-style interruptions beyond what the law requires.</li><li>Repeated buttons are avoided by varying the form: primary button once per screen, text links for secondary paths.</li></ul>
+</div></section>
+
+<!-- 10 EMPTY -->
+<section class="s" id="empty"><div class="wrap">
+<p class="eyebrow">10 · Empty states and content placeholders</p>
+<h2>Missing information is a designed state</h2>
+<div class="grid g3">
+<div><p class="mk">Text placeholder</p><div class="state" style="margin-top:8px">[PROPERTY STORY TO BE PROVIDED]</div><p style="font-size:.82rem;color:var(--muted)">Dashed border, uppercase brackets, never styled as real content. Hidden in production only when the whole section is pending; a section is never published half-empty.</p></div>
+<div><p class="mk">Image placeholder</p><div class="ph" style="margin-top:8px;aspect-ratio:3/2">B1 · [Property exterior · 3:2]</div><p style="font-size:.82rem;color:var(--muted)">Code, subject and ratio visible, so the layout shows exactly what is expected.</p></div>
+<div><p class="mk">Reviews empty</p><div class="state" style="margin-top:8px">Guest reviews will appear here once guests have shared them.</div><p style="font-size:.82rem;color:var(--muted)">Neutral, no apology and no invented numbers.</p></div>
+<div><p class="mk">Search no results (FAQ)</p><div class="state" style="margin-top:8px">No question matches your search.<br><a class="btn ghost">Ask us on WhatsApp</a></div></div>
+<div><p class="mk">Service pending</p><div class="state" style="margin-top:8px"><span class="tag">Pending verification</span><br>Visible in development; hidden for visitors until confirmed.</div></div>
+<div><p class="mk">Map placeholder</p><div class="ph" style="margin-top:8px;aspect-ratio:16/9">Map available once verified coordinates exist</div></div>
+</div>
+</div></section>
+
+<!-- 11 i18n/responsive -->
+<section class="s" id="i18n"><div class="wrap">
+<p class="eyebrow">11 · Multilingual and responsive</p>
+<h2>Layouts that survive EN, PT and FR</h2>
+<ul class="t">
+<li><strong>Length.</strong> Design for English plus about 35% (PT and FR run longer). Nav items live in a drawer below 1024px; headlines have 3-line headroom; buttons size to their label and wrap to two lines on mobile.</li>
+<li><strong>Same structure in all languages.</strong> URLs, page order and components are identical; only labels change. English is the primary language and the default.</li>
+<li><strong>Forms.</strong> Labels above fields (never placeholder-only), error messages flow into two lines, selects use native pickers on mobile.</li>
+<li><strong>Typography.</strong> Cormorant and Montserrat both cover Latin accents used in PT and FR; check small caps with accented capitals.</li>
+<li><strong>Content and labels separate.</strong> Facts live in content files and interface text in dictionaries, so a fact is entered once per language.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th></th><th>Mobile · 402</th><th>Tablet · 768</th><th>Desktop · 1440</th></tr>
+<tr><td>Header</td><td>56–64px, wordmark, language, menu button</td><td>Same plus WhatsApp button</td><td>80px, wide navigation from 1024px</td></tr>
+<tr><td>Layout</td><td>Vertical editorial flow, 1 column, image first</td><td>2 columns, rooms 2×2</td><td>7/5 asymmetric grids, rooms 4 across</td></tr>
+<tr><td>Galleries</td><td>Swipe with scroll-snap, visible next slide, counter</td><td>Large image plus 4 thumbnails</td><td>Large image plus thumbnail rail</td></tr>
+<tr><td>CTA</td><td>Sticky WhatsApp full width, 56px, safe-area padding</td><td>Header WhatsApp</td><td>Header WhatsApp</td></tr>
+<tr><td>Spacing</td><td>Section 64px, text 16px+, targets 44px+</td><td>Section 80px</td><td>Section 96px, container 1180px</td></tr>
+</table></div>
+<h3>Accessibility, performance and motion</h3>
+<ul class="t"><li>Contrast checked for every colour pairing; Earth Brown only on large or bold labels; focus ring always visible.</li><li>Landmarks, one H1, skip link, labelled forms, keyboard-operable drawer and accordions.</li><li>Motion: only a gentle fade-and-rise on images (200–400ms), no parallax or auto-playing carousels; honours reduced-motion.</li><li>Images lazy-loaded with fixed aspect ratios to avoid layout shift.</li></ul>
+</div></section>
+
+<!-- 12 OPEN -->
+<section class="s" id="open" style="border-bottom:0"><div class="wrap">
+<p class="eyebrow">12 · Open items</p>
+<h2>What this direction still needs from you</h2>
+<ul class="t">
+<li><strong>Real photography</strong> for A1 (host on the veranda), B1/B2, C1/C2 and D1; confirmation of which person appears in the hero and their consent.</li>
+<li><strong>Approval of PT and FR</strong> versions of “A Warm Welcome Awaits in Príncipe.” and of the new section headlines and CTA labels.</li>
+<li><strong>Decision</strong> on the headline change from the current build (see summary).</li>
+<li><strong>Business facts:</strong> room data and prices, services, arrival and airport details, address and coordinates, contact details, policies, reviews, story and host text.</li>
+<li><strong>Logo:</strong> this direction uses a typographic wordmark in Cormorant Garamond; a symbol is optional and would need to come from you.</li>
+<li><strong>Reference analysis limits:</strong> pages were read as text, so a visual review of the nine references in a browser would refine the typography and photography notes.</li>
+</ul>
+<div class="note"><strong>Status.</strong> This document is a design direction only. It changes nothing in the website code. Applying it to the site is a separate step to be approved. Nothing has been committed, pushed or published.</div>
+</div></section>
+
+<script>
+function room(){return '<div class="card"><div class="ph" style="aspect-ratio:3/2">C1 · [Room photo]</div><div class="b"><span class="eyebrow" style="font-size:.6rem">[Category]</span><div class="t" style="font:500 1.2rem \'Cormorant Garamond\'">[Room name]</div><div class="s" style="min-height:2.6em">[Description · 2 lines max]</div><div class="mk">Price [pending]</div><div class="mk">[Sleeps] · [Beds]</div><div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:6px"><a class="btn sec" style="min-height:40px;padding:0 10px;font-size:.58rem">Details</a><a class="btn" style="min-height:40px;padding:0 10px;font-size:.58rem">Enquire</a></div></div></div>'}
+['rooms','rooms2'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML=room()+room()+room()+room()});
+var m=document.getElementById('roomsM');if(m)m.innerHTML=room()+'<div style="height:12px"></div>'+room();
+</script>
+</body>
+</html>
