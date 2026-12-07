@@ -51,7 +51,7 @@ export const fr: Dictionary = {
     hero: {
       eyebrow: 'Hospitalité authentique de l’île',
       headline: 'Un accueil chaleureux vous attend à Príncipe.',
-      supporting: '',
+      supporting: 'Découvrez l’île. Sentez-vous chez vous.',
       ctaPrimary: 'Explorer notre hébergement',
       ctaSecondary: 'Planifier votre séjour',
     },

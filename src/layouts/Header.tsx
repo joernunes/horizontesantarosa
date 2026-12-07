@@ -16,6 +16,15 @@ export function Header() {
   const drawer = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
+  // Na homepage o cabeçalho é transparente sobre a fotografia; fica sólido ao fazer scroll ou com o menu aberto.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   // Fecha ao navegar.
   useEffect(() => setOpen(false), [route]);
 
@@ -56,6 +65,7 @@ export function Header() {
     };
   }, [open]);
 
+  const overlay = route.name === 'home' && !scrolled && !open;
   const isActive = (name: NavName) => route.name === name || (name === 'accommodation' && route.name === 'room');
   const mk = (name: NavName, label: string) => ({name, to: href({name}), label, active: isActive(name)});
 
@@ -70,9 +80,9 @@ export function Header() {
   const more = [mk('faq', t.common.nav.faq), mk('reviews', t.common.nav.reviews), mk('booking', t.common.nav.booking)];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand bg-ivory">
+    <header className={`sticky top-0 z-40 border-b transition-colors duration-300 ${overlay ? 'border-transparent bg-transparent' : 'border-sand bg-ivory'}`} data-overlay={overlay}>
       <Container className="flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link to={href({name: 'home'})} className="flex items-center gap-3 whitespace-nowrap font-serif text-[1.45rem] font-medium leading-none tracking-tight text-forest md:text-[1.45rem]" aria-label={`${BRAND.name}: ${t.common.nav.home}`}>
+        <Link to={href({name: 'home'})} className={`flex items-center gap-3 whitespace-nowrap font-serif text-[1.45rem] font-medium leading-none tracking-tight transition-colors md:text-[1.45rem] ${overlay ? 'text-white' : 'text-forest'}`} aria-label={`${BRAND.name}: ${t.common.nav.home}`}>
           <img src="/images/logo-horizonte.png" alt="" width={48} height={48} className="h-10 w-10 shrink-0 md:h-12 md:w-12" />
           {BRAND.name}
         </Link>
@@ -84,7 +94,11 @@ export function Header() {
               to={l.to}
               aria-current={l.active ? 'page' : undefined}
               className={`relative whitespace-nowrap py-2 text-[0.75rem] font-medium uppercase tracking-[0.07em] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-earth after:transition-transform ${
-                l.active ? 'text-forest after:scale-x-100' : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100'
+                overlay
+                  ? `text-white after:bg-white ${l.active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
+                  : l.active
+                    ? 'text-forest after:scale-x-100'
+                    : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100'
               }`}
             >
               {l.label}
@@ -94,13 +108,13 @@ export function Header() {
 
         <div className="flex items-center gap-2 md:gap-5">
           <div className="hidden items-center gap-4 xl:flex">
-            <LanguageSelector />
-            <WhatsAppCTA variant="header" />
+            <LanguageSelector tone={overlay ? 'light' : 'dark'} />
+            <WhatsAppCTA variant="header" className={overlay ? '!border-white/80 !bg-transparent !text-white hover:!bg-white hover:!text-forest' : ''} />
           </div>
           <button
             ref={button}
             type="button"
-            className="-mr-2 flex h-11 w-11 items-center justify-center text-forest xl:hidden"
+            className={`-mr-2 flex h-11 w-11 items-center justify-center transition-colors xl:hidden ${overlay ? 'text-white' : 'text-forest'}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.common.menu.close : t.common.menu.open}

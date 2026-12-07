@@ -53,7 +53,7 @@ export const en = {
     hero: {
       eyebrow: 'Authentic Island Hospitality',
       headline: 'A Warm Welcome Awaits in Príncipe.',
-      supporting: '',
+      supporting: 'Discover the island. Feel at home.',
       ctaPrimary: 'Explore our accommodation',
       ctaSecondary: 'Plan your stay',
     },

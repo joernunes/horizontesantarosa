@@ -55,7 +55,7 @@ export function SiteLayout({children}: {children: ReactNode}) {
             <WhatsAppCTA variant="sticky" />
           </div>
           {/* Botão flutuante só em desktop */}
-          <div className="fixed bottom-6 right-6 z-30 hidden md:block">
+          <div className={`fixed bottom-6 right-6 z-30 hidden transition-opacity duration-200 md:block ${pastHero ? 'opacity-100' : 'pointer-events-none opacity-0'}`} aria-hidden={!pastHero} inert={!pastHero}>
             <WhatsAppCTA variant="floating" />
           </div>
         </>

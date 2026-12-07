@@ -16,28 +16,31 @@ import {ReviewsList} from './ReviewsSection';
 
 const SECTION = 'py-16 md:py-24';
 
-/** 2. Hero editorial: fotografia grande + slots de título/apoio + CTA principal e secundário. */
+/**
+ * 2. Hero: fotografia a toda a janela, por baixo do cabeçalho transparente. Texto curto e centrado no fundo,
+ * com um escurecimento suave só onde há texto. Em mobile a fotografia é reenquadrada para manter a porta e a varanda.
+ */
 export function Hero() {
   const {t} = useI18n();
   const {href} = useRouter();
   const h = t.home.hero;
   return (
-    <section aria-labelledby="hero-title" className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-end border-b border-sand md:min-h-[calc(100svh-5rem)]">
-      {/* A fotografia ocupa toda a janela; o texto fica num painel sólido para não cobrir a pessoa nem perder legibilidade. */}
-      <Picture image={PROPERTY_IMAGES.hero} ratio="!absolute inset-0" priority label={`A1 · ${t.slots.photo}`} />
-      <Container className="relative pb-6 pt-24 md:pb-12">
-        <div className="max-w-xl bg-ivory p-6 md:p-10">
-          <p className="eyebrow mb-4">{h.eyebrow}</p>
-          <h1 id="hero-title" className="text-[2.5rem] leading-[1.05] md:text-6xl">
-            {h.headline}
-          </h1>
-          <ContentSlot value={h.supporting} className="mt-5 text-lg text-muted" />
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button to={href({name: 'accommodation'})}>{h.ctaPrimary}</Button>
-            <Button to={href({name: 'booking'})} variant="secondary">
-              {h.ctaSecondary}
-            </Button>
-          </div>
+    <section aria-labelledby="hero-title" className="relative -mt-16 flex min-h-svh flex-col justify-end overflow-hidden bg-forest md:-mt-20">
+      <Picture image={PROPERTY_IMAGES.hero} ratio="!absolute inset-0" priority position="object-[42%_50%] md:object-center" label={`A1 · ${t.slots.photo}`} />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <Container className="relative pb-12 pt-32 text-center md:pb-20">
+        <h1 id="hero-title" className="mx-auto max-w-3xl !text-white text-[2.4rem] leading-[1.05] md:text-7xl">
+          {h.headline}
+        </h1>
+        <p className="mx-auto mt-4 max-w-md text-base text-white/90 md:mt-5 md:text-lg">{h.supporting}</p>
+        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-9">
+          <Button to={href({name: 'accommodation'})} className="w-full !border-ivory !bg-ivory !text-forest hover:!bg-white sm:w-auto">
+            {h.ctaPrimary}
+          </Button>
+          <Button to={href({name: 'booking'})} variant="secondary" className="w-full !border-white/80 !text-white hover:!bg-white hover:!text-forest sm:w-auto">
+            {h.ctaSecondary}
+          </Button>
         </div>
       </Container>
     </section>
