@@ -39,12 +39,11 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           
           {/* Brand Logo */}
-          <a href={home || '#'} className="flex items-center gap-2 group">
+          <a href={home || '#'} className="flex items-center gap-2">
             <Logo
               size="md"
               variant="image"
               theme={isScrolled ? 'light' : 'dark'}
-              className="transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
