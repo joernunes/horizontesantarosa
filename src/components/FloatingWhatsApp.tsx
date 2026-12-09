@@ -37,7 +37,7 @@ export default function FloatingWhatsApp({
           <div className="bg-emerald-800 text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img
-                src="/images/logo.jpg"
+                src="/images/logo.svg"
                 alt="Horizonte Santa Rosa"
                 referrerPolicy="no-referrer"
                 className="w-10 h-10 rounded-full object-contain bg-white p-0.5 border border-emerald-600 shadow-sm"

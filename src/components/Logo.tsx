@@ -66,7 +66,7 @@ export default function Logo({
     return (
       <div className={`inline-flex items-center ${className}`}>
         <img
-          src="/images/logo.jpg"
+          src="/images/logo.svg"
           alt="Horizonte Santa Rosa Logo"
           referrerPolicy="no-referrer"
           className={`${emblemSizes[size]} object-contain rounded-full shadow-sm`}
