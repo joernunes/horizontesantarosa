@@ -3,6 +3,7 @@ import { Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage, LANGUAGES, LANGUAGE_LABELS } from '../context/LanguageContext';
 import Logo from './Logo';
+import LanguageDropdown from './LanguageDropdown';
 import { currentPage, homePath, pagePath } from '../lib/pages';
 
 export default function Navbar() {
@@ -61,28 +62,7 @@ export default function Navbar() {
               </a>
             ))}
 
-            {/* Language Selector Pill */}
-            <div className={`flex items-center rounded-full p-1 border text-xs font-semibold transition-colors ${
-              isScrolled 
-                ? 'bg-stone-200/70 border-stone-300 text-stone-700' 
-                : 'bg-black/30 border-white/20 text-white backdrop-blur-sm'
-            }`}>
-              {LANGUAGES.map((code) => (
-                <button
-                  key={code}
-                  onClick={() => setLang(code)}
-                  className={`px-2.5 py-1 rounded-full transition-all ${
-                    lang === code
-                      ? 'bg-white text-emerald-900 shadow-sm font-bold'
-                      : 'hover:text-emerald-400 opacity-80 hover:opacity-100'
-                  }`}
-                  title={LANGUAGE_LABELS[code]}
-                  aria-label={LANGUAGE_LABELS[code]}
-                >
-                  {code.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <LanguageDropdown light={!isScrolled} />
 
             <a
               href={`${pagePath('plan', lang)}#reservar`}
