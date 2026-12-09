@@ -23,6 +23,11 @@ const fmt = (d: Date) => d.toISOString().split('T')[0];
 const input = 'w-full border border-stone-300 px-4 py-3 text-stone-800 focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest';
 const label = 'mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-stone-600';
 
+const initialRoom = (): RoomId => {
+  const r = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('room') : null;
+  return r && r in ROOMS ? (r as RoomId) : 'standard';
+};
+
 export default function BookingSection() {
   const { lang, tr } = useLanguage();
   const [step, setStep] = useState<Step>('stay');
@@ -40,7 +45,7 @@ export default function BookingSection() {
   const dayAfter = new Date(today); dayAfter.setDate(today.getDate() + 3);
 
   const [f, setF] = useState<BookingData>({
-    checkIn: fmt(tomorrow), checkOut: fmt(dayAfter), guests: 2, room: 'standard',
+    checkIn: fmt(tomorrow), checkOut: fmt(dayAfter), guests: 2, room: initialRoom(),
     name: '', email: '', phone: '', country: '', notes: '',
   });
   const set = (patch: Partial<BookingData>) => setF((p) => ({ ...p, ...patch }));

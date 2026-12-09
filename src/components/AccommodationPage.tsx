@@ -1,5 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
-import { ROOMS, WHATSAPP_NUMBER, type RoomId } from '../config';
+import { ROOMS, type RoomId } from '../config';
+import { pagePath } from '../lib/pages';
+import RoomCarousel from './RoomCarousel';
 import Eyebrow from './Eyebrow';
 
 const COMMON = ['wifi', 'hotWater', 'breakfast'];
@@ -10,15 +12,6 @@ export default function AccommodationPage() {
   const ids = Object.keys(ROOMS) as RoomId[];
   const prices = ids.map((i) => ROOMS[i].price);
   const caps = ids.map((i) => ROOMS[i].capacity);
-
-  const enquire = (name: string) => {
-    const text = tr(
-      `Olá! Gostaria de saber mais sobre: ${name}.`,
-      `Hello! I would like to know more about: ${name}.`,
-      `Bonjour ! J’aimerais en savoir plus sur : ${name}.`,
-    );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-  };
 
   const facts = [
     [tr('Localização', 'Location', 'Localisation'), tr('Santa Rosa, ilha do Príncipe', 'Santa Rosa, Príncipe Island', 'Santa Rosa, île de Príncipe')],
@@ -33,7 +26,7 @@ export default function AccommodationPage() {
     <>
       {/* Sub-navegação */}
       <div className="border-b border-stone-200 bg-stone-50 pt-[4.5rem] md:pt-20">
-        <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-4 text-sm md:justify-center md:gap-8" aria-label={t('nav.accommodation')}>
+        <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm md:justify-center md:gap-8" aria-label={t('nav.accommodation')}>
           <li className="font-semibold text-stone-900">{tr('Horizonte', 'Horizonte', 'Horizonte')} ›</li>
           {ids.map((id) => (
             <li key={id}>
@@ -68,10 +61,7 @@ export default function AccommodationPage() {
           return (
             <article key={id} id={id} className="mx-auto grid max-w-7xl scroll-mt-32 items-center gap-8 px-5 py-14 sm:px-8 md:grid-cols-2 md:gap-16 md:py-20">
               <div className={i % 2 ? 'md:order-2' : ''}>
-                <div role="img" aria-label={tr('Fotografia do quarto por fornecer', 'Room photo to be provided', 'Photo de la chambre à fournir')}
-                  className="flex aspect-[4/3] w-full items-center justify-center border border-stone-200 bg-stone-100 px-6 text-center text-xs uppercase tracking-[0.18em] text-stone-500">
-                  {tr('Fotografia do quarto por fornecer', 'Room photo to be provided', 'Photo de la chambre à fournir')}
-                </div>
+                <RoomCarousel />
               </div>
               <div>
                 <h2 className="text-3xl text-stone-900 md:text-5xl">{room.name[lang]}</h2>
@@ -83,10 +73,10 @@ export default function AccommodationPage() {
                   {tr('Pequeno-almoço caseiro, Wi-Fi e água quente incluídos.', 'Homemade breakfast, Wi-Fi and hot water included.', 'Petit-déjeuner maison, Wi-Fi et eau chaude inclus.')}
                   {extras.length > 0 && ' ' + tr('Inclui ainda: ', 'Also includes: ', 'Comprend aussi : ') + extras.map((a) => t(`amenity.${a}`).toLowerCase()).join(', ') + '.'}
                 </p>
-                <button type="button" onClick={() => enquire(room.name[lang])}
-                  className="mt-8 border border-stone-800 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 transition-colors hover:bg-stone-900 hover:text-white">
-                  {tr('Perguntar por este quarto', 'Enquire About This Room', 'Se renseigner sur cette chambre')}
-                </button>
+                <a href={`${pagePath('plan', lang)}?room=${id}#reservar`}
+                  className="mt-8 inline-block bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-emerald-900">
+                  {tr('Reservar este quarto', 'Reserve This Room', 'Réserver cette chambre')}
+                </a>
               </div>
             </article>
           );
