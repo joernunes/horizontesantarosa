@@ -1,54 +1,74 @@
 import { useState } from 'react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
 import LegalModal, { type LegalDoc } from './LegalModal';
 import { pagePath } from '../lib/pages';
-import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER } from '../config';
+import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
-  const { lang, tr } = useLanguage();
+  const { lang, t, tr } = useLanguage();
   const [legal, setLegal] = useState<LegalDoc | null>(null);
-  const link = 'transition-colors hover:text-white';
-  const head = 'mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60';
 
   return (
-    <footer id="contacto" className="bg-forest py-16 text-white/80">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Logo size="lg" variant="image" theme="dark" />
-            <p className="mt-6 max-w-sm font-serif text-2xl leading-snug text-white">
+    <footer id="contacto" className="bg-stone-950 text-stone-300 py-16 border-t border-stone-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-stone-800 pb-12">
+          <div>
+            <div className="mb-6">
+              <Logo size="lg" variant="image" theme="dark" />
+            </div>
+            <p className="text-sm text-stone-400 font-light leading-relaxed">
               {tr('Um lugar acolhedor para ficar enquanto descobre a ilha do Príncipe.', 'A welcoming place to stay while discovering the island of Príncipe.', 'Un lieu accueillant pour séjourner en découvrant l’île de Príncipe.')}
             </p>
           </div>
 
-          <nav className="md:col-span-3" aria-label={tr('Explorar', 'Explore', 'Explorer')}>
-            <h4 className={head}>{tr('Explorar', 'Explore', 'Explorer')}</h4>
+          <div>
+            <h4 className="text-white font-semibold mb-6 tracking-wide uppercase text-xs">
+              {t('footer.quickLinks')}
+            </h4>
             <ul className="space-y-3 text-sm">
-              <li><a className={link} href={pagePath('about', lang)}>{tr('A Casa', 'The Guest House', 'La maison')}</a></li>
-              <li><a className={link} href={pagePath('accommodation', lang)}>{tr('Alojamento', 'Accommodation', 'Hébergement')}</a></li>
-              <li><a className={link} href={pagePath('discover', lang)}>{tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe')}</a></li>
-              <li><a className={link} href={pagePath('plan', lang)}>{tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}</a></li>
+              <li><a href={pagePath('about', lang)} className="hover:text-white transition-colors">{tr('A Casa', 'The Guest House', 'La maison')}</a></li>
+              <li><a href={pagePath('accommodation', lang)} className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
+              <li><a href={pagePath('discover', lang)} className="hover:text-white transition-colors">{tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe')}</a></li>
+              <li><a href={pagePath('plan', lang)} className="hover:text-white transition-colors">{tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}</a></li>
             </ul>
-          </nav>
+          </div>
 
-          <div className="md:col-span-4">
-            <h4 className={head}>{tr('Contactos', 'Get in Touch', 'Nous contacter')}</h4>
-            <ul className="space-y-3 text-sm">
-              <li><a className={link} href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp · {PHONE_DISPLAY}</a></li>
-              <li><a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-              <li>{tr('Santa Rosa, ilha do Príncipe, São Tomé e Príncipe', 'Santa Rosa, Príncipe Island, São Tomé and Príncipe', 'Santa Rosa, île de Príncipe, São Tomé-et-Príncipe')}</li>
+          <div>
+            <h4 className="text-white font-semibold mb-6 tracking-wide uppercase text-xs">
+              {t('footer.contact')}
+            </h4>
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-emerald-500" />
+                <span>{ADDRESS_LINES.map((l, i) => (<span key={l}>{i > 0 && <br />}{l}</span>))}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 shrink-0 text-emerald-500" />
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  {PHONE_DISPLAY} (WhatsApp)
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 shrink-0 text-emerald-500" />
+                <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
+                  {EMAIL}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-white/60 md:flex-row md:items-center">
-          <p>&copy; {new Date().getFullYear()} Horizonte Santa Rosa</p>
-          <div className="flex gap-6">
-            <button type="button" onClick={() => setLegal('privacy')} className={link}>{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</button>
-            <button type="button" onClick={() => setLegal('terms')} className={link}>{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</button>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+          <p>&copy; {new Date().getFullYear()} Horizonte Santa Rosa Guest House. {t('footer.rights')}</p>
+          <div className="flex gap-4">
+            <button type="button" onClick={() => setLegal('terms')} className="hover:text-stone-300">{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</button>
+            <button type="button" onClick={() => setLegal('privacy')} className="hover:text-stone-300">{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</button>
           </div>
         </div>
+
       </div>
       <LegalModal doc={legal} onClose={() => setLegal(null)} />
     </footer>
