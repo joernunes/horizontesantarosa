@@ -39,3 +39,8 @@
   h1, h2, h3, .font-serif { font-variant-numeric: lining-nums; }
   html { scroll-behavior: smooth; }
 }
+
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
