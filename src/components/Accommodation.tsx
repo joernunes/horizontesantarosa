@@ -1,5 +1,5 @@
 import { useLanguage } from '../context/LanguageContext';
-import { ROOMS, WHATSAPP_NUMBER, type RoomId } from '../config';
+import { ROOMS, type RoomId } from '../config';
 import Eyebrow from './Eyebrow';
 import { pagePath } from '../lib/pages';
 
@@ -7,15 +7,6 @@ import { pagePath } from '../lib/pages';
 export default function Accommodation() {
   const { lang, t, tr } = useLanguage();
   const ids = Object.keys(ROOMS) as RoomId[];
-
-  const enquire = (name: string) => {
-    const text = tr(
-      `Olá! Gostaria de saber mais sobre: ${name}.`,
-      `Hello! I would like to know more about: ${name}.`,
-      `Bonjour ! J’aimerais en savoir plus sur : ${name}.`,
-    );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <section id="alojamento" className="bg-white py-20 md:py-32">
@@ -52,13 +43,12 @@ export default function Accommodation() {
                   <p className="font-serif text-4xl text-forest">
                     {room.price}€ <span className="font-sans text-xs font-normal text-stone-500">{t('accom.perNight')}</span>
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => enquire(room.name[lang])}
+                  <a
+                    href={`${pagePath('accommodation', lang)}#${id}`}
                     className="border border-forest px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-forest hover:text-white"
                   >
-                    {tr('Perguntar por este quarto', 'Enquire About This Room', 'Se renseigner sur cette chambre')}
-                  </button>
+                    {tr('Ver este quarto', 'View This Room', 'Voir cette chambre')}
+                  </a>
                 </div>
               </li>
             );
