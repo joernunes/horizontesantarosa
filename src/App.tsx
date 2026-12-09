@@ -21,7 +21,6 @@ import FinalCta from './components/FinalCta';
 import AboutPage from './components/AboutPage';
 import AccommodationPage from './components/AccommodationPage';
 import HelpSection from './components/HelpSection';
-import BookingBar from './components/BookingBar';
 import { currentPage } from './lib/pages';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -47,8 +46,7 @@ export default function App() {
           </>}
         </main>
         <Footer />
-        {page === 'accommodation' && <BookingBar />}
-        <FloatingWhatsApp raised={page === 'accommodation'} />
+        <FloatingWhatsApp />
       </div>
     </LanguageProvider>
   );

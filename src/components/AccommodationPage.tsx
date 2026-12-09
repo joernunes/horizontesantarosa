@@ -26,7 +26,7 @@ export default function AccommodationPage() {
     <>
       {/* Sub-navegação */}
       <div className="border-b border-stone-200 bg-stone-50 pt-[4.5rem] md:pt-20">
-        <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm md:justify-center md:gap-8" aria-label={t('nav.accommodation')}>
+        <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm xl:justify-center md:gap-8" aria-label={t('nav.accommodation')}>
           <li className="font-semibold text-stone-900">{tr('Horizonte', 'Horizonte', 'Horizonte')} ›</li>
           {ids.map((id) => (
             <li key={id}>
@@ -40,7 +40,7 @@ export default function AccommodationPage() {
       <section className="bg-stone-50 pb-20 pt-14 text-center md:pb-28 md:pt-20">
         <div className="mx-auto max-w-3xl px-5">
           <div className="flex justify-center"><Eyebrow>{tr('Alojamento', 'Accommodation', 'Hébergement')}</Eyebrow></div>
-          <h1 className="mt-6 text-4xl text-stone-900 md:text-6xl">
+          <h1 className="mt-6 text-3xl text-stone-900 sm:text-4xl md:text-6xl">
             {tr('Horizonte Santa Rosa: encontre o seu lugar para ficar', 'Horizonte Santa Rosa: find your place to stay', 'Horizonte Santa Rosa : trouvez votre place pour séjourner')}
           </h1>
           <p className="mt-8 font-light leading-relaxed text-stone-600 md:text-lg">
@@ -59,7 +59,7 @@ export default function AccommodationPage() {
           const room = ROOMS[id];
           const extras = room.amenities.filter((a) => !COMMON.includes(a));
           return (
-            <article key={id} id={id} className="mx-auto grid max-w-7xl scroll-mt-32 items-center gap-8 px-5 py-14 sm:px-8 md:grid-cols-2 md:gap-16 md:py-20">
+            <article key={id} id={id} className="mx-auto grid max-w-7xl scroll-mt-32 grid-cols-[minmax(0,1fr)] items-center gap-8 px-5 py-14 sm:px-8 md:grid-cols-2 md:gap-12 md:py-20 lg:gap-16">
               <div className={i % 2 ? 'md:order-2' : ''}>
                 <RoomCarousel />
               </div>
@@ -97,7 +97,7 @@ export default function AccommodationPage() {
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h3 className="text-center text-3xl text-stone-900 md:text-4xl">{tr('Dados da casa e dos quartos', 'House and room details', 'Informations sur la maison et les chambres')}</h3>
-          <dl className="mt-10 grid gap-x-16 border-t border-stone-200 md:grid-cols-2">
+          <dl className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-16 border-t border-stone-200 md:grid-cols-2">
             {facts.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-6 border-b border-stone-200 py-4">
                 <dt className="text-sm text-stone-500">{k}</dt>
