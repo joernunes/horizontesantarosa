@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { X, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { homePath, pagePath } from '../lib/pages';
@@ -29,7 +30,13 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  const reduce = useReducedMotion();
+  const ease = [0.22, 1, 0.36, 1] as const;
+  const rise = (i: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.2 + i * 0.07, ease },
+  });
 
   const main = [
     { name: tr('A Casa', 'The Guest House', 'La maison'), href: pagePath('about', lang) },
@@ -44,10 +51,16 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
   ];
 
   return createPortal(
-    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={tr('Menu', 'Menu', 'Menu')}
+    <AnimatePresence>
+      {open && (
+    <motion.div id="mobile-menu" role="dialog" aria-modal="true" aria-label={tr('Menu', 'Menu', 'Menu')}
+      initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.6 }}
+      animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
+      exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.6 }}
+      transition={{ duration: reduce ? 0 : 0.5, ease }}
       className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-white text-stone-900 lg:hidden">
       {/* Barra superior */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-stone-200 px-5 py-4">
+      <motion.div {...rise(-1)} className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-stone-200 px-5 py-4">
         <button ref={closeRef} type="button" onClick={onClose} aria-label={tr('Fechar menu', 'Close menu', 'Fermer le menu')}
           className="flex w-fit items-center gap-2 border border-stone-300 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-800 transition-colors hover:bg-stone-100">
           <X className="h-4 w-4" /> {tr('Fechar', 'Close', 'Fermer')}
@@ -56,28 +69,28 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           <Logo size="md" variant="image" theme="light" />
         </a>
         <span />
-      </div>
+      </motion.div>
 
       <div className="flex flex-1 flex-col px-5 pb-8 pt-6">
-        <a href={`${pagePath('plan', lang)}#reservar`} onClick={onClose}
+        <motion.a {...rise(0)} href={`${pagePath('plan', lang)}#reservar`} onClick={onClose}
           className="block bg-forest px-4 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-emerald-900">
           {tr('Reservar agora', 'Book now', 'Réserver maintenant')}
-        </a>
+        </motion.a>
 
         <nav aria-label={tr('Principal', 'Main', 'Principal')} className="mt-8">
           <ul className="border-t border-stone-200">
-            {main.map((l) => (
-              <li key={l.href} className="border-b border-stone-200">
+            {main.map((l, i) => (
+              <motion.li key={l.href} {...rise(1 + i)} className="border-b border-stone-200">
                 <a href={l.href} onClick={onClose} className="group flex items-center justify-between gap-4 py-5">
                   <span className="font-serif text-3xl text-stone-900 sm:text-4xl">{l.name}</span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" />
                 </a>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </nav>
 
-        <ul className="mt-8 space-y-4">
+        <motion.ul {...rise(5)} className="mt-8 space-y-4">
           {secondary.map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={onClose} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -86,14 +99,16 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
               </a>
             </li>
           ))}
-        </ul>
+        </motion.ul>
 
-        <div className="mt-auto pt-10">
+        <motion.div {...rise(6)} className="mt-auto pt-10">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500">{tr('Idioma', 'Language', 'Langue')}</p>
           <LanguageDropdown variant="menu" />
-        </div>
+        </motion.div>
       </div>
-    </div>,
+    </motion.div>
+      )}
+    </AnimatePresence>,
     document.body,
   );
 }
