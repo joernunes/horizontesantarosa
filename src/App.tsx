@@ -35,7 +35,7 @@ export default function App() {
           {page === 'about' ? <><AboutPage /><Gallery /></> :
           page === 'accommodation' ? <AccommodationPage /> :
           page === 'discover' ? <div className="pt-16 md:pt-20"><Discover /><Services /></div> :
-          page === 'plan' ? <div className="pt-16 md:pt-20"><Arrival /><BookingSection /><LocationSection /><FAQSection /></div> : <>
+          page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /></div> : <>
           <Hero />
           <About />
           <Property />
