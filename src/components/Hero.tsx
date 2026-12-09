@@ -1,9 +1,8 @@
 import { useLanguage } from '../context/LanguageContext';
-import { pagePath } from '../lib/pages';
 
-/** 01 — The Welcome: fotografia a toda a janela, copy curta, dois CTA. */
+/** 01 — The Welcome: fotografia a toda a janela, copy editorial, sem botões. */
 export default function Hero() {
-  const { tr, lang } = useLanguage();
+  const { tr } = useLanguage();
 
   return (
     <header className="relative flex min-h-[90svh] w-full flex-col justify-end overflow-hidden bg-forest">
@@ -16,23 +15,22 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative mx-auto w-full max-w-4xl px-5 pb-12 pt-32 text-center md:pb-20">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
-          {tr('Bem-vindo à Horizonte Santa Rosa', 'Welcome to Horizonte Santa Rosa', 'Bienvenue à Horizonte Santa Rosa')}
-        </p>
-        <h1 className="text-[2.6rem] leading-[1.05] text-white md:text-7xl">
-          {tr('Um acolhimento caloroso espera por si no Príncipe.', 'A Warm Welcome Awaits in Príncipe.', 'Un accueil chaleureux vous attend à Príncipe.')}
-        </h1>
-        <p className="mt-4 text-base font-light tracking-wide text-white/90 md:text-xl">
-          {tr('Descubra a ilha. Sinta-se em casa.', 'Discover the island. Feel at home.', 'Découvrez l’île. Sentez-vous chez vous.')}
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={pagePath('about', lang)} className="w-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-stone-100 sm:w-auto">
-            {tr('Explorar a Guest House', 'Explore the Guest House', 'Explorer la maison d’hôtes')}
-          </a>
-          <a href={pagePath('plan', lang) + '#reservar'} className="w-full border border-white/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-forest sm:w-auto">
-            {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
-          </a>
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-8 md:pb-24">
+        <div className="max-w-3xl">
+          <p className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+            <span aria-hidden className="h-px w-10 bg-white/70" />
+            {tr('Ilha do Príncipe · São Tomé e Príncipe', 'Príncipe Island · São Tomé and Príncipe', 'Île de Príncipe · São Tomé-et-Príncipe')}
+          </p>
+          <h1 className="mt-6 text-[2.6rem] leading-[1.02] text-white md:text-7xl lg:text-8xl">
+            {tr('Um acolhimento caloroso espera por si no Príncipe.', 'A Warm Welcome Awaits in Príncipe.', 'Un accueil chaleureux vous attend à Príncipe.')}
+          </h1>
+          <p className="mt-6 max-w-md font-serif text-xl italic text-white/90 md:text-2xl">
+            {tr('Descubra a ilha. Sinta-se em casa.', 'Discover the island. Feel at home.', 'Découvrez l’île. Sentez-vous chez vous.')}
+          </p>
+        </div>
+        <div className="mt-12 flex items-center justify-between border-t border-white/30 pt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+          <span>Horizonte Santa Rosa</span>
+          <span aria-hidden className="hidden sm:inline">{tr('Deslize para descobrir', 'Scroll to discover', 'Faites défiler')} ↓</span>
         </div>
       </div>
     </header>
