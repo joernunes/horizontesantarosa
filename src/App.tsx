@@ -20,6 +20,7 @@ import Arrival from './components/Arrival';
 import FinalCta from './components/FinalCta';
 import AboutPage from './components/AboutPage';
 import AccommodationPage from './components/AccommodationPage';
+import HelpSection from './components/HelpSection';
 import BookingBar from './components/BookingBar';
 import { currentPage } from './lib/pages';
 import Footer from './components/Footer';
@@ -35,7 +36,7 @@ export default function App() {
           {page === 'about' ? <><AboutPage /><Gallery /></> :
           page === 'accommodation' ? <AccommodationPage /> :
           page === 'discover' ? <div className="pt-16 md:pt-20"><Discover /><Services /></div> :
-          page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /></div> : <>
+          page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /><HelpSection /></div> : <>
           <Hero />
           <About />
           <Property />

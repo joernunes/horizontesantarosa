@@ -1,6 +1,7 @@
 import React, { useState, useId } from 'react';
 import { MessageCircle, Mail, Calendar, Users, BedDouble, CheckCircle2, ArrowRight, RotateCcw, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { pagePath } from '../lib/pages';
 import { ROOMS, EMAIL, WHATSAPP_NUMBER, type RoomId } from '../config';
 
 interface BookingData {
@@ -138,50 +139,20 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
         <div className="mb-12 text-center">
           <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
             <span className="h-px w-8 bg-forest/40" />
-            {t('booking.badge')}
+            {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
           </p>
-          <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">{t('booking.title')}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base font-light text-stone-600 md:text-lg">{t('booking.subtitle')}</p>
+          <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">{tr('O seu tempo no Príncipe começa aqui.', 'Your time in Príncipe starts here.', 'Votre temps à Príncipe commence ici.')}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-base font-light text-stone-600 md:text-lg">{tr('Escolha as datas, o quarto e envie-nos o seu pedido. Teremos todo o gosto em ajudar a planear a estadia.', 'Choose your dates, select your room and send us your enquiry. We’ll be happy to help you plan your stay.', 'Choisissez vos dates, votre chambre et envoyez-nous votre demande. Nous serons heureux de vous aider à préparer votre séjour.')}</p>
         </div>
 
         {/* Booking Card */}
         <div className="bg-white text-stone-900 p-6 sm:p-10 border border-stone-200">
           
-          {/* Progress Indicator */}
-          <div className="grid grid-cols-3 items-start gap-2 mb-8 pb-6 border-b border-stone-100 text-center sm:flex sm:items-center sm:justify-between sm:text-left sm:text-sm">
-            <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
-                step === 'dates' ? 'bg-emerald-800 text-white' : 'bg-emerald-100 text-emerald-800'
-              }`}>
-                1
-              </span>
-              <span className={`max-w-full break-words text-[11px] leading-tight sm:text-sm ${step === 'dates' ? 'font-semibold text-stone-900' : 'text-stone-500'}`}>
-                {t('booking.step1')}
-              </span>
-            </div>
-            <div className="hidden h-0.5 flex-1 mx-3 bg-stone-200 sm:block" />
-            <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
-                step === 'details' ? 'bg-emerald-800 text-white' : step === 'success' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-400'
-              }`}>
-                2
-              </span>
-              <span className={`max-w-full break-words text-[11px] leading-tight sm:text-sm ${step === 'details' ? 'font-semibold text-stone-900' : 'text-stone-500'}`}>
-                {t('booking.step2')}
-              </span>
-            </div>
-            <div className="hidden h-0.5 flex-1 mx-3 bg-stone-200 sm:block" />
-            <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
-                step === 'success' ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-400'
-              }`}>
-                3
-              </span>
-              <span className={`max-w-full break-words text-[11px] leading-tight sm:text-sm ${step === 'success' ? 'font-semibold text-stone-900' : 'text-stone-500'}`}>
-                {t('booking.step3')}
-              </span>
-            </div>
-          </div>
+          {step !== 'success' && (
+            <p className="mb-8 border-b border-stone-200 pb-5 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+              {tr('Passo', 'Step', 'Étape')} {step === 'dates' ? 1 : 2} {tr('de', 'of', 'sur')} 2 · <span className="text-stone-900">{step === 'dates' ? tr('A sua estadia', 'Your stay', 'Votre séjour') : tr('Os seus dados', 'Your details', 'Vos coordonnées')}</span>
+            </p>
+          )}
 
           {/* Step 1: Dates & Room */}
           {step === 'dates' && (
@@ -266,16 +237,19 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     {tr('Duração estimada:', 'Duration:', 'Durée :')} {nights} {nights === 1 ? (tr('noite', 'night', 'nuit')) : (tr('noites', 'nights', 'nuits'))}
                   </span>
                   <span className="text-xs text-emerald-800 font-semibold">
-                    ✓ {tr('Pequeno-almoço caseiro e Wi-Fi incluídos', 'Homemade breakfast & High-speed Wi-Fi included', 'Petit-déjeuner maison et Wi-Fi inclus')}
+                    ✓ {tr('Pequeno-almoço caseiro e Wi-Fi incluídos', 'Homemade breakfast and Wi-Fi included', 'Petit-déjeuner maison et Wi-Fi inclus')}
                   </span>
                 </div>
                 <div className="text-center sm:text-right">
                   <span className="text-xs text-stone-400 block">{t('booking.totalEstimated')}</span>
-                  <span className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+                  <span className="font-serif text-4xl text-stone-900">
                     {estimatedTotal} €
                   </span>
                 </div>
               </div>
+              <p className="text-xs font-light text-stone-500">
+                {nights} × {pricePerNight} € · {tr('Estimativa ilustrativa. A disponibilidade e o preço final são confirmados pela nossa equipa.', 'Illustrative estimate. Availability and final price require confirmation by our team.', 'Estimation indicative. La disponibilité et le prix final sont confirmés par notre équipe.')}
+              </p>
 
               <button 
                 type="submit" 
@@ -361,6 +335,10 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                 </div>
               </div>
 
+              <p className="border-l-2 border-forest bg-stone-50 px-4 py-3 text-xs leading-relaxed text-stone-600">
+                {tr('O seu pedido não confirma a reserva. A nossa equipa contacta-o para confirmar a disponibilidade e o preço final.', 'Your enquiry does not confirm a reservation. Our team will contact you to confirm availability and the final price.', 'Votre demande ne confirme pas la réservation. Notre équipe vous contactera pour confirmer la disponibilité et le prix final.')}
+              </p>
+
               {/* Action Buttons */}
               <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row gap-3">
                 <button 
@@ -379,7 +357,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                   className="sm:w-1/2 py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <MessageCircle className="w-5 h-5 fill-current" />
-                  <span>{t('booking.sendWhatsApp')}</span>
+                  <span>{tr('Enviar pedido por WhatsApp', 'Send Enquiry via WhatsApp', 'Envoyer la demande par WhatsApp')}</span>
                 </button>
 
                 <button 
@@ -409,11 +387,11 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
               </div>
               
               <h3 className="text-2xl sm:text-3xl font-bold text-stone-900 mb-2 tracking-tight">
-                {t('booking.successTitle')}
+                {tr('Pedido pronto para enviar', 'Your enquiry is ready', 'Votre demande est prête')}
               </h3>
               
               <p className="text-stone-600 text-sm sm:text-base max-w-md mx-auto mb-6">
-                {t('booking.successDesc')}
+                {tr('Confirme que enviou a mensagem por WhatsApp ou e-mail; se não, copie o resumo. A nossa equipa responde para confirmar a disponibilidade. Este pedido não é uma reserva confirmada.', 'Please check that you sent the message by WhatsApp or email; if not, copy the summary. Our team will reply to confirm availability. This enquiry is not a confirmed reservation.', 'Vérifiez que vous avez envoyé le message par WhatsApp ou e-mail ; sinon, copiez le résumé. Notre équipe vous répondra pour confirmer la disponibilité. Cette demande n’est pas une réservation confirmée.')}
               </p>
 
               {/* Reservation summary box */}
@@ -441,7 +419,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                 </div>
 
                 <div className="grid grid-cols-2 gap-y-2 text-xs sm:text-sm text-stone-700">
-                  <span className="text-stone-500">{tr('Acomodação:', 'Room:', 'Hébergement :')}</span>
+                  <span className="text-stone-500">{tr('Quarto:', 'Room:', 'Chambre :')}</span>
                   <span className="font-semibold text-stone-900">{room}</span>
                   <span className="text-stone-500">{tr('Check-in / Out:', 'Dates:', 'Dates :')}</span>
                   <span>{formData.checkIn} — {formData.checkOut} ({nights} n.)</span>
@@ -460,10 +438,10 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                   {t('booking.newSimulation')}
                 </button>
                 <a 
-                  href="#alojamento"
+                  href={pagePath('accommodation', lang)}
                   className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  {tr('Ver Mais Fotos dos Quartos', 'Explore Rooms', 'Voir les hébergements')}
+                  {tr('Ver os quartos', 'Explore Rooms', 'Voir les chambres')}
                 </a>
               </div>
             </div>
