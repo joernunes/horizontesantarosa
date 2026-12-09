@@ -23,7 +23,7 @@ import AccommodationPage from './components/AccommodationPage';
 import HelpSection from './components/HelpSection';
 import { currentPage } from './lib/pages';
 import Footer from './components/Footer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+// import FloatingWhatsApp from './components/FloatingWhatsApp'; // oculto por agora
 
 export default function App() {
   const page = currentPage();
@@ -46,7 +46,7 @@ export default function App() {
           </>}
         </main>
         <Footer />
-        <FloatingWhatsApp />
+        {/* <FloatingWhatsApp /> — oculto por agora */}
       </div>
     </LanguageProvider>
   );
