@@ -47,7 +47,7 @@ export default function RoomCarousel({ photos = [], placeholders = 3 }: { photos
       <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2">
         {Array.from({ length: count }, (_, i) => (
           <button key={i} type="button" onClick={() => go(i)} aria-label={`${i + 1}/${count}`} aria-current={i === index}
-            className={`h-2 w-2 rounded-full border border-stone-500 transition-colors ${i === index ? 'bg-stone-700' : 'bg-white/80'}`} />
+            className={`h-2 w-2 border border-stone-500 transition-colors ${i === index ? 'bg-stone-700' : 'bg-white/80'}`} />
         ))}
       </div>
     </div>

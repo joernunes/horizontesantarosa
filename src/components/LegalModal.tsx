@@ -102,12 +102,12 @@ export default function LegalModal({ doc, onClose }: { doc: LegalDoc | null; onC
       aria-label={c.title}
     >
       <div
-        className="bg-white text-stone-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl"
+        className="bg-white text-stone-800 max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-stone-500 hover:bg-stone-100"
+          className="absolute top-4 right-4 p-2 text-stone-500 hover:bg-stone-100"
           aria-label={tr('Fechar', 'Close', 'Fermer')}
         >
           <X className="w-5 h-5" />

@@ -32,7 +32,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-stone-50/95 backdrop-blur-sm shadow-sm py-2.5' : 'bg-transparent py-4'
+        isScrolled ? 'bg-stone-50/95 backdrop-blur-sm py-2.5' : 'bg-transparent py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,13 +66,13 @@ export default function Navbar() {
 
             <a
               href={`${pagePath('plan', lang)}#reservar`}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm ${
+              className={`px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors ${
                 isScrolled
-                  ? 'bg-emerald-800 text-white hover:bg-emerald-900'
-                  : 'bg-white text-emerald-950 hover:bg-stone-100'
+                  ? 'bg-forest text-white hover:bg-emerald-900'
+                  : 'bg-white text-forest hover:bg-stone-100'
               }`}
             >
-              {tr('Contactar', 'Enquire', 'Nous écrire')}
+              {tr('Reservar', 'Reserve', 'Réserver')}
             </a>
           </div>
 
@@ -81,7 +81,7 @@ export default function Navbar() {
             {/* Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-1.5 rounded-lg ${isScrolled ? 'text-stone-800' : 'text-white'}`}
+              className={`p-1.5 ${isScrolled ? 'text-stone-800' : 'text-white'}`}
               aria-label={tr('Abrir menu', 'Open menu', 'Ouvrir le menu')}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -98,7 +98,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white border-b border-stone-200 shadow-xl lg:hidden"
+            className="absolute top-full left-0 w-full bg-white border-b border-stone-200 lg:hidden"
           >
             <div className="flex flex-col px-6 py-6 space-y-3">
               {navLinks.map((link) => (
@@ -119,7 +119,7 @@ export default function Navbar() {
                     <button
                       key={code}
                       onClick={() => setLang(code)}
-                      className={`px-3 py-1 rounded-lg text-xs font-bold ${
+                      className={`px-3 py-1 text-xs font-bold ${
                         lang === code ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-700'
                       }`}
                     >
@@ -132,9 +132,9 @@ export default function Navbar() {
               <a
                 href={`${pagePath('plan', lang)}#reservar`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 px-4 py-3.5 bg-emerald-800 text-white text-center rounded-xl font-semibold shadow-sm"
+                className="mt-4 bg-forest px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
               >
-                {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
+                {tr('Reservar', 'Reserve', 'Réserver')}
               </a>
             </div>
           </motion.div>
