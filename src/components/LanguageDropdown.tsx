@@ -3,7 +3,8 @@ import { ChevronDown, Check } from 'lucide-react';
 import { useLanguage, LANGUAGES, LANGUAGE_LABELS } from '../context/LanguageContext';
 
 /** Seletor de idioma em dropdown. `light` = sobre fundo transparente (texto branco). */
-export default function LanguageDropdown({ light = false }: { light?: boolean }) {
+export default function LanguageDropdown({ light = false, variant = 'header' }: { light?: boolean; variant?: 'header' | 'menu' }) {
+  const menu = variant === 'menu';
   const { lang, setLang } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -25,16 +26,18 @@ export default function LanguageDropdown({ light = false }: { light?: boolean })
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={LANGUAGE_LABELS[lang]}
-        className={`flex items-center gap-1.5 border-b py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
-          light ? 'border-white/60 text-white hover:border-white' : 'border-stone-300 text-stone-800 hover:border-forest hover:text-forest'
-        }`}
+        className={menu
+          ? 'flex w-full items-center justify-between border border-stone-300 px-4 py-3.5 text-left text-sm text-stone-900 transition-colors hover:border-forest'
+          : `flex items-center gap-1.5 border-b py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+              light ? 'border-white/60 text-white hover:border-white' : 'border-stone-300 text-stone-800 hover:border-forest hover:text-forest'
+            }`}
       >
-        {lang.toUpperCase()}
+        {menu ? LANGUAGE_LABELS[lang] : lang.toUpperCase()}
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <ul role="listbox" aria-label="Language" className="absolute right-0 top-full z-50 mt-2 min-w-[10rem] border border-stone-200 bg-white py-1">
+        <ul role="listbox" aria-label="Language" className={`absolute z-50 border border-stone-200 bg-white py-1 ${menu ? 'inset-x-0 bottom-full mb-2' : 'right-0 top-full mt-2 min-w-[10rem]'}`}>
           {LANGUAGES.map((code) => (
             <li key={code} role="option" aria-selected={code === lang}>
               <button

@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useLanguage, LANGUAGES, LANGUAGE_LABELS } from '../context/LanguageContext';
+import { Menu } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
 import LanguageDropdown from './LanguageDropdown';
+import MobileMenu from './MobileMenu';
 import { currentPage, homePath, pagePath } from '../lib/pages';
 
 export default function Navbar() {
   const [scrolled, setIsScrolled] = useState(false);
   const page = currentPage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { lang, setLang, t, tr } = useLanguage();
+  const { lang, t, tr } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,66 +80,20 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center gap-3">
             {/* Hamburger Button */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => setMobileMenuOpen(true)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
               className={`p-1.5 ${isScrolled ? 'text-stone-800' : 'text-white'}`}
               aria-label={tr('Abrir menu', 'Open menu', 'Ouvrir le menu')}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6" />
             </button>
           </div>
 
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white border-b border-stone-200 lg:hidden"
-          >
-            <div className="flex flex-col px-6 py-6 space-y-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-stone-800 font-medium text-base py-1 hover:text-emerald-800 transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-              
-              <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">Idioma / Language:</span>
-                <div className="flex gap-2">
-                  {LANGUAGES.map((code) => (
-                    <button
-                      key={code}
-                      onClick={() => setLang(code)}
-                      className={`px-3 py-1 text-xs font-bold ${
-                        lang === code ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-700'
-                      }`}
-                    >
-                      {LANGUAGE_LABELS[code]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <a
-                href={`${pagePath('plan', lang)}#reservar`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-4 bg-forest px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
-              >
-                {tr('Reservar agora', 'Book now', 'Réserver maintenant')}
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
     </nav>
   );
 }
