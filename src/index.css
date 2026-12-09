@@ -1,15 +1,12 @@
 @import "tailwindcss";
 
-/* Identidade: Forest #294D3C · Ivory #F7F5EF · Sand #E8E0CF · Earth #A66F4F.
+/* Identidade: Forest #294D3C · White #FFF · Off-White #F5F7F5 · Charcoal #252B26 · Sage #7B887F · Grey-Green #E8ECE9.
    As cores emerald/stone são remapeadas para esta paleta, para que todo o site a herde. */
 @theme {
   --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
 
   --color-forest: #294D3C;
-  --color-ivory: #F7F5EF;
-  --color-sand: #E8E0CF;
-  --color-earth: #A66F4F;
 
   --color-emerald-50: #F1F5F2;
   --color-emerald-100: #E1EAE4;
@@ -23,15 +20,15 @@
   --color-emerald-900: #213F31;
   --color-emerald-950: #162A21;
 
-  --color-stone-50: #F7F5EF;
-  --color-stone-100: #F0ECE0;
-  --color-stone-200: #E8E0CF;
-  --color-stone-300: #D6CCB6;
-  --color-stone-400: #A9A593;
-  --color-stone-500: #77776E;
-  --color-stone-600: #5C5E55;
-  --color-stone-700: #444841;
-  --color-stone-800: #333832;
+  --color-stone-50: #F5F7F5;
+  --color-stone-100: #EEF1EF;
+  --color-stone-200: #E8ECE9;
+  --color-stone-300: #D3DAD5;
+  --color-stone-400: #A3AEA6;
+  --color-stone-500: #7B887F;
+  --color-stone-600: #5E6B62;
+  --color-stone-700: #444D47;
+  --color-stone-800: #333A35;
   --color-stone-900: #252B26;
   --color-stone-950: #181C19;
 }

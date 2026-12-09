@@ -47,12 +47,12 @@ export default function Arrival() {
             {tr('Chegar a uma ilha sem incertezas.', 'Arriving on an island, without the guesswork.', 'Arriver sur une île sans incertitude.')}
           </h2>
         </div>
-        <div className="mt-14 grid gap-10 border-t border-sand pt-10 md:grid-cols-3 md:gap-14">
+        <div className="mt-14 grid gap-10 border-t border-stone-200 pt-10 md:grid-cols-3 md:gap-14">
           {blocks.map((b) => (
             <div key={b.title}>
               <h3 className="text-3xl text-stone-900">{b.title}</h3>
               <p className="mt-3 font-light leading-relaxed text-stone-600">{b.text}</p>
-              <a href={b.href} className="mt-5 inline-block border-b border-forest pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest hover:border-earth hover:text-earth">
+              <a href={b.href} className="mt-5 inline-block border-b border-forest pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
                 {b.cta}
               </a>
             </div>

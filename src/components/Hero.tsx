@@ -26,7 +26,7 @@ export default function Hero() {
           {tr('Descubra a ilha. Sinta-se em casa.', 'Discover the island. Feel at home.', 'Découvrez l’île. Sentez-vous chez vous.')}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="#casa" className="w-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-sand sm:w-auto">
+          <a href="#casa" className="w-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-stone-100 sm:w-auto">
             {tr('Explorar a Guest House', 'Explore the Guest House', 'Explorer la maison d’hôtes')}
           </a>
           <a href="#reservar" className="w-full border border-white/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-forest sm:w-auto">

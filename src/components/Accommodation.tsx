@@ -27,12 +27,12 @@ export default function Accommodation() {
           <p className="mt-5 font-light leading-relaxed text-stone-600 md:text-lg">{t('accom.subtitle')}</p>
         </div>
 
-        <ul className="mt-14 border-t border-sand">
+        <ul className="mt-14 border-t border-stone-200">
           {ids.map((id, i) => {
             const room = ROOMS[id];
             return (
-              <li key={id} className="grid gap-6 border-b border-sand py-10 md:grid-cols-12 md:gap-10">
-                <p className="font-serif text-5xl text-earth/70 md:col-span-1">{String(i + 1).padStart(2, '0')}</p>
+              <li key={id} className="grid gap-6 border-b border-stone-200 py-10 md:grid-cols-12 md:gap-10">
+                <p className="font-serif text-5xl text-forest/60 md:col-span-1">{String(i + 1).padStart(2, '0')}</p>
                 <div className="md:col-span-4">
                   <h3 className="text-3xl text-stone-900 md:text-4xl">{room.name[lang]}</h3>
                   <p className="mt-2 text-sm text-stone-500">
@@ -42,7 +42,7 @@ export default function Accommodation() {
                 <ul className="space-y-1.5 text-sm font-light text-stone-700 md:col-span-4">
                   {room.amenities.map((a) => (
                     <li key={a} className="flex items-center gap-2.5">
-                      <span className="h-px w-4 bg-earth/70" />
+                      <span className="h-px w-4 bg-forest/50" />
                       {t(`amenity.${a}`)}
                     </li>
                   ))}
@@ -63,7 +63,7 @@ export default function Accommodation() {
             );
           })}
         </ul>
-        <a href="#reservar" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-earth hover:text-earth">
+        <a href="#reservar" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
           {tr('Planear a estadia', 'Plan Your Stay', 'Planifier votre séjour')}
         </a>
       </div>

@@ -21,7 +21,7 @@ export default function Experience() {
   ];
 
   return (
-    <section id="estadia" className="bg-sand/50 py-20 md:py-32">
+    <section id="estadia" className="bg-stone-50 py-20 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:order-2 lg:col-span-5">
           <img
@@ -39,7 +39,7 @@ export default function Experience() {
           <ol className="mt-12 divide-y divide-stone-300/70 border-y border-stone-300/70">
             {moments.map((m, i) => (
               <li key={m.title} className="grid gap-2 py-7 md:grid-cols-[3rem_1fr] md:gap-6">
-                <span className="font-serif text-2xl text-earth">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-2xl text-forest">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="text-2xl text-stone-900 md:text-3xl">{m.title}</h3>
                   <p className="mt-2 font-light leading-relaxed text-stone-600">{m.text}</p>
@@ -47,7 +47,7 @@ export default function Experience() {
               </li>
             ))}
           </ol>
-          <a href="#servicos" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-earth hover:text-earth">
+          <a href="#servicos" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
             {tr('Descobrir os Nossos Serviços', 'Discover Our Services', 'Découvrir nos services')}
           </a>
         </div>

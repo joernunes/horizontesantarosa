@@ -62,7 +62,7 @@ export default function Services() {
   };
 
   return (
-    <section id="servicos" className="bg-ivory py-20 md:py-32">
+    <section id="servicos" className="bg-stone-50 py-20 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <Eyebrow>{tr('Os Detalhes', 'The Details', 'Les détails')}</Eyebrow>
@@ -72,9 +72,9 @@ export default function Services() {
           <p className="mt-5 font-light leading-relaxed text-stone-600 md:text-lg">{t('services.subtitle')}</p>
         </div>
 
-        <ul className="mt-14 border-t border-sand">
+        <ul className="mt-14 border-t border-stone-200">
           {services.map((service) => (
-            <li key={service.id} className="border-b border-sand">
+            <li key={service.id} className="border-b border-stone-200">
               <button
                 type="button"
                 onClick={() => handleCard(service.id)}
