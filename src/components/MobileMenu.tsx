@@ -62,8 +62,8 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
       {/* Barra superior */}
       <motion.div {...rise(-1)} className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-stone-200 px-5 py-4">
         <button ref={closeRef} type="button" onClick={onClose} aria-label={tr('Fechar menu', 'Close menu', 'Fermer le menu')}
-          className="flex w-fit items-center gap-2 border border-stone-300 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-800 transition-colors hover:bg-stone-100">
-          <X className="h-4 w-4" /> {tr('Fechar', 'Close', 'Fermer')}
+          className="flex h-10 w-10 items-center justify-center border border-stone-300 text-stone-800 transition-colors hover:bg-stone-100">
+          <X className="h-5 w-5" />
         </button>
         <a href={homePath(lang)} onClick={onClose} aria-label="Horizonte Santa Rosa">
           <Logo size="md" variant="image" theme="light" />
