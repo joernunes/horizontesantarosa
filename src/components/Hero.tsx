@@ -8,7 +8,7 @@ export default function Hero() {
     <div className="relative h-screen min-h-[640px] w-full flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0 z-0 scale-105 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-        style={{ backgroundImage: 'url("/images/panoramic-view.jpg")' }}
+        style={{ backgroundImage: 'url("/images/hero.jpeg")' }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-900/40 to-stone-950/80" />
       </div>
