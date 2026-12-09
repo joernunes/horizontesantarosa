@@ -20,6 +20,7 @@ import Arrival from './components/Arrival';
 import FinalCta from './components/FinalCta';
 import AboutPage from './components/AboutPage';
 import LegalPage from './components/LegalPage';
+import DiscoverGallery from './components/DiscoverGallery';
 import AccommodationPage from './components/AccommodationPage';
 import HelpSection from './components/HelpSection';
 import { currentPage } from './lib/pages';
@@ -36,7 +37,7 @@ export default function App() {
           {page === 'about' ? <><AboutPage /><Gallery /></> :
           page === 'accommodation' ? <AccommodationPage /> :
           page === 'terms' || page === 'privacy' ? <LegalPage id={page} /> :
-          page === 'discover' ? <div className="pt-16 md:pt-20"><Discover /><Services /></div> :
+          page === 'discover' ? <><Discover /><DiscoverGallery /><Services /></> :
           page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /><HelpSection /></div> : <>
           <Hero />
           <About />
