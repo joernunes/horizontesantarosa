@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
 import LegalModal, { type LegalDoc } from './LegalModal';
-import { EMAIL, PHONE_DISPLAY, PHONE_DISPLAY_2, WHATSAPP_NUMBER, WHATSAPP_NUMBER_2, ADDRESS_LINES } from '../config';
+import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
   const { lang, t, tr } = useLanguage();
@@ -69,12 +69,6 @@ export default function Footer() {
                 <Phone className="w-4 h-4 shrink-0 text-emerald-500" />
                 <a href={`tel:+${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors">
                   {PHONE_DISPLAY} (WhatsApp)
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 shrink-0 text-emerald-500" />
-                <a href={`tel:+${WHATSAPP_NUMBER_2}`} className="hover:text-white transition-colors">
-                  {PHONE_DISPLAY_2} (WhatsApp)
                 </a>
               </li>
               <li className="flex items-center gap-3">
