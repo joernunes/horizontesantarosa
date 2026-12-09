@@ -96,24 +96,8 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Right Bar: Language Switcher + Hamburger */}
+          {/* Mobile Right Bar: Hamburger (o idioma fica dentro do menu) */}
           <div className="lg:hidden flex items-center gap-3">
-            {/* Mobile Lang Switcher */}
-            <div className={`flex items-center rounded-full p-0.5 border text-[11px] font-bold ${
-              isScrolled ? 'bg-stone-100 border-stone-300 text-stone-800' : 'bg-black/40 border-white/30 text-white'
-            }`}>
-              {LANGUAGES.map((code) => (
-                <button
-                  key={code}
-                  onClick={() => setLang(code)}
-                  aria-label={LANGUAGE_LABELS[code]}
-                  className={`px-2 py-1 rounded-full ${lang === code ? 'bg-white text-emerald-900' : 'opacity-80'}`}
-                >
-                  {code.toUpperCase()}
-                </button>
-              ))}
-            </div>
-
             {/* Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
