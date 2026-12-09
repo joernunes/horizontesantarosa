@@ -31,16 +31,10 @@ export default function About() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 relative">
+          <div className="mx-auto grid w-full max-w-sm grid-cols-1 gap-4 sm:gap-6 relative">
             {[
               {
-                src: '/images/guest-house-exterior.jpg',
-                alt: t('about.photoExteriorDesc'),
-                tag: t('about.photoExteriorTag'),
-                className: 'mt-8',
-              },
-              {
-                src: '/images/guest-house-facade.jpg',
+                src: '/images/bangalo-noite.jpg',
                 alt: t('about.photoFacadeDesc'),
                 tag: t('about.photoFacadeTag'),
                 className: '',

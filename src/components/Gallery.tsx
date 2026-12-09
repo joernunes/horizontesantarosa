@@ -26,21 +26,9 @@ export default function Gallery() {
   const images: GalleryItem[] = [
     {
       type: 'photo',
-      src: '/images/guest-house-exterior.jpg',
-      alt: tr('Casa de hóspedes rodeada por árvores e vegetação', 'Guest house surrounded by trees and vegetation', 'Maison d’hôtes entourée d’arbres et de végétation'),
-      tag: tr('Casa de Hóspedes', 'Guest House', 'Maison d’hôtes'),
-    },
-    {
-      type: 'photo',
       src: '/images/panoramic-view.jpg',
       alt: tr('Vista panorâmica da baía e da floresta, ilha do Príncipe', 'Panoramic view of the bay and forest, Príncipe Island', 'Vue panoramique sur la baie et la forêt, île de Príncipe'),
       tag: tr('Vista Panorâmica', 'Panoramic View', 'Vue panoramique'),
-    },
-    {
-      type: 'photo',
-      src: '/images/guest-house-facade.jpg',
-      alt: tr('Fachada e alpendre da casa de hóspedes', 'Guest house facade and front porch', 'Façade et véranda de la maison d’hôtes'),
-      tag: tr('Casa de Hóspedes', 'Guest House', 'Maison d’hôtes'),
     },
     {
       type: 'photo',
