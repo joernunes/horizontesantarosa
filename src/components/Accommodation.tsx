@@ -22,7 +22,7 @@ export default function Accommodation() {
         <div className="max-w-3xl">
           <Eyebrow>{tr('Alojamento', 'Accommodation', 'Hébergement')}</Eyebrow>
           <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">
-            {tr('Um espaço para descansar depois de descobrir o Príncipe.', 'A welcoming space to rest after a day discovering Príncipe.', 'Un espace accueillant pour se reposer après une journée à Príncipe.')}
+            {tr('Encontre o seu lugar para ficar.', 'Find Your Place to Stay.', 'Trouvez votre place pour séjourner.')}
           </h2>
           <p className="mt-5 font-light leading-relaxed text-stone-600 md:text-lg">{t('accom.subtitle')}</p>
         </div>

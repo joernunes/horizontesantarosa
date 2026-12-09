@@ -21,8 +21,7 @@ export default function Navbar() {
     { name: tr('A Casa', 'The Guest House', 'La maison'), href: '#casa' },
     { name: t('nav.accommodation'), href: '#alojamento' },
     { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: '#descobrir' },
-    { name: t('nav.location'), href: '#localizacao' },
-    { name: t('nav.faq'), href: '#faq' },
+    { name: tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour'), href: '#chegada' },
   ];
 
   return (
@@ -89,7 +88,7 @@ export default function Navbar() {
                   : 'bg-white text-emerald-950 hover:bg-stone-100'
               }`}
             >
-              {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
+              {tr('Contactar', 'Enquire', 'Nous écrire')}
             </a>
           </div>
 

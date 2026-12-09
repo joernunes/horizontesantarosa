@@ -15,6 +15,8 @@ import LocationSection from './components/LocationSection';
 import FAQSection from './components/FAQSection';
 import Experience from './components/Experience';
 import Discover from './components/Discover';
+import Property from './components/Property';
+import Arrival from './components/Arrival';
 import FinalCta from './components/FinalCta';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -27,10 +29,12 @@ export default function App() {
         <main>
           <Hero />
           <About />
+          <Property />
           <Accommodation />
           <Experience />
           <Discover />
           <Services />
+          <Arrival />
           <Gallery />
           <BookingSection />
           <LocationSection />

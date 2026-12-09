@@ -5,7 +5,7 @@ export default function Hero() {
   const { tr } = useLanguage();
 
   return (
-    <header className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-forest">
+    <header className="relative flex min-h-[90svh] w-full flex-col justify-end overflow-hidden bg-forest">
       <img
         src="/images/panoramic-view.jpg"
         alt={tr('Vista panorâmica sobre a vegetação e a baía na ilha do Príncipe', 'Panoramic view over the vegetation and bay on Príncipe Island', 'Vue panoramique sur la végétation et la baie de l’île de Príncipe')}
@@ -16,6 +16,9 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
       <div className="relative mx-auto w-full max-w-4xl px-5 pb-12 pt-32 text-center md:pb-20">
+        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/85">
+          {tr('Bem-vindo à Horizonte Santa Rosa', 'Welcome to Horizonte Santa Rosa', 'Bienvenue à Horizonte Santa Rosa')}
+        </p>
         <h1 className="text-[2.6rem] leading-[1.05] text-white md:text-7xl">
           {tr('Um acolhimento caloroso espera por si no Príncipe.', 'A Warm Welcome Awaits in Príncipe.', 'Un accueil chaleureux vous attend à Príncipe.')}
         </h1>

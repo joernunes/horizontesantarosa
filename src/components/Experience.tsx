@@ -34,7 +34,7 @@ export default function Experience() {
         <div className="lg:order-1 lg:col-span-7">
           <Eyebrow>{tr('A Experiência de Ficar', 'The Experience of Staying', 'L’expérience du séjour')}</Eyebrow>
           <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">
-            {tr('Mais do que uma cama: a forma como se vive a casa.', 'More than a bed: the way the house is lived in.', 'Plus qu’un lit : la façon de vivre la maison.')}
+            {tr('São as pequenas coisas que fazem uma estadia.', 'It’s the Little Things That Make a Stay.', 'Ce sont les petites choses qui font un séjour.')}
           </h2>
           <ol className="mt-12 divide-y divide-stone-300/70 border-y border-stone-300/70">
             {moments.map((m, i) => (
@@ -47,6 +47,9 @@ export default function Experience() {
               </li>
             ))}
           </ol>
+          <a href="#servicos" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-earth hover:text-earth">
+            {tr('Descobrir os Nossos Serviços', 'Discover Our Services', 'Découvrir nos services')}
+          </a>
         </div>
       </div>
     </section>
