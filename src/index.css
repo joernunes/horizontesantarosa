@@ -44,3 +44,17 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
 }
+
+/* Essonnes Display Italic (licença comercial): colocar o ficheiro em public/fonts/EssonnesDisplay-Italic.woff2 */
+@font-face {
+  font-family: "Essonnes Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Essonnes Display Italic"), local("EssonnesDisplay-Italic"),
+       url("/fonts/EssonnesDisplay-Italic.woff2") format("woff2");
+}
+.font-hero {
+  font-family: "Essonnes Display", "Cormorant Garamond Variable", Georgia, serif;
+  font-style: italic;
+}
