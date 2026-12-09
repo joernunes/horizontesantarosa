@@ -52,8 +52,7 @@
   font-weight: 400;
   font-display: swap;
   src: local("Essonnes Display Italic"), local("EssonnesDisplay-Italic"),
-       url("/fonts/EssonnesDisplay-Italic.woff2") format("woff2"),
-       url("/fonts/EssonnesDisplay-Italic.woff") format("woff");
+       url("/fonts/EssonnesDisplay-Italic.woff2") format("woff2");
 }
 .font-hero {
   font-family: "Essonnes Display", "Cormorant Garamond Variable", Georgia, serif;
