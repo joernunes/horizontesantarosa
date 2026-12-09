@@ -1,5 +1,5 @@
 import React, { useState, useId } from 'react';
-import { MessageCircle, Mail, Calendar, Users, BedDouble, CheckCircle2, ArrowRight, RotateCcw, Copy, Check, Sparkles } from 'lucide-react';
+import { MessageCircle, Mail, Calendar, Users, BedDouble, CheckCircle2, ArrowRight, RotateCcw, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { ROOMS, EMAIL, WHATSAPP_NUMBER, type RoomId } from '../config';
 
@@ -131,35 +131,26 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
   };
 
   return (
-    <section id="reservar" className="py-24 bg-stone-900 text-stone-100 relative overflow-hidden">
-      <div 
-        className="absolute inset-0 opacity-10 pointer-events-none" 
-        style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '36px 36px' }} 
-      />
-      
+    <section id="reservar" className="relative scroll-mt-16 overflow-hidden bg-stone-50 py-16 text-stone-900 md:scroll-mt-20 md:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Title */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-800 text-stone-300 text-xs font-semibold tracking-wider uppercase mb-3 border border-stone-700">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="mb-12 text-center">
+          <p className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-forest">
+            <span className="h-px w-8 bg-forest/40" />
             {t('booking.badge')}
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
-            {t('booking.title')}
-          </h2>
-          <p className="text-stone-400 text-base md:text-lg font-light max-w-xl mx-auto">
-            {t('booking.subtitle')}
           </p>
+          <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">{t('booking.title')}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-base font-light text-stone-600 md:text-lg">{t('booking.subtitle')}</p>
         </div>
 
         {/* Booking Card */}
-        <div className="bg-white text-stone-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-stone-200">
+        <div className="bg-white text-stone-900 p-6 sm:p-10 border border-stone-200">
           
           {/* Progress Indicator */}
           <div className="grid grid-cols-3 items-start gap-2 mb-8 pb-6 border-b border-stone-100 text-center sm:flex sm:items-center sm:justify-between sm:text-left sm:text-sm">
             <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center font-semibold text-xs transition-colors ${
+              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
                 step === 'dates' ? 'bg-emerald-800 text-white' : 'bg-emerald-100 text-emerald-800'
               }`}>
                 1
@@ -170,7 +161,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
             </div>
             <div className="hidden h-0.5 flex-1 mx-3 bg-stone-200 sm:block" />
             <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center font-semibold text-xs transition-colors ${
+              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
                 step === 'details' ? 'bg-emerald-800 text-white' : step === 'success' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-400'
               }`}>
                 2
@@ -181,7 +172,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
             </div>
             <div className="hidden h-0.5 flex-1 mx-3 bg-stone-200 sm:block" />
             <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-2">
-              <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center font-semibold text-xs transition-colors ${
+              <span className={`w-7 h-7 shrink-0 flex items-center justify-center font-semibold text-xs transition-colors ${
                 step === 'success' ? 'bg-emerald-800 text-white' : 'bg-stone-100 text-stone-400'
               }`}>
                 3
@@ -197,7 +188,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
             <form onSubmit={handleDatesSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor={checkInId} className="flex items-center gap-2 text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={checkInId} className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     <Calendar className="w-4 h-4 text-emerald-800" />
                     {t('booking.checkIn')}
                   </label>
@@ -208,12 +199,12 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     min={formatDateForInput(today)}
                     value={formData.checkIn}
                     onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800 text-stone-800 font-medium" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest text-stone-800 font-medium" 
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={checkOutId} className="flex items-center gap-2 text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={checkOutId} className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     <Calendar className="w-4 h-4 text-emerald-800" />
                     {t('booking.checkOut')}
                   </label>
@@ -224,12 +215,12 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     min={formData.checkIn || formatDateForInput(tomorrow)}
                     value={formData.checkOut}
                     onChange={(e) => setFormData({ ...formData, checkOut: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800 text-stone-800 font-medium" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest text-stone-800 font-medium" 
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={guestsId} className="flex items-center gap-2 text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={guestsId} className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     <Users className="w-4 h-4 text-emerald-800" />
                     {t('booking.guests')}
                   </label>
@@ -237,7 +228,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     id={guestsId}
                     value={Math.min(formData.guests, maxGuests)}
                     onChange={(e) => setFormData({ ...formData, guests: Number(e.target.value) })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800 text-stone-800 font-medium bg-white"
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest text-stone-800 font-medium bg-white"
                   >
                     {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => (
                       <option key={n} value={n}>{guestsLabel(n)}</option>
@@ -246,7 +237,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                 </div>
 
                 <div>
-                  <label htmlFor={roomId} className="flex items-center gap-2 text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={roomId} className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     <BedDouble className="w-4 h-4 text-emerald-800" />
                     {t('booking.room')}
                   </label>
@@ -257,7 +248,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                       const r = e.target.value as RoomId;
                       setFormData({ ...formData, room: r, guests: Math.min(formData.guests, ROOMS[r].capacity) });
                     }}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800 text-stone-800 font-medium bg-white"
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest text-stone-800 font-medium bg-white"
                   >
                     {(Object.keys(ROOMS) as RoomId[]).map((id) => (
                       <option key={id} value={id}>
@@ -269,7 +260,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
               </div>
 
               {/* Price Estimate Banner */}
-              <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="bg-stone-50 p-4 border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-center sm:text-left">
                   <span className="text-xs text-stone-500 font-medium block">
                     {tr('Duração estimada:', 'Duration:', 'Durée :')} {nights} {nights === 1 ? (tr('noite', 'night', 'nuit')) : (tr('noites', 'nights', 'nuits'))}
@@ -288,7 +279,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
 
               <button 
                 type="submit" 
-                className="w-full py-4 bg-emerald-800 text-white rounded-xl font-semibold hover:bg-emerald-900 transition-colors shadow-md flex items-center justify-center gap-2"
+                className="w-full py-4 bg-emerald-800 text-white font-semibold hover:bg-emerald-900 transition-colors flex items-center justify-center gap-2"
               >
                 <span>{t('booking.nextBtn')}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -300,7 +291,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
           {step === 'details' && (
             <div className="space-y-6">
               
-              <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-900">
+              <div className="bg-emerald-50/80 border border-emerald-200/80 p-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-emerald-900">
                 <div>
                   <span className="font-semibold">{room}</span> • {formData.checkIn} — {formData.checkOut} ({nights} {nights === 1 ? 'n.' : 'n.'})
                 </div>
@@ -311,7 +302,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor={nameId} className="block text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={nameId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     {t('booking.fullName')}
                   </label>
                   <input 
@@ -321,12 +312,12 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     placeholder={tr('ex: João Silva', 'e.g., John Smith', 'ex : Jean Dupont')}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest" 
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={phoneId} className="block text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={phoneId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     {t('booking.phone')}
                   </label>
                   <input 
@@ -336,12 +327,12 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     placeholder={tr('ex: +351 912 345 678', 'e.g., +44 7700 900123', 'ex : +33 6 12 34 56 78')}
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest" 
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={emailId} className="block text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={emailId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     {t('booking.email')}
                   </label>
                   <input 
@@ -351,12 +342,12 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     placeholder={tr('ex: joao@email.com', 'e.g., john@email.com', 'ex : jean@email.com')}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest" 
                   />
                 </div>
 
                 <div>
-                  <label htmlFor={notesId} className="block text-sm font-semibold text-stone-700 mb-2">
+                  <label htmlFor={notesId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-stone-600 mb-2">
                     {t('booking.notes')}
                   </label>
                   <input 
@@ -365,7 +356,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                     placeholder={tr('ex: Cama extra, transfer aeroporto, hora prevista...', 'e.g., Late check-in, airport pickup...', 'ex : arrivée tardive, transfert aéroport...')}
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-emerald-800" 
+                    className="w-full px-4 py-3 border border-stone-300 focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest" 
                   />
                 </div>
               </div>
@@ -375,7 +366,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                 <button 
                   type="button" 
                   onClick={() => setStep('dates')}
-                  className="sm:w-1/4 py-3.5 px-4 bg-stone-100 text-stone-700 rounded-xl font-semibold hover:bg-stone-200 transition-colors flex items-center justify-center gap-1.5 text-sm"
+                  className="sm:w-1/4 py-3.5 px-4 bg-stone-100 text-stone-700 font-semibold hover:bg-stone-200 transition-colors flex items-center justify-center gap-1.5 text-sm"
                 >
                   <RotateCcw className="w-4 h-4" />
                   {t('booking.backBtn')}
@@ -385,7 +376,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                   type="button" 
                   onClick={handleWhatsAppSend}
                   disabled={!formData.name || !formData.phone}
-                  className="sm:w-1/2 py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold transition-colors shadow-md flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="sm:w-1/2 py-3.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <MessageCircle className="w-5 h-5 fill-current" />
                   <span>{t('booking.sendWhatsApp')}</span>
@@ -395,7 +386,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
                   type="button" 
                   onClick={handleEmailSend}
                   disabled={!formData.name || !formData.email}
-                  className="sm:w-1/4 py-3.5 px-4 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition-colors shadow-md flex items-center justify-center gap-1.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="sm:w-1/4 py-3.5 px-4 bg-stone-900 hover:bg-black text-white font-semibold transition-colors flex items-center justify-center gap-1.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Mail className="w-4 h-4" />
                   <span>{t('booking.sendEmail')}</span>
@@ -413,7 +404,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
           {/* Step 3: Confirmation State */}
           {step === 'success' && (
             <div className="text-center py-6 animate-in fade-in zoom-in-95 duration-300">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm">
+              <div className="w-16 h-16 bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               
@@ -426,7 +417,7 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
               </p>
 
               {/* Reservation summary box */}
-              <div className="bg-stone-50 border border-stone-200 rounded-xl p-5 text-left max-w-lg mx-auto mb-8">
+              <div className="bg-stone-50 border border-stone-200 p-5 text-left max-w-lg mx-auto mb-8">
                 <div className="flex items-center justify-between mb-3 border-b border-stone-200/80 pb-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     {tr('Resumo do Pedido', 'Inquiry Summary', 'Résumé de la demande')}
@@ -464,13 +455,13 @@ ${formData.notes ? `• Observações: ${formData.notes}` : ''}`;
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button 
                   onClick={() => setStep('dates')}
-                  className="px-6 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs sm:text-sm font-semibold transition-colors"
+                  className="px-6 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   {t('booking.newSimulation')}
                 </button>
                 <a 
                   href="#alojamento"
-                  className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+                  className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   {tr('Ver Mais Fotos dos Quartos', 'Explore Rooms', 'Voir les hébergements')}
                 </a>
