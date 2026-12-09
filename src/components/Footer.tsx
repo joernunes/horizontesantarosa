@@ -1,14 +1,11 @@
-import { useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
-import LegalModal, { type LegalDoc } from './LegalModal';
 import { pagePath } from '../lib/pages';
 import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
   const { lang, t, tr } = useLanguage();
-  const [legal, setLegal] = useState<LegalDoc | null>(null);
 
   return (
     <footer id="contacto" className="bg-stone-950 text-stone-300 py-16 border-t border-stone-900">
@@ -64,13 +61,12 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-500">
           <p>&copy; {new Date().getFullYear()} Horizonte Santa Rosa Guest House. {t('footer.rights')}</p>
           <div className="flex gap-4">
-            <button type="button" onClick={() => setLegal('terms')} className="hover:text-stone-300">{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</button>
-            <button type="button" onClick={() => setLegal('privacy')} className="hover:text-stone-300">{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</button>
+            <a href={pagePath("terms", lang)} className="hover:text-stone-300">{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</a>
+            <a href={pagePath("privacy", lang)} className="hover:text-stone-300">{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</a>
           </div>
         </div>
 
       </div>
-      <LegalModal doc={legal} onClose={() => setLegal(null)} />
     </footer>
   );
 }

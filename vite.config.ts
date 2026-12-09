@@ -14,7 +14,7 @@ function seoFiles(): Plugin {
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
       const alt = (l: string) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/"/>`;
-      const pages = {"about": {"pt": "sobre", "en": "about", "fr": "a-propos"}, "accommodation": {"pt": "alojamento", "en": "accommodation", "fr": "hebergement"}, "discover": {"pt": "descobrir", "en": "discover", "fr": "decouvrir"}, "plan": {"pt": "planear", "en": "plan-your-stay", "fr": "planifier"}};
+      const pages = {"about": {"pt": "sobre", "en": "about", "fr": "a-propos"}, "accommodation": {"pt": "alojamento", "en": "accommodation", "fr": "hebergement"}, "discover": {"pt": "descobrir", "en": "discover", "fr": "decouvrir"}, "plan": {"pt": "planear", "en": "plan-your-stay", "fr": "planifier"}, "terms": {"pt": "termos-de-reserva", "en": "booking-terms", "fr": "conditions-de-reservation"}, "privacy": {"pt": "privacidade", "en": "privacy-policy", "fr": "confidentialite"}};
       const pageUrls = Object.values(pages).map((sl) =>
         (['pt', 'en', 'fr'] as const).map((l) =>
           `<url><loc>${SITE_URL}/${l}/${sl[l]}/</loc><lastmod>${today}</lastmod>${(['pt', 'en', 'fr'] as const).map((k) => `<xhtml:link rel="alternate" hreflang="${k}" href="${SITE_URL}/${k}/${sl[k]}/"/>`).join('')}</url>`).join('')).join('');
@@ -67,6 +67,12 @@ export default defineConfig(() => {
           planPt: path.resolve(__dirname, 'pt/planear/index.html'),
           planEn: path.resolve(__dirname, 'en/plan-your-stay/index.html'),
           planFr: path.resolve(__dirname, 'fr/planifier/index.html'),
+          termsPt: path.resolve(__dirname, 'pt/termos-de-reserva/index.html'),
+          termsEn: path.resolve(__dirname, 'en/booking-terms/index.html'),
+          termsFr: path.resolve(__dirname, 'fr/conditions-de-reservation/index.html'),
+          privacyPt: path.resolve(__dirname, 'pt/privacidade/index.html'),
+          privacyEn: path.resolve(__dirname, 'en/privacy-policy/index.html'),
+          privacyFr: path.resolve(__dirname, 'fr/confidentialite/index.html'),
         },
       },
     },

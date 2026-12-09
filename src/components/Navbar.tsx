@@ -20,7 +20,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isScrolled = scrolled || page === 'accommodation' || page === 'discover' || page === 'plan';
+  const isScrolled = scrolled || page === 'accommodation' || page === 'discover' || page === 'plan' || page === 'terms' || page === 'privacy';
   const home = page !== 'home' ? homePath(lang) : '';
   const navLinks = [
     { name: tr('A Casa', 'The Guest House', 'La maison'), href: pagePath('about', lang) },

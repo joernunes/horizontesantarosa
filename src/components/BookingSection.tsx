@@ -311,7 +311,11 @@ export default function BookingSection() {
 
                   <label className="flex cursor-pointer gap-3 text-xs leading-relaxed text-stone-600">
                     <input type="checkbox" required checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-[#294D3C]" />
-                    <span>{tr('Concordo com a Política de Privacidade e compreendo que este é um pedido de reserva, não uma reserva confirmada.', 'I agree to the Privacy Policy and understand that this is a booking enquiry, not a confirmed reservation.', 'J’accepte la politique de confidentialité et je comprends qu’il s’agit d’une demande de réservation, non d’une réservation confirmée.')}</span>
+                    <span>
+                      {tr('Concordo com a ', 'I agree to the ', 'J’accepte la ')}
+                      <a href={pagePath('privacy', lang)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-forest">{tr('Política de Privacidade', 'Privacy Policy', 'politique de confidentialité')}</a>
+                      {tr(' e compreendo que este é um pedido de reserva, não uma reserva confirmada.', ' and understand that this is a booking enquiry, not a confirmed reservation.', ' et je comprends qu’il s’agit d’une demande de réservation, non d’une réservation confirmée.')}
+                    </span>
                   </label>
 
                   <div className="flex flex-col gap-3 sm:flex-row">
