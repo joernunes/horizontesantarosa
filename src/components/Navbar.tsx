@@ -72,7 +72,7 @@ export default function Navbar() {
                   : 'bg-white text-forest hover:bg-stone-100'
               }`}
             >
-              {tr('Reservar', 'Reserve', 'Réserver')}
+              {tr('Reservar agora', 'Book now', 'Réserver maintenant')}
             </a>
           </div>
 
@@ -134,7 +134,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 bg-forest px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
               >
-                {tr('Reservar', 'Reserve', 'Réserver')}
+                {tr('Reservar agora', 'Book now', 'Réserver maintenant')}
               </a>
             </div>
           </motion.div>
