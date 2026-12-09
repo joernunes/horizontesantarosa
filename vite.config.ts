@@ -14,13 +14,17 @@ function seoFiles(): Plugin {
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
       const alt = (l: string) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/"/>`;
+      const slug: Record<string, string> = { pt: 'sobre', en: 'about', fr: 'a-propos' };
+      const aboutAlt = (l: string) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/${slug[l]}/"/>`;
+      const aboutUrl = (l: string) =>
+        `<url><loc>${SITE_URL}/${l}/${slug[l]}/</loc><lastmod>${today}</lastmod>${aboutAlt('pt')}${aboutAlt('en')}${aboutAlt('fr')}</url>`;
       const url = (l: string) =>
         `<url><loc>${SITE_URL}/${l}/</loc><lastmod>${today}</lastmod>${alt('pt')}${alt('en')}${alt('fr')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/></url>`;
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${url('pt')}${url('en')}${url('fr')}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${url('pt')}${url('en')}${url('fr')}${aboutUrl('pt')}${aboutUrl('en')}${aboutUrl('fr')}</urlset>
 `,
       });
       this.emitFile({
@@ -51,6 +55,9 @@ export default defineConfig(() => {
           pt: path.resolve(__dirname, 'pt/index.html'),
           en: path.resolve(__dirname, 'en/index.html'),
           fr: path.resolve(__dirname, 'fr/index.html'),
+          aboutPt: path.resolve(__dirname, 'pt/sobre/index.html'),
+          aboutEn: path.resolve(__dirname, 'en/about/index.html'),
+          aboutFr: path.resolve(__dirname, 'fr/a-propos/index.html'),
         },
       },
     },

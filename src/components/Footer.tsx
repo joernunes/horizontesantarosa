@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
 import LegalModal, { type LegalDoc } from './LegalModal';
+import { aboutPath } from '../lib/pages';
 import { EMAIL, PHONE_DISPLAY, PHONE_DISPLAY_2, WHATSAPP_NUMBER, WHATSAPP_NUMBER_2, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
@@ -28,7 +29,7 @@ export default function Footer() {
               {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#sobre" className="hover:text-white transition-colors">{t('nav.about')}</a></li>
+              <li><a href={aboutPath(lang)} className="hover:text-white transition-colors">{t('nav.about')}</a></li>
               <li><a href="#alojamento" className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
               <li><a href="#servicos" className="hover:text-white transition-colors">{t('nav.services')}</a></li>
               <li><a href="#galeria" className="hover:text-white transition-colors">{t('nav.gallery')}</a></li>

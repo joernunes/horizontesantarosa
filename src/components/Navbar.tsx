@@ -3,6 +3,7 @@ import { Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage, LANGUAGES, LANGUAGE_LABELS } from '../context/LanguageContext';
 import Logo from './Logo';
+import { aboutPath, isAboutPage } from '../lib/pages';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -17,11 +18,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const home = isAboutPage() ? `/${lang}/` : '';
   const navLinks = [
-    { name: tr('A Casa', 'The Guest House', 'La maison'), href: '#casa' },
-    { name: t('nav.accommodation'), href: '#alojamento' },
-    { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: '#descobrir' },
-    { name: tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour'), href: '#chegada' },
+    { name: tr('A Casa', 'The Guest House', 'La maison'), href: aboutPath(lang) },
+    { name: t('nav.accommodation'), href: `${home}#alojamento` },
+    { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: `${home}#descobrir` },
+    { name: tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour'), href: `${home}#chegada` },
   ];
 
   return (
@@ -34,7 +36,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           
           {/* Brand Logo */}
-          <a href="#" className="flex items-center gap-2 group">
+          <a href={home || '#'} className="flex items-center gap-2 group">
             <Logo
               size="md"
               variant="image"
@@ -81,7 +83,7 @@ export default function Navbar() {
             </div>
 
             <a
-              href="#reservar"
+              href={`${home}#reservar`}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm ${
                 isScrolled
                   ? 'bg-emerald-800 text-white hover:bg-emerald-900'
@@ -162,7 +164,7 @@ export default function Navbar() {
               </div>
 
               <a
-                href="#reservar"
+                href={`${home}#reservar`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 px-4 py-3.5 bg-emerald-800 text-white text-center rounded-xl font-semibold shadow-sm"
               >
