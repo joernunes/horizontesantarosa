@@ -32,7 +32,7 @@ export default function App() {
       <div className="font-sans antialiased text-stone-900 bg-stone-50 selection:bg-emerald-800 selection:text-white relative">
         <Navbar />
         <main>
-          {page === 'about' ? <AboutPage /> :
+          {page === 'about' ? <><AboutPage /><Gallery /></> :
           page === 'accommodation' ? <AccommodationPage /> :
           page === 'discover' ? <div className="pt-16 md:pt-20"><Discover /><Services /></div> :
           page === 'plan' ? <div className="pt-16 md:pt-20"><Arrival /><BookingSection /><LocationSection /><FAQSection /></div> : <>
@@ -42,12 +42,6 @@ export default function App() {
           <Accommodation />
           <Experience />
           <Discover />
-          <Services />
-          <Arrival />
-          <Gallery />
-          <BookingSection />
-          <LocationSection />
-          <FAQSection />
           <FinalCta />
           </>}
         </main>
