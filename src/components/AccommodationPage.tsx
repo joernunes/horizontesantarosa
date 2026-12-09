@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ROOMS, type RoomId } from '../config';
 import { pagePath } from '../lib/pages';
@@ -8,6 +9,16 @@ const COMMON = ['wifi', 'hotWater', 'breakfast'];
 
 /** Página Alojamento: introdução centrada, quartos alternados imagem/texto, "inclui" e dados. */
 export default function AccommodationPage() {
+  // A página é desenhada por JS: o scroll nativo para #quarto falha, por isso fazemos aqui.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, []);
+
   const { lang, t, tr } = useLanguage();
   const ids = Object.keys(ROOMS) as RoomId[];
   const prices = ids.map((i) => ROOMS[i].price);
