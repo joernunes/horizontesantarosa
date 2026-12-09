@@ -23,24 +23,24 @@ export default function Property() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-12 md:gap-6">
+        <div className="-mx-5 mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-12 md:gap-6 md:overflow-visible md:px-0">
           <img
             src="/images/guest-house-exterior.jpg"
             alt={tr('A casa de hóspedes rodeada por árvores e vegetação', 'The guest house surrounded by trees and vegetation', 'La maison d’hôtes entourée d’arbres et de végétation')}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover md:col-span-8 md:row-span-2 md:h-full"
+            className="aspect-[4/5] w-[82%] shrink-0 snap-center object-cover md:aspect-[4/3] md:w-full md:col-span-8 md:row-span-2 md:h-full"
           />
           <img
             src="/images/guest-house-facade.jpg"
             alt={tr('Fachada e alpendre da casa de hóspedes', 'Guest house facade and front porch', 'Façade et porche de la maison d’hôtes')}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover md:col-span-4"
+            className="aspect-[4/5] w-[82%] shrink-0 snap-center object-cover md:aspect-[4/3] md:w-full md:col-span-4"
           />
           <img
             src="/images/panoramic-view.jpg"
             alt={tr('Vista panorâmica a partir da propriedade', 'Panoramic view from the property', 'Vue panoramique depuis la propriété')}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover md:col-span-4"
+            className="aspect-[4/5] w-[82%] shrink-0 snap-center object-cover md:aspect-[4/3] md:w-full md:col-span-4"
           />
         </div>
 
