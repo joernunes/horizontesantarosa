@@ -21,12 +21,18 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center md:pb-32">
-        <h1 className="font-serif text-[2.75rem] font-medium italic leading-[1.05] text-white md:text-7xl lg:text-8xl">
-          {tr('Um acolhimento caloroso, no coração do Príncipe', 'A warm welcome, in the heart of Príncipe', 'Un accueil chaleureux, au cœur de Príncipe')}
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center md:pb-32">
+        <h1 className="font-serif text-[2.9rem] font-medium italic leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          {tr('Um acolhimento caloroso', 'A warm welcome', 'Un accueil chaleureux')}
+          <br />
+          {tr('espera-o no Príncipe', 'awaits in Príncipe', 'vous attend à Príncipe')}
         </h1>
-        <p className="mt-6 max-w-xl text-base font-light leading-relaxed text-white/90 md:text-lg">
-          {tr('Descubra a ilha. Sinta-se em casa.', 'Discover the island. Feel at home.', 'Découvrez l’île. Sentez-vous chez vous.')}
+        <p className="mt-7 max-w-[38rem] text-base leading-relaxed text-white md:mt-9 md:text-xl md:leading-relaxed">
+          {tr(
+            'Descubra a ilha e sinta-se em casa. Uma casa de hóspedes rodeada de vegetação, em Santa Rosa, para explorar o Príncipe ao seu ritmo.',
+            'Discover the island and feel at home. A guest house surrounded by vegetation, in Santa Rosa, from which to explore Príncipe at your own pace.',
+            'Découvrez l’île et sentez-vous chez vous. Une maison d’hôtes entourée de végétation, à Santa Rosa, pour explorer Príncipe à votre rythme.',
+          )}
         </p>
       </div>
 
