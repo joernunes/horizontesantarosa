@@ -73,10 +73,10 @@ export default function Logo({
         />
         {showText && (
           <div className="ml-2.5 flex flex-col leading-none">
-            <span className={`font-serif font-medium tracking-normal ${titleColor} ${serifSizes[size]}`}>
+            <span className={`font-serif font-semibold tracking-normal ${titleColor} ${serifSizes[size]}`}>
               Horizonte
             </span>
-            <span className={`font-sans font-medium uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
+            <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
               SANTA ROSA
             </span>
           </div>
@@ -183,10 +183,10 @@ export default function Logo({
         {EmblemSvg}
         {showText && (
           <div className="mt-3 flex flex-col items-center leading-tight">
-            <span className={`font-serif font-medium tracking-normal ${titleColor} ${serifSizes[size]}`}>
+            <span className={`font-serif font-semibold tracking-normal ${titleColor} ${serifSizes[size]}`}>
               Horizonte
             </span>
-            <span className={`font-sans font-medium uppercase ${subColor} ${subTextSizes[size]} mt-1`}>
+            <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-1`}>
               SANTA ROSA
             </span>
           </div>
@@ -204,7 +204,7 @@ export default function Logo({
           <span className={`font-extrabold tracking-tight ${titleColor} ${textSizes[size]}`}>
             Horizonte
           </span>
-          <span className={`font-sans font-medium uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
+          <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
             SANTA ROSA
           </span>
         </div>
