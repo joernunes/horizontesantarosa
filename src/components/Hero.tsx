@@ -22,7 +22,7 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center md:pb-32">
-        <h1 className="font-serif text-[2.9rem] font-medium italic leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+        <h1 className="font-serif text-[2.9rem] font-medium leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
           {tr('Um acolhimento caloroso', 'A warm welcome', 'Un accueil chaleureux')}
           <br />
           {tr('espera-o no Príncipe', 'awaits in Príncipe', 'vous attend à Príncipe')}
