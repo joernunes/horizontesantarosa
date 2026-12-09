@@ -3,12 +3,9 @@
  * ⚠️ ANTES DE PUBLICAR: confirmar com o cliente todos os valores marcados com TODO.
  */
 
-// WhatsApp principal (usado nos botões de reserva e no chat). Só dígitos, com indicativo.
-export const WHATSAPP_NUMBER = '2399907230';
-export const PHONE_DISPLAY = '+239 990 7230';
-// Segundo WhatsApp, mostrado no rodapé.
-export const WHATSAPP_NUMBER_2 = '212669668001';
-export const PHONE_DISPLAY_2 = '+212 669 668 001';
+// WhatsApp da guest house (botões de reserva, formulário e rodapé). Só dígitos, com indicativo.
+export const WHATSAPP_NUMBER = '212669668001';
+export const PHONE_DISPLAY = '+212 669 668 001';
 
 // Email provisório da guest house (trocar por reservas@horizontesantarosa.com quando a caixa existir).
 export const EMAIL = 'nicolastravelagency@gmail.com';
