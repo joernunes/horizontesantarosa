@@ -1,6 +1,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { ROOMS, WHATSAPP_NUMBER, type RoomId } from '../config';
 import Eyebrow from './Eyebrow';
+import { pagePath } from '../lib/pages';
 
 /** 03 — The Accommodation: apresentação editorial, sem tabela de preços nem cartões. */
 export default function Accommodation() {
@@ -63,8 +64,8 @@ export default function Accommodation() {
             );
           })}
         </ul>
-        <a href="#reservar" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
-          {tr('Planear a estadia', 'Plan Your Stay', 'Planifier votre séjour')}
+        <a href={pagePath('accommodation', lang)} className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
+          {tr('Ver todos os quartos', 'Explore Our Rooms', 'Voir toutes les chambres')}
         </a>
       </div>
     </section>

@@ -19,17 +19,23 @@ import Property from './components/Property';
 import Arrival from './components/Arrival';
 import FinalCta from './components/FinalCta';
 import AboutPage from './components/AboutPage';
-import { isAboutPage } from './lib/pages';
+import AccommodationPage from './components/AccommodationPage';
+import BookingBar from './components/BookingBar';
+import { currentPage } from './lib/pages';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 export default function App() {
+  const page = currentPage();
   return (
     <LanguageProvider>
       <div className="font-sans antialiased text-stone-900 bg-stone-50 selection:bg-emerald-800 selection:text-white relative">
         <Navbar />
         <main>
-          {isAboutPage() ? <AboutPage /> : <>
+          {page === 'about' ? <AboutPage /> :
+          page === 'accommodation' ? <AccommodationPage /> :
+          page === 'discover' ? <div className="pt-16 md:pt-20"><Discover /><Services /></div> :
+          page === 'plan' ? <div className="pt-16 md:pt-20"><Arrival /><BookingSection /><LocationSection /><FAQSection /></div> : <>
           <Hero />
           <About />
           <Property />
@@ -46,7 +52,8 @@ export default function App() {
           </>}
         </main>
         <Footer />
-        <FloatingWhatsApp />
+        {page === 'accommodation' && <BookingBar />}
+        <FloatingWhatsApp raised={page === 'accommodation'} />
       </div>
     </LanguageProvider>
   );

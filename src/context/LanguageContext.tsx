@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { pt } from '../i18n/pt';
 import { en } from '../i18n/en';
 import { fr } from '../i18n/fr';
-import { ABOUT_SLUG, isAboutPage } from '../lib/pages';
+import { currentPage, homePath, pagePath } from '../lib/pages';
 
 export const LANGUAGES = ['pt', 'en', 'fr'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -48,9 +48,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.cookie = `hsr_lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
     const m = window.location.pathname.match(/^\/(pt|en|fr)(\/|$)/);
     if (m && m[1] !== newLang) {
-      const slug = ABOUT_SLUG[newLang];
-      const onAbout = isAboutPage();
-      window.location.assign(onAbout ? `/${newLang}/${slug}/` : `/${newLang}/${window.location.hash}`);
+      const pg = currentPage();
+      window.location.assign(pg === 'home' ? `${homePath(newLang)}${window.location.hash}` : pagePath(pg, newLang));
     }
   };
 

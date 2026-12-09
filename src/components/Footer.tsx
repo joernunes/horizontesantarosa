@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
 import LegalModal, { type LegalDoc } from './LegalModal';
-import { aboutPath } from '../lib/pages';
+import { pagePath } from '../lib/pages';
 import { EMAIL, PHONE_DISPLAY, PHONE_DISPLAY_2, WHATSAPP_NUMBER, WHATSAPP_NUMBER_2, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
@@ -29,12 +29,12 @@ export default function Footer() {
               {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-3 text-sm">
-              <li><a href={aboutPath(lang)} className="hover:text-white transition-colors">{t('nav.about')}</a></li>
-              <li><a href="#alojamento" className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('nav.services')}</a></li>
-              <li><a href="#galeria" className="hover:text-white transition-colors">{t('nav.gallery')}</a></li>
-              <li><a href="#localizacao" className="hover:text-white transition-colors">{t('nav.location')}</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">{t('nav.faq')}</a></li>
+              <li><a href={pagePath('about', lang)} className="hover:text-white transition-colors">{t('nav.about')}</a></li>
+              <li><a href={pagePath('accommodation', lang)} className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
+              <li><a href={pagePath('discover', lang) + '#servicos'} className="hover:text-white transition-colors">{t('nav.services')}</a></li>
+              <li><a href={pagePath('plan', lang)} className="hover:text-white transition-colors">{t('nav.gallery')}</a></li>
+              <li><a href={pagePath('plan', lang) + '#localizacao'} className="hover:text-white transition-colors">{t('nav.location')}</a></li>
+              <li><a href={pagePath('plan', lang) + '#faq'} className="hover:text-white transition-colors">{t('nav.faq')}</a></li>
             </ul>
           </div>
 
@@ -44,16 +44,16 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="#servicos" className="hover:text-white transition-colors flex items-center gap-1.5 font-medium text-emerald-400">
+                <a href={pagePath('discover', lang) + '#servicos'} className="hover:text-white transition-colors flex items-center gap-1.5 font-medium text-emerald-400">
                   <span>Nicolas Travel Agency</span>
                   <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
                     {tr('Parceiro', 'Partner', 'Partenaire')}
                   </span>
                 </a>
               </li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.gastronomy.title')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.mobility.title')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.health.title')}</a></li>
+              <li><a href={pagePath('discover', lang) + '#servicos'} className="hover:text-white transition-colors">{t('services.gastronomy.title')}</a></li>
+              <li><a href={pagePath('discover', lang) + '#servicos'} className="hover:text-white transition-colors">{t('services.mobility.title')}</a></li>
+              <li><a href={pagePath('discover', lang) + '#servicos'} className="hover:text-white transition-colors">{t('services.health.title')}</a></li>
             </ul>
           </div>
 

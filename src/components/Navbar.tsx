@@ -3,10 +3,11 @@ import { Menu, X, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage, LANGUAGES, LANGUAGE_LABELS } from '../context/LanguageContext';
 import Logo from './Logo';
-import { aboutPath, isAboutPage } from '../lib/pages';
+import { currentPage, homePath, pagePath } from '../lib/pages';
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrolled, setIsScrolled] = useState(false);
+  const page = currentPage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, t, tr } = useLanguage();
 
@@ -18,12 +19,13 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const home = isAboutPage() ? `/${lang}/` : '';
+  const isScrolled = scrolled || page === 'accommodation' || page === 'discover' || page === 'plan';
+  const home = page !== 'home' ? homePath(lang) : '';
   const navLinks = [
-    { name: tr('A Casa', 'The Guest House', 'La maison'), href: aboutPath(lang) },
-    { name: t('nav.accommodation'), href: `${home}#alojamento` },
-    { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: `${home}#descobrir` },
-    { name: tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour'), href: `${home}#chegada` },
+    { name: tr('A Casa', 'The Guest House', 'La maison'), href: pagePath('about', lang) },
+    { name: t('nav.accommodation'), href: pagePath('accommodation', lang) },
+    { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: pagePath('discover', lang) },
+    { name: tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour'), href: pagePath('plan', lang) },
   ];
 
   return (
@@ -83,7 +85,7 @@ export default function Navbar() {
             </div>
 
             <a
-              href={`${home}#reservar`}
+              href={`${pagePath('plan', lang)}#reservar`}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm ${
                 isScrolled
                   ? 'bg-emerald-800 text-white hover:bg-emerald-900'
@@ -164,7 +166,7 @@ export default function Navbar() {
               </div>
 
               <a
-                href={`${home}#reservar`}
+                href={`${pagePath('plan', lang)}#reservar`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 px-4 py-3.5 bg-emerald-800 text-white text-center rounded-xl font-semibold shadow-sm"
               >

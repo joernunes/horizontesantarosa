@@ -1,9 +1,10 @@
 import { useLanguage } from '../context/LanguageContext';
 import Eyebrow from './Eyebrow';
+import { pagePath } from '../lib/pages';
 
 /** 07 — Arrival & Services: três blocos editoriais, só com informação confirmada. */
 export default function Arrival() {
-  const { tr } = useLanguage();
+  const { tr, lang } = useLanguage();
 
   const blocks = [
     {
@@ -13,7 +14,7 @@ export default function Arrival() {
         'Horizonte is in Santa Rosa, on Príncipe Island. Contact us for arrival directions.',
         'Horizonte se trouve à Santa Rosa, sur l’île de Príncipe. Contactez-nous pour les indications d’arrivée.',
       ),
-      href: '#localizacao',
+      href: pagePath('plan', lang) + '#localizacao',
       cta: tr('Ver localização', 'See location', 'Voir la localisation'),
     },
     {
@@ -23,7 +24,7 @@ export default function Arrival() {
         'Private transfer from Príncipe airport is arranged on request, so please coordinate it with us in advance.',
         'Le transfert privé depuis l’aéroport de Príncipe se fait sur demande ; merci de le convenir avec nous à l’avance.',
       ),
-      href: '#reservar',
+      href: pagePath('plan', lang) + '#reservar',
       cta: tr('Pedir transfer', 'Ask about transfer', 'Demander un transfert'),
     },
     {
@@ -33,7 +34,7 @@ export default function Arrival() {
         'Homemade breakfast, Wi-Fi and hot water. Meals, car rental and other support are arranged on request.',
         'Petit-déjeuner maison, Wi-Fi et eau chaude. Repas, location de voiture et autres services sur demande.',
       ),
-      href: '#servicos',
+      href: pagePath('discover', lang) + '#servicos',
       cta: tr('Ver serviços', 'See services', 'Voir les services'),
     },
   ];
@@ -58,7 +59,7 @@ export default function Arrival() {
             </div>
           ))}
         </div>
-        <a href="#reservar" className="mt-12 inline-block bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">
+        <a href={pagePath('plan', lang)} className="mt-12 inline-block bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">
           {tr('Planear a Chegada', 'Plan Your Arrival', 'Planifier votre arrivée')}
         </a>
       </div>

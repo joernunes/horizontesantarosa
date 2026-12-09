@@ -1,9 +1,10 @@
 import { useLanguage } from '../context/LanguageContext';
 import Eyebrow from './Eyebrow';
+import { pagePath } from '../lib/pages';
 
 /** 03 — The Property Experience: composição editorial com fotografias reais da propriedade. */
 export default function Property() {
-  const { tr } = useLanguage();
+  const { tr, lang } = useLanguage();
 
   return (
     <section id="propriedade" className="bg-stone-50 py-20 md:py-32">
@@ -43,7 +44,7 @@ export default function Property() {
           />
         </div>
 
-        <a href="#casa" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
+        <a href={pagePath('about', lang)} className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
           {tr('Explorar a Propriedade', 'Explore the Property', 'Explorer la propriété')}
         </a>
       </div>

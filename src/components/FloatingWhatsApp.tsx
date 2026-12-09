@@ -4,11 +4,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { WHATSAPP_NUMBER } from '../config';
 
 interface FloatingWhatsAppProps {
+  raised?: boolean;
   phoneNumber?: string;
 }
 
 export default function FloatingWhatsApp({
   phoneNumber = WHATSAPP_NUMBER,
+  raised = false,
 }: FloatingWhatsAppProps) {
   const { lang, t, tr } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
@@ -27,7 +29,7 @@ export default function FloatingWhatsApp({
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className={`fixed ${raised ? 'bottom-24' : 'bottom-6'} right-6 z-50 flex flex-col items-end`}>
       {/* Quick Chat Popup */}
       {isOpen && (
         <div className="mb-4 w-80 sm:w-96 bg-white rounded-xl shadow-2xl border border-stone-200 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">

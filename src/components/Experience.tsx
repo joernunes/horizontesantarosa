@@ -1,9 +1,10 @@
 import { useLanguage } from '../context/LanguageContext';
 import Eyebrow from './Eyebrow';
+import { pagePath } from '../lib/pages';
 
 /** 04 — The Experience of Staying: serviços confirmados apresentados como momentos da estadia. */
 export default function Experience() {
-  const { tr } = useLanguage();
+  const { tr, lang } = useLanguage();
 
   const moments = [
     {
@@ -47,7 +48,7 @@ export default function Experience() {
               </li>
             ))}
           </ol>
-          <a href="#servicos" className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
+          <a href={pagePath('discover', lang) + '#servicos'} className="mt-10 inline-block border-b border-forest pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-forest hover:border-forest/60 hover:text-forest">
             {tr('Descobrir os Nossos Serviços', 'Discover Our Services', 'Découvrir nos services')}
           </a>
         </div>
