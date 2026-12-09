@@ -2,7 +2,7 @@ import { useState, useId, type FormEvent } from 'react';
 import { MessageCircle, Mail, ArrowRight, Copy, Check, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { pagePath } from '../lib/pages';
-import { ROOMS, EMAIL, WHATSAPP_NUMBER, type RoomId } from '../config';
+import { ROOMS, EMAIL, WHATSAPP_NUMBER, WEB3FORMS_KEY, WEB3FORMS_ENDPOINT, type RoomId } from '../config';
 
 type Step = 'stay' | 'details' | 'review' | 'sent';
 type Channel = 'whatsapp' | 'email';
@@ -34,6 +34,10 @@ export default function BookingSection() {
   const [channel, setChannel] = useState<Channel>('whatsapp');
   const [agreed, setAgreed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [sentVia, setSentVia] = useState<'app' | 'web'>('app');
   const [summaryOpen, setSummaryOpen] = useState(false);
   const ids = {
     in: useId(), out: useId(), guests: useId(), room: useId(),
@@ -87,16 +91,45 @@ export default function BookingSection() {
 
   const next = (to: Step) => (e: FormEvent) => { e.preventDefault(); setStep(to); };
 
-  const send = (e: FormEvent) => {
+  const send = async (e: FormEvent) => {
     e.preventDefault();
-    if (!agreed) return;
+    if (!agreed || sending) return;
+    setError(false);
     if (channel === 'whatsapp') {
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message())}`, '_blank', 'noopener,noreferrer');
-    } else {
-      const subject = encodeURIComponent(tr(`Pedido de reserva - ${roomLabel} (${f.checkIn})`, `Booking enquiry - ${roomLabel} (${f.checkIn})`, `Demande de réservation - ${roomLabel} (${f.checkIn})`));
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(message())}`;
+      setSentVia('app');
+      setStep('sent');
+      return;
     }
-    setStep('sent');
+    const subjectText = tr(`Pedido de reserva - ${roomLabel} (${f.checkIn})`, `Booking enquiry - ${roomLabel} (${f.checkIn})`, `Demande de réservation - ${roomLabel} (${f.checkIn})`);
+    if (!WEB3FORMS_KEY) {
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(message())}`;
+      setSentVia('app');
+      setStep('sent');
+      return;
+    }
+    if (honeypot) { setSentVia('web'); setStep('sent'); return; } // robô: finge sucesso
+    setSending(true);
+    try {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: subjectText,
+          from_name: 'Horizonte Santa Rosa (site)',
+          name: f.name,
+          email: f.email,
+          message: message(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) { setSentVia('web'); setStep('sent'); } else setError(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const copy = () => {
@@ -158,15 +191,19 @@ export default function BookingSection() {
 
         {step === 'sent' ? (
           <div className="mx-auto max-w-2xl border border-stone-200 bg-white p-6 sm:p-10">
-            <h3 className="text-3xl text-stone-900 md:text-4xl">{tr('Falta só enviar a mensagem', 'One last step: send your message', 'Plus qu’à envoyer le message')}</h3>
+            <h3 className="text-3xl text-stone-900 md:text-4xl">{sentVia === 'web' ? tr('Pedido enviado', 'Enquiry sent', 'Demande envoyée') : tr('Falta só enviar a mensagem', 'One last step: send your message', 'Plus qu’à envoyer le message')}</h3>
             <p className="mt-3 font-light text-stone-600">
-              {channel === 'whatsapp'
+              {sentVia === 'web'
+                ? tr('Recebemos o seu pedido por e-mail. A nossa equipa vai analisá-lo e responder-lhe.', 'We received your enquiry by email. Our team will review it and reply to you.', 'Nous avons reçu votre demande par e-mail. Notre équipe l’examinera et vous répondra.')
+                : channel === 'whatsapp'
                 ? tr('Abrimos o WhatsApp com o seu pedido preenchido. Reveja e envie a mensagem.', 'WhatsApp opened with your enquiry prefilled. Review and send the message.', 'WhatsApp s’est ouvert avec votre demande préremplie. Vérifiez et envoyez le message.')
                 : tr('Abrimos o seu e-mail com o pedido preenchido. Reveja e envie a mensagem.', 'Your email app opened with your enquiry prefilled. Review and send the message.', 'Votre messagerie s’est ouverte avec la demande préremplie. Vérifiez et envoyez le message.')}
             </p>
             <ol className="mt-8 space-y-5 border-t border-stone-200 pt-8">
               {[
-                [tr('Envia a mensagem', 'You send the message', 'Vous envoyez le message'), tr('O pedido chega à Horizonte Santa Rosa.', 'Your enquiry reaches Horizonte Santa Rosa.', 'Votre demande parvient à Horizonte Santa Rosa.')],
+                sentVia === 'web'
+                  ? [tr('Pedido recebido', 'Enquiry received', 'Demande reçue'), tr('O seu pedido chegou à Horizonte Santa Rosa.', 'Your enquiry has reached Horizonte Santa Rosa.', 'Votre demande est parvenue à Horizonte Santa Rosa.')]
+                  : [tr('Envia a mensagem', 'You send the message', 'Vous envoyez le message'), tr('O pedido chega à Horizonte Santa Rosa.', 'Your enquiry reaches Horizonte Santa Rosa.', 'Votre demande parvient à Horizonte Santa Rosa.')],
                 [tr('Verificamos a disponibilidade', 'We check availability', 'Nous vérifions la disponibilité'), tr('A equipa confirma a disponibilidade e o preço final.', 'The team checks availability and confirms the final price.', 'L’équipe vérifie la disponibilité et confirme le prix final.')],
                 [tr('Recebe a confirmação', 'You receive confirmation', 'Vous recevez la confirmation'), tr('A confirmação da reserva chega diretamente da nossa equipa.', 'Your reservation is confirmed directly by our team.', 'La confirmation vous parvient directement de notre équipe.')],
               ].map(([t1, t2], i) => (
@@ -318,10 +355,16 @@ export default function BookingSection() {
                     </span>
                   </label>
 
+                  <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" name="website" />
+                  {error && (
+                    <p role="alert" className="border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+                      {tr('Não foi possível enviar o pedido. Tente novamente ou escolha o WhatsApp.', 'We could not send your enquiry. Please try again or choose WhatsApp.', 'Impossible d’envoyer votre demande. Réessayez ou choisissez WhatsApp.')}
+                    </p>
+                  )}
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <button type="button" onClick={() => setStep('details')} className={ghost}>{tr('Voltar', 'Back', 'Retour')}</button>
-                    <button type="submit" disabled={!agreed} className={primary}>
-                      {channel === 'whatsapp' ? tr('Enviar pedido por WhatsApp', 'Send Enquiry via WhatsApp', 'Envoyer par WhatsApp') : tr('Enviar pedido por e-mail', 'Send Enquiry by Email', 'Envoyer par e-mail')}
+                    <button type="submit" disabled={!agreed || sending} className={primary}>
+                      {sending ? tr('A enviar…', 'Sending…', 'Envoi…') : channel === 'whatsapp' ? tr('Enviar pedido por WhatsApp', 'Send Enquiry via WhatsApp', 'Envoyer par WhatsApp') : tr('Enviar pedido por e-mail', 'Send Enquiry by Email', 'Envoyer par e-mail')}
                     </button>
                   </div>
                 </form>
