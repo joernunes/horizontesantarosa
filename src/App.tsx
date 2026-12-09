@@ -37,7 +37,7 @@ export default function App() {
           {page === 'about' ? <><AboutPage /><Gallery /></> :
           page === 'accommodation' ? <AccommodationPage /> :
           page === 'terms' || page === 'privacy' ? <LegalPage id={page} /> :
-          page === 'discover' ? <><Discover /><DiscoverGallery /><Services /></> :
+          page === 'discover' ? <><Discover showCta={false} /><DiscoverGallery /><Services /></> :
           page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /><HelpSection /></div> : <>
           <Hero />
           <About />

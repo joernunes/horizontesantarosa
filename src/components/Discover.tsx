@@ -3,7 +3,7 @@ import Eyebrow from './Eyebrow';
 import { pagePath } from '../lib/pages';
 
 /** 05 — Discover Príncipe: imagem de impacto e introdução curta; só informação confirmada. */
-export default function Discover() {
+export default function Discover({ showCta = true }: { showCta?: boolean }) {
   const { tr, lang } = useLanguage();
 
   return (
@@ -28,9 +28,11 @@ export default function Discover() {
             'Une île remarquable, avec des paysages, de la nature et des histoires à découvrir. À Santa Rosa, au cœur de la nature, nous aidons à organiser circuits, sentiers nature et transport avec notre agence partenaire. Le tout sur demande, pour vivre Príncipe à votre rythme.',
           )}
         </p>
-        <a href={pagePath('discover', lang)} className="mt-9 inline-block border border-white/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-forest">
+        {showCta && (
+          <a href={pagePath('discover', lang)} className="mt-9 inline-block border border-white/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-forest">
           {tr('Descobrir a Ilha', 'Discover the Island', 'Découvrir l’île')}
         </a>
+        )}
       </div>
     </section>
   );
