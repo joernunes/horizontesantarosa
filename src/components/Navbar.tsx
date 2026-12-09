@@ -18,10 +18,9 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { name: tr('A Casa', 'The Guest House', 'La maison'), href: '#casa' },
     { name: t('nav.accommodation'), href: '#alojamento' },
-    { name: t('nav.services'), href: '#servicos' },
-    { name: t('nav.gallery'), href: '#galeria' },
-    { name: t('nav.about'), href: '#sobre' },
+    { name: tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe'), href: '#descobrir' },
     { name: t('nav.location'), href: '#localizacao' },
     { name: t('nav.faq'), href: '#faq' },
   ];
@@ -90,7 +89,7 @@ export default function Navbar() {
                   : 'bg-white text-emerald-950 hover:bg-stone-100'
               }`}
             >
-              {t('nav.bookNow')}
+              {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
             </a>
           </div>
 
@@ -168,7 +167,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-4 px-4 py-3.5 bg-emerald-800 text-white text-center rounded-xl font-semibold shadow-sm"
               >
-                {t('nav.bookNow')}
+                {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
               </a>
             </div>
           </motion.div>

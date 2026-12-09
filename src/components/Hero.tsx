@@ -1,81 +1,36 @@
-import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 
+/** 01 — The Welcome: fotografia a toda a janela, copy curta, dois CTA. */
 export default function Hero() {
-  const { t } = useLanguage();
+  const { tr } = useLanguage();
 
   return (
-    <div className="relative h-screen min-h-[640px] w-full flex items-center justify-center overflow-hidden">
-      <div
-        className="absolute inset-0 z-0 scale-105 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-        style={{ backgroundImage: 'url("/images/panoramic-view.jpg")' }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-900/40 to-stone-950/80" />
-      </div>
+    <header className="relative flex min-h-svh w-full flex-col justify-end overflow-hidden bg-forest">
+      <img
+        src="/images/panoramic-view.jpg"
+        alt={tr('Vista panorâmica sobre a vegetação e a baía na ilha do Príncipe', 'Panoramic view over the vegetation and bay on Príncipe Island', 'Vue panoramique sur la végétation et la baie de l’île de Príncipe')}
+        className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
+        fetchPriority="high"
+      />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center pt-16 sm:pt-0">
-        {/* Brand Crest Emblem */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-4 p-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/25 shadow-2xl"
-        >
-          <img
-            src="/images/logo.jpg"
-            alt="Horizonte Santa Rosa"
-            referrerPolicy="no-referrer"
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-contain bg-white p-1 shadow-inner"
-          />
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-stone-200 text-xs sm:text-sm md:text-base tracking-[0.2em] uppercase mb-4 font-medium"
-        >
-          {t('hero.badge')}
-        </motion.h1>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6"
-        >
-          {t('hero.title1')}{' '}<br />{t('hero.title2')}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-base sm:text-lg md:text-xl text-stone-100 max-w-2xl font-light mb-10 leading-relaxed"
-        >
-          {t('hero.subtitle')}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-        >
-          <a
-            href="#reservar"
-            className="px-8 py-4 bg-emerald-800 hover:bg-emerald-700 text-white rounded-full font-semibold transition-all text-center shadow-lg"
-          >
-            {t('hero.ctaBook')}
+      <div className="relative mx-auto w-full max-w-4xl px-5 pb-12 pt-32 text-center md:pb-20">
+        <h1 className="text-[2.6rem] leading-[1.05] text-white md:text-7xl">
+          {tr('Um acolhimento caloroso espera por si no Príncipe.', 'A Warm Welcome Awaits in Príncipe.', 'Un accueil chaleureux vous attend à Príncipe.')}
+        </h1>
+        <p className="mt-4 text-base font-light tracking-wide text-white/90 md:text-xl">
+          {tr('Descubra a ilha. Sinta-se em casa.', 'Discover the island. Feel at home.', 'Découvrez l’île. Sentez-vous chez vous.')}
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="#casa" className="w-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-sand sm:w-auto">
+            {tr('Explorar a Guest House', 'Explore the Guest House', 'Explorer la maison d’hôtes')}
           </a>
-          <a
-            href="#servicos"
-            className="px-8 py-4 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white rounded-full font-semibold transition-all text-center border border-white/30"
-          >
-            {t('hero.ctaServices')}
+          <a href="#reservar" className="w-full border border-white/80 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-white hover:text-forest sm:w-auto">
+            {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
           </a>
-        </motion.div>
+        </div>
       </div>
-    </div>
+    </header>
   );
 }
