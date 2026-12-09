@@ -37,7 +37,7 @@ export const en: Record<string, string> = {
     'accom.perNight': '/ night',
     'accom.capacity': 'Up to {n} guests',
     'accom.amenitiesTitle': 'Amenities',
-    'accom.checkAvailability': 'Check Availability',
+    'accom.checkAvailability': 'Request Availability',
     'amenity.wifi': 'Wi-Fi Internet',
     'amenity.medical': 'Medical Assistance',
     'amenity.hotWater': 'Hot Water',

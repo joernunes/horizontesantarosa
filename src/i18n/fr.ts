@@ -37,7 +37,7 @@ export const fr: Record<string, string> = {
   'accom.perNight': '/ nuit',
   'accom.capacity': 'Jusqu’à {n} personnes',
   'accom.amenitiesTitle': 'Équipements et services',
-  'accom.checkAvailability': 'Vérifier la disponibilité',
+  'accom.checkAvailability': 'Demander la disponibilité',
   'amenity.wifi': 'Internet Wi-Fi',
   'amenity.medical': 'Assistance médicale',
   'amenity.hotWater': 'Eau chaude',

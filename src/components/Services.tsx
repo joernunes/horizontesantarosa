@@ -12,7 +12,7 @@ export default function Services() {
     {
       id: 'turismo',
       title: tr('Experiências & Viagens', 'Excursions & Travel', 'Excursions & voyages'),
-      description: tr('Roteiros exclusivos, trilhos pela natureza e transfers com a nossa agência parceira oficial Nicolas Travel Agency.', 'Curated tours, hiking trails, and airport transfers powered by our official partner Nicolas Travel Agency.', 'Circuits, sentiers et transferts avec notre agence partenaire Nicolas Travel Agency.'),
+      description: tr('Roteiros exclusivos, trilhos pela natureza e transfers com a nossa agência parceira Nicolas Travel Agency.', 'Curated tours, hiking trails, and airport transfers powered by our partner Nicolas Travel Agency.', 'Circuits, sentiers et transferts avec notre agence partenaire Nicolas Travel Agency.'),
       icon: 'tour',
       isPartner: true,
       partnerLogo: '/images/nicolas_travel_logo.jpg',
