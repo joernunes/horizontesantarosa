@@ -11,6 +11,8 @@ export const PHONE_DISPLAY = '+212 669 668 001';
 // A chave de acesso é pública (obtém-se em web3forms.com com o e-mail que vai receber os pedidos).
 // Pode ser definida aqui ou na variável de ambiente VITE_WEB3FORMS_KEY. Vazia = usa o mailto: antigo.
 export const WEB3FORMS_KEY: string = ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_WEB3FORMS_KEY) || '';
+// Envio do pedido por e-mail. false = a opção aparece desativada no formulário (só WhatsApp).
+export const EMAIL_BOOKING_ENABLED = false;
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 // Email provisório da guest house (trocar por reservas@horizontesantarosa.com quando a caixa existir).

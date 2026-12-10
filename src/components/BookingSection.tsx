@@ -2,7 +2,7 @@ import { useState, useId, type FormEvent } from 'react';
 import { MessageCircle, Mail, ArrowRight, Copy, Check, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { pagePath } from '../lib/pages';
-import { ROOMS, EMAIL, WHATSAPP_NUMBER, WEB3FORMS_KEY, WEB3FORMS_ENDPOINT, type RoomId } from '../config';
+import { ROOMS, EMAIL, WHATSAPP_NUMBER, WEB3FORMS_KEY, WEB3FORMS_ENDPOINT, EMAIL_BOOKING_ENABLED, type RoomId } from '../config';
 
 type Step = 'stay' | 'details' | 'review' | 'sent';
 type Channel = 'whatsapp' | 'email';
@@ -336,10 +336,10 @@ export default function BookingSection() {
                     <div className="grid gap-3 sm:grid-cols-2">
                       {([
                         ['whatsapp', 'WhatsApp', tr('Recomendado · envie diretamente à nossa equipa.', 'Recommended · send it directly to our team.', 'Recommandé · envoyez directement à notre équipe.'), MessageCircle],
-                        ['email', 'Email', tr('Envie o pedido por e-mail.', 'Send your enquiry by email instead.', 'Envoyez votre demande par e-mail.'), Mail],
+                        ['email', 'Email', EMAIL_BOOKING_ENABLED ? tr('Envie o pedido por e-mail.', 'Send your enquiry by email instead.', 'Envoyez votre demande par e-mail.') : tr('Indisponível de momento.', 'Not available for now.', 'Indisponible pour le moment.'), Mail],
                       ] as const).map(([id, name, desc, Icon]) => (
-                        <label key={id} className={`flex cursor-pointer gap-3 border p-4 ${channel === id ? 'border-forest bg-emerald-50' : 'border-stone-300'}`}>
-                          <input type="radio" name="channel" checked={channel === id} onChange={() => setChannel(id)} className="mt-1 accent-[#294D3C]" />
+                        <label key={id} className={`flex gap-3 border p-4 ${id === 'email' && !EMAIL_BOOKING_ENABLED ? 'cursor-not-allowed border-stone-200 bg-stone-50 opacity-60' : `cursor-pointer ${channel === id ? 'border-forest bg-emerald-50' : 'border-stone-300'}`}`}>
+                          <input type="radio" name="channel" checked={channel === id} disabled={id === 'email' && !EMAIL_BOOKING_ENABLED} onChange={() => setChannel(id)} className="mt-1 accent-[#294D3C]" />
                           <span><span className="flex items-center gap-2 font-medium text-stone-900"><Icon className="h-4 w-4" />{name}</span><span className="mt-1 block text-xs font-light text-stone-600">{desc}</span></span>
                         </label>
                       ))}
