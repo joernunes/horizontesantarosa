@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { X, UtensilsCrossed, Compass, Car, Stethoscope, CheckCircle2, Phone, MessageCircle, Clock, ShieldCheck, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { NICOLAS_PHONE } from '../config';
@@ -80,6 +80,16 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
   const { lang, tr } = useLanguage();
   const titleId = useId();
 
+  // Esc fecha o modal e o fundo não faz scroll enquanto está aberto.
+  useEffect(() => {
+    if (!partnerId) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [partnerId, onClose]);
+
   if (!partnerId || !PARTNERS_DATA[partnerId]) return null;
 
   const partner = PARTNERS_DATA[partnerId];
@@ -108,101 +118,87 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-950/60 p-0 backdrop-blur-sm animate-in fade-in duration-200 sm:items-center sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
     >
-      <div 
-        className="bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-stone-200 relative p-6 sm:p-8 animate-in zoom-in-95 duration-200"
+      <div
+        className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto bg-white shadow-2xl animate-in slide-in-from-bottom-4 duration-300 sm:max-h-[90svh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+          className="absolute right-3 top-3 z-10 p-2 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900"
           aria-label={tr('Fechar', 'Close', 'Fermer')}
         >
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" />
         </button>
 
-        {/* Modal Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pr-8">
-          <div className="flex items-start gap-4">
+        {/* Cabeçalho */}
+        <div className="bg-stone-50 px-6 pb-6 pt-8 sm:px-10 sm:pt-10">
+          <div className="flex items-center gap-4">
             {partner.logoUrl ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-                <img
-                  src={partner.logoUrl}
-                  alt={partnerName}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain"
-                />
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border border-stone-200 bg-white p-1 sm:h-20 sm:w-20">
+                <img src={partner.logoUrl} alt={partnerName} referrerPolicy="no-referrer" className="h-full w-full object-contain" />
               </div>
             ) : (
-              <div className="p-3.5 bg-emerald-50 shrink-0 border border-emerald-100">
-                {getIcon()}
-              </div>
+              <div className="shrink-0 border border-emerald-100 bg-emerald-50 p-4">{getIcon()}</div>
             )}
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-emerald-100/70 text-emerald-800 text-[9px] sm:text-[10px] leading-none font-semibold uppercase tracking-wider mb-1.5">
-                <ShieldCheck className="w-3 h-3" />
+            <div className="min-w-0 pr-6">
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
+                <ShieldCheck className="h-3.5 w-3.5" />
                 {badge}
-              </div>
-              <h3 id={titleId} className="text-lg sm:text-xl text-stone-900 font-bold tracking-tight leading-tight">
-                {title}
-              </h3>
-              <p className="text-[11px] sm:text-xs text-stone-500 font-medium mt-0.5 flex items-center gap-1.5 leading-tight">
-                <MapPin className="w-3 h-3 text-stone-400" />
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-stone-500">
+                <MapPin className="h-3.5 w-3.5 text-stone-400" />
                 {partnerName}
               </p>
             </div>
           </div>
+          <h3 id={titleId} className="mt-6 text-3xl leading-tight text-stone-900 sm:text-4xl">{title}</h3>
         </div>
 
-        {/* Description */}
-        <p className="text-xs sm:text-[13px] text-stone-600 font-light leading-snug mb-5">
-          {desc}
-        </p>
+        <div className="px-6 pb-8 pt-6 sm:px-10 sm:pb-10">
+          <p className="font-light leading-relaxed text-stone-600 sm:text-[17px]">{desc}</p>
 
-        {/* Key Perks */}
-        <div className="bg-stone-50 p-4 border border-stone-200/80 mb-5">
-          <h4 className="text-[10px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-stone-500 mb-2.5">
+          {/* Vantagens */}
+          <h4 className="mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-500">
             {tr('Vantagens para Hóspedes', 'Advantages for Guests', 'Avantages pour nos hôtes')}
           </h4>
-          <ul className="space-y-2">
+          <ul className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
             {perks.map((perk, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-[11px] sm:text-xs text-stone-700 font-normal leading-snug">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+              <li key={idx} className="flex items-start gap-3 py-3.5 text-[15px] leading-snug text-stone-700">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
                 <span>{perk}</span>
               </li>
             ))}
           </ul>
-        </div>
 
-        {/* Hours & Logistics */}
-        <div className="flex items-center gap-3 text-[10px] sm:text-[11px] text-stone-600 bg-emerald-50/50 p-3 border border-emerald-100 mb-5 leading-tight">
-          <Clock className="w-4 h-4 text-emerald-700 shrink-0" />
-          <span>{hours}</span>
-        </div>
+          <p className="mt-5 flex items-start gap-3 text-sm leading-snug text-stone-600">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
+            <span>{hours}</span>
+          </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-stone-100">
-          <button
-            onClick={handleWhatsApp}
-            className="flex-1 py-3 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors"
-          >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>{tr('Falar com Parceiro no WhatsApp', 'Contact Partner via WhatsApp', 'Contacter le partenaire sur WhatsApp')}</span>
-          </button>
-          <a
-            href={`tel:+${partner.phone}`}
-            className="py-3 px-5 bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors"
-          >
-            <Phone className="w-4 h-4 text-stone-600" />
-            <span>{tr('Ligar', 'Call Partner', 'Appeler')}</span>
-          </a>
+          {/* Ações */}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={handleWhatsApp}
+              className="flex flex-1 items-center justify-center gap-2 bg-forest px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-emerald-900"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>{tr('Falar no WhatsApp', 'Message on WhatsApp', 'Écrire sur WhatsApp')}</span>
+            </button>
+            <a
+              href={`tel:+${partner.phone}`}
+              className="flex items-center justify-center gap-2 border border-forest px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-forest hover:text-white"
+            >
+              <Phone className="h-4 w-4" />
+              <span>{tr('Ligar', 'Call', 'Appeler')}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
