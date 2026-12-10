@@ -1,3 +1,4 @@
+import { pagePath } from '../lib/pages';
 import { useLanguage } from '../context/LanguageContext';
 import Eyebrow from './Eyebrow';
 
@@ -47,7 +48,7 @@ export default function AboutPage() {
           <h2 className="text-4xl text-stone-900 md:text-5xl">
             {tr('A sua estadia no Príncipe começa aqui.', 'Your Stay in Príncipe Starts Here.', 'Votre séjour à Príncipe commence ici.')}
           </h2>
-          <a href={`/${lang}/#alojamento`} className="mt-8 inline-block bg-forest px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">
+          <a href={pagePath('accommodation', lang)} className="mt-8 inline-block bg-forest px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">
             {tr('Ver alojamento', 'See Accommodation', 'Voir l’hébergement')}
           </a>
         </div>
