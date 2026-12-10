@@ -15,11 +15,11 @@ export default function FinalCta() {
         <p className="mx-auto mt-3 max-w-xl text-sm font-light text-white/90 md:text-base">
           {tr('Venha descobrir a ilha. Teremos todo o gosto em recebê-lo.', 'Come discover the island. We would be happy to welcome you.', 'Venez découvrir l’île. Nous serions heureux de vous accueillir.')}
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <a href={pagePath('plan', lang) + '#reservar'} className="inline-block bg-white px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-stone-100">
+        <div className="mt-6 inline-grid auto-cols-fr grid-flow-row gap-3 sm:grid-flow-col">
+        <a href={pagePath('plan', lang) + '#reservar'} className="block bg-white px-7 py-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-stone-100">
           {tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}
         </a>
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="inline-block border border-white/80 px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-forest sm:ml-3">
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="block border border-white/80 px-7 py-3 text-center text-xs font-semibold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-forest sm:ml-3">
           {tr('Contactar', 'Contact Us', 'Nous contacter')}
         </a>
         </div>

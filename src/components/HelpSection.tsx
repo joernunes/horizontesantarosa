@@ -11,11 +11,11 @@ export default function HelpSection() {
         <p className="mt-2 text-sm font-light text-stone-600 md:text-base">
           {tr('Escreva-nos e ajudamos a preparar a sua estadia.', 'Write to us and we will help you plan your stay.', 'Écrivez-nous et nous vous aiderons à préparer votre séjour.')}
         </p>
-        <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-5 inline-grid auto-cols-fr grid-flow-row gap-3 sm:grid-flow-col">
           <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer"
-            className="bg-forest px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">WhatsApp</a>
+            className="bg-forest px-7 py-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-emerald-900">WhatsApp</a>
           <a href={`mailto:${EMAIL}`}
-            className="border border-forest px-7 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-forest hover:text-white">
+            className="border border-forest px-7 py-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-forest hover:text-white">
             {tr('E-mail', 'Email', 'E-mail')}
           </a>
         </div>

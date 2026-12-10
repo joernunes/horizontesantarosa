@@ -183,10 +183,10 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
           </p>
 
           {/* Ações */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             <button
               onClick={handleWhatsApp}
-              className="flex flex-1 items-center justify-center gap-2 bg-forest px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-emerald-900"
+              className="flex items-center justify-center gap-2 bg-forest px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-emerald-900"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{tr('Falar no WhatsApp', 'Message on WhatsApp', 'Écrire sur WhatsApp')}</span>
