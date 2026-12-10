@@ -1,156 +1,114 @@
-import { useState } from 'react';
-import { X, ZoomIn, Camera, Sparkles, BedDouble, Trees } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import Eyebrow from './Eyebrow';
 
-interface GalleryPhotoItem {
-  type: 'photo';
+interface Photo {
   src: string;
   alt: string;
   tag: string;
 }
 
-interface GalleryPlaceholderItem {
-  type: 'placeholder';
-  roomType: string;
-  title: string;
-  desc: string;
-  tag: string;
-}
-
-type GalleryItem = GalleryPhotoItem | GalleryPlaceholderItem;
-
+/** Galeria: mosaico que respeita a proporção de cada fotografia (2 colunas no telemóvel, 3 no ecrã grande) e visualizador com setas. */
 export default function Gallery() {
-  const { lang, t, tr } = useLanguage();
-  const [selectedImage, setSelectedImage] = useState<GalleryPhotoItem | null>(null);
+  const { t, tr } = useLanguage();
+  const [open, setOpen] = useState<number | null>(null);
 
-  const images: GalleryItem[] = [
+  const photos: Photo[] = [
     {
-      type: 'photo',
       src: '/images/panoramic-view.jpg',
       alt: tr('Vista panorâmica da baía e da floresta, ilha do Príncipe', 'Panoramic view of the bay and forest, Príncipe Island', 'Vue panoramique sur la baie et la forêt, île de Príncipe'),
       tag: tr('Vista Panorâmica', 'Panoramic View', 'Vue panoramique'),
     },
     {
-      type: 'photo',
       src: '/images/praia.jpg',
       alt: tr('Praia de areia clara com água turquesa vista do alto, ilha do Príncipe', 'Pale sand beach with turquoise water seen from above, Príncipe Island', 'Plage de sable clair et eau turquoise vue d’en haut, île de Príncipe'),
       tag: tr('Ilha do Príncipe', 'Príncipe Island', 'Île de Príncipe'),
     },
     {
-      type: 'photo',
       src: '/images/ave.jpg',
       alt: tr('Ave de peito azul e bico vermelho num ramo, entre a vegetação', 'Blue-breasted bird with a red beak on a branch among the vegetation', 'Oiseau à poitrine bleue et au bec rouge sur une branche, dans la végétation'),
       tag: tr('Natureza', 'Nature', 'Nature'),
     },
   ];
 
-  const getPlaceholderIcon = (type: string) => {
-    if (type === 'standard' || type === 'familiar') {
-      return <BedDouble className="w-8 h-8 text-emerald-800/70 mb-3" />;
-    }
-    if (type === 'grounds') {
-      return <Trees className="w-8 h-8 text-emerald-800/70 mb-3" />;
-    }
-    return <Camera className="w-8 h-8 text-emerald-800/70 mb-3" />;
-  };
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length]);
+
+  // Teclado (Esc, setas) e fundo sem scroll com o visualizador aberto.
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [open, close, step]);
+
+  const current = open === null ? null : photos[open];
 
   return (
-    <section id="galeria" className="py-24 bg-white border-t border-stone-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <p className="text-emerald-800 font-semibold tracking-wider uppercase text-xs sm:text-sm mb-3">
-            {t('gallery.badge')}
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-stone-900 tracking-tight">
-            {t('gallery.title')}
-          </h2>
-</div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
-          {images.map((item, index) => {
-            if (item.type === 'photo') {
-              return (
-                <button
-                  key={item.src}
-                  type="button"
-                  onClick={() => setSelectedImage(item)}
-                  className="text-left overflow-hidden bg-stone-100 group relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-800 min-h-[260px]"
-                >
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 min-h-[260px]"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity p-3 bg-white/90 text-stone-900">
-                      <ZoomIn className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <span className="absolute bottom-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-900/80 text-white backdrop-blur-sm shadow">
-                    {item.tag}
-                  </span>
-                </button>
-              );
-            }
-
-            return (
-              <div
-                key={`${item.title}-${index}`}
-                className="border-2 border-dashed border-stone-200 bg-stone-50/70 p-6 sm:p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden group hover:border-emerald-700/50 hover:bg-stone-50 transition-all duration-300"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-200 text-stone-700">
-                    {item.tag}
-                  </span>
-                  <Camera className="w-4 h-4 text-stone-400 group-hover:text-emerald-700 transition-colors" />
-                </div>
-
-                <div className="my-auto py-4">
-                  {getPlaceholderIcon(item.roomType)}
-                  <h3 className="text-lg font-bold text-stone-900 mb-1.5 tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-stone-500 font-light leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{tr('Foto real em breve', 'Authentic photo soon', 'Photo bientôt')}</span>
-                </div>
-              </div>
-            );
-          })}
+    <section id="galeria" className="border-t border-stone-200 bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <Eyebrow>{t('gallery.badge')}</Eyebrow>
+          <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">{t('gallery.title')}</h2>
         </div>
+
+        <ul className="mt-12 columns-2 gap-3 sm:gap-4 md:mt-16 md:columns-3 md:gap-5">
+          {photos.map((photo, i) => (
+            <li key={photo.src} className="mb-3 break-inside-avoid sm:mb-4 md:mb-5">
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                aria-label={photo.alt}
+                className="group relative block w-full overflow-hidden bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              >
+                <img src={photo.src} alt={photo.alt} loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/25">
+                  <ZoomIn className="h-6 w-6 text-white opacity-0 drop-shadow transition-opacity group-hover:opacity-100" />
+                </span>
+                <span className="absolute bottom-2 left-2 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-800 sm:bottom-3 sm:left-3">
+                  {photo.tag}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {selectedImage && (
+      {current && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+          onClick={close}
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.alt}
         >
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-5 right-5 p-2 bg-white/10 hover:bg-white/20 text-white transition-colors"
-            aria-label={tr('Fechar visualizador', 'Close image viewer', 'Fermer la visionneuse')}
-          >
-            <X className="w-6 h-6" />
+          <button onClick={close} className="absolute right-4 top-4 bg-white/10 p-2 text-white transition-colors hover:bg-white/20" aria-label={tr('Fechar visualizador', 'Close image viewer', 'Fermer la visionneuse')}>
+            <X className="h-6 w-6" />
           </button>
-          <div
-            className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col items-center"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={selectedImage.src}
-              alt={selectedImage.alt}
-              className="max-h-[75vh] w-auto object-contain"
-            />
-            <p className="mt-4 text-sm sm:text-base text-stone-200 text-center font-light px-4">
-              {selectedImage.alt}
-            </p>
-          </div>
+          {photos.length > 1 && (
+            <>
+              <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/10 p-3 text-white transition-colors hover:bg-white/20 sm:left-5" aria-label={tr('Fotografia anterior', 'Previous photo', 'Photo précédente')}>
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/10 p-3 text-white transition-colors hover:bg-white/20 sm:right-5" aria-label={tr('Fotografia seguinte', 'Next photo', 'Photo suivante')}>
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
+          <figure className="flex max-h-full max-w-5xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <img src={current.src} alt={current.alt} className="max-h-[78svh] w-auto max-w-full object-contain" />
+            <figcaption className="mt-4 px-4 text-center text-sm font-light text-stone-200 sm:text-base">
+              {current.alt}
+              <span className="ml-3 text-xs text-stone-400">{(open ?? 0) + 1} / {photos.length}</span>
+            </figcaption>
+          </figure>
         </div>
       )}
     </section>
