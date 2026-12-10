@@ -1,25 +1,23 @@
-import { useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
-import LegalModal, { type LegalDoc } from './LegalModal';
+import { pagePath } from '../lib/pages';
 import { EMAIL, PHONE_DISPLAY, WHATSAPP_NUMBER, ADDRESS_LINES } from '../config';
 
 export default function Footer() {
   const { lang, t, tr } = useLanguage();
-  const [legal, setLegal] = useState<LegalDoc | null>(null);
 
   return (
     <footer id="contacto" className="bg-stone-950 text-stone-300 py-16 border-t border-stone-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 border-b border-stone-800 pb-12">
-          <div className="col-span-1 md:col-span-2 lg:col-span-1">
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-stone-800 pb-12">
+          <div>
             <div className="mb-6">
               <Logo size="lg" variant="image" theme="dark" />
             </div>
             <p className="text-sm text-stone-400 font-light leading-relaxed">
-              {t('footer.description')}
+              {tr('Um lugar acolhedor para ficar enquanto descobre a ilha do Príncipe.', 'A welcoming place to stay while discovering the island of Príncipe.', 'Un lieu accueillant pour séjourner en découvrant l’île de Príncipe.')}
             </p>
           </div>
 
@@ -28,31 +26,10 @@ export default function Footer() {
               {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-3 text-sm">
-              <li><a href="#sobre" className="hover:text-white transition-colors">{t('nav.about')}</a></li>
-              <li><a href="#alojamento" className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('nav.services')}</a></li>
-              <li><a href="#galeria" className="hover:text-white transition-colors">{t('nav.gallery')}</a></li>
-              <li><a href="#localizacao" className="hover:text-white transition-colors">{t('nav.location')}</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">{t('nav.faq')}</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-white font-semibold mb-6 tracking-wide uppercase text-xs">
-              {t('footer.experiences')}
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <a href="#servicos" className="hover:text-white transition-colors flex items-center gap-1.5 font-medium text-emerald-400">
-                  <span>Nicolas Travel Agency</span>
-                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                    {tr('Parceiro', 'Partner', 'Partenaire')}
-                  </span>
-                </a>
-              </li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.gastronomy.title')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.mobility.title')}</a></li>
-              <li><a href="#servicos" className="hover:text-white transition-colors">{t('services.health.title')}</a></li>
+              <li><a href={pagePath('about', lang)} className="hover:text-white transition-colors">{tr('A Casa', 'The Guest House', 'La maison')}</a></li>
+              <li><a href={pagePath('accommodation', lang)} className="hover:text-white transition-colors">{t('nav.accommodation')}</a></li>
+              <li><a href={pagePath('discover', lang)} className="hover:text-white transition-colors">{tr('Descobrir o Príncipe', 'Discover Príncipe', 'Découvrir Príncipe')}</a></li>
+              <li><a href={pagePath('plan', lang)} className="hover:text-white transition-colors">{tr('Planear a Estadia', 'Plan Your Stay', 'Planifier votre séjour')}</a></li>
             </ul>
           </div>
 
@@ -67,7 +44,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 shrink-0 text-emerald-500" />
-                <a href={`tel:+${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors">
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                   {PHONE_DISPLAY} (WhatsApp)
                 </a>
               </li>
@@ -84,13 +61,12 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-stone-500">
           <p>&copy; {new Date().getFullYear()} Horizonte Santa Rosa Guest House. {t('footer.rights')}</p>
           <div className="flex gap-4">
-            <button type="button" onClick={() => setLegal('terms')} className="hover:text-stone-300">{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</button>
-            <button type="button" onClick={() => setLegal('privacy')} className="hover:text-stone-300">{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</button>
+            <a href={pagePath("terms", lang)} className="hover:text-stone-300">{tr('Termos de Reserva', 'Booking Terms', 'Conditions de réservation')}</a>
+            <a href={pagePath("privacy", lang)} className="hover:text-stone-300">{tr('Política de Privacidade', 'Privacy Policy', 'Politique de confidentialité')}</a>
           </div>
         </div>
 
       </div>
-      <LegalModal doc={legal} onClose={() => setLegal(null)} />
     </footer>
   );
 }

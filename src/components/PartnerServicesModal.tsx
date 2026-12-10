@@ -116,13 +116,13 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
       aria-labelledby={titleId}
     >
       <div 
-        className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 relative p-6 sm:p-8 animate-in zoom-in-95 duration-200"
+        className="bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-stone-200 relative p-6 sm:p-8 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+          className="absolute top-5 right-5 p-2 text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
           aria-label={tr('Fechar', 'Close', 'Fermer')}
         >
           <X className="w-5 h-5" />
@@ -132,7 +132,7 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pr-8">
           <div className="flex items-start gap-4">
             {partner.logoUrl ? (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-stone-200 shadow-sm p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-stone-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
                 <img
                   src={partner.logoUrl}
                   alt={partnerName}
@@ -141,12 +141,12 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
                 />
               </div>
             ) : (
-              <div className="p-3.5 bg-emerald-50 rounded-2xl shrink-0 border border-emerald-100">
+              <div className="p-3.5 bg-emerald-50 shrink-0 border border-emerald-100">
                 {getIcon()}
               </div>
             )}
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100/70 text-emerald-800 text-[9px] sm:text-[10px] leading-none font-semibold uppercase tracking-wider mb-1.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-emerald-100/70 text-emerald-800 text-[9px] sm:text-[10px] leading-none font-semibold uppercase tracking-wider mb-1.5">
                 <ShieldCheck className="w-3 h-3" />
                 {badge}
               </div>
@@ -167,7 +167,7 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
         </p>
 
         {/* Key Perks */}
-        <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200/80 mb-5">
+        <div className="bg-stone-50 p-4 border border-stone-200/80 mb-5">
           <h4 className="text-[10px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-stone-500 mb-2.5">
             {tr('Vantagens para Hóspedes', 'Advantages for Guests', 'Avantages pour nos hôtes')}
           </h4>
@@ -182,7 +182,7 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
         </div>
 
         {/* Hours & Logistics */}
-        <div className="flex items-center gap-3 text-[10px] sm:text-[11px] text-stone-600 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 mb-5 leading-tight">
+        <div className="flex items-center gap-3 text-[10px] sm:text-[11px] text-stone-600 bg-emerald-50/50 p-3 border border-emerald-100 mb-5 leading-tight">
           <Clock className="w-4 h-4 text-emerald-700 shrink-0" />
           <span>{hours}</span>
         </div>
@@ -191,14 +191,14 @@ export default function PartnerServicesModal({ partnerId, onClose }: PartnerServ
         <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-stone-100">
           <button
             onClick={handleWhatsApp}
-            className="flex-1 py-3 px-4 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors shadow-md"
+            className="flex-1 py-3 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
             <span>{tr('Falar com Parceiro no WhatsApp', 'Contact Partner via WhatsApp', 'Contacter le partenaire sur WhatsApp')}</span>
           </button>
           <a
             href={`tel:+${partner.phone}`}
-            className="py-3 px-5 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors"
+            className="py-3 px-5 bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold flex items-center justify-center gap-2 text-[11px] sm:text-xs leading-tight transition-colors"
           >
             <Phone className="w-4 h-4 text-stone-600" />
             <span>{tr('Ligar', 'Call Partner', 'Appeler')}</span>

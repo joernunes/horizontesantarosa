@@ -13,26 +13,43 @@ import Gallery from './components/Gallery';
 import BookingSection from './components/BookingSection';
 import LocationSection from './components/LocationSection';
 import FAQSection from './components/FAQSection';
+import Experience from './components/Experience';
+import Discover from './components/Discover';
+import Property from './components/Property';
+import Arrival from './components/Arrival';
+import FinalCta from './components/FinalCta';
+import AboutPage from './components/AboutPage';
+import LegalPage from './components/LegalPage';
+import DiscoverGallery from './components/DiscoverGallery';
+import AccommodationPage from './components/AccommodationPage';
+import HelpSection from './components/HelpSection';
+import { currentPage } from './lib/pages';
 import Footer from './components/Footer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+// import FloatingWhatsApp from './components/FloatingWhatsApp'; // oculto por agora
 
 export default function App() {
+  const page = currentPage();
   return (
     <LanguageProvider>
       <div className="font-sans antialiased text-stone-900 bg-stone-50 selection:bg-emerald-800 selection:text-white relative">
         <Navbar />
         <main>
+          {page === 'about' ? <><AboutPage /><Gallery /></> :
+          page === 'accommodation' ? <AccommodationPage /> :
+          page === 'terms' || page === 'privacy' ? <LegalPage id={page} /> :
+          page === 'discover' ? <><Discover showCta={false} /><DiscoverGallery /><Services /></> :
+          page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /><HelpSection /></div> : <>
           <Hero />
           <About />
+          <Property />
           <Accommodation />
-          <Services />
-          <Gallery />
-          <BookingSection />
-          <LocationSection />
-          <FAQSection />
+          <Experience />
+          <Discover />
+          <FinalCta />
+          </>}
         </main>
         <Footer />
-        <FloatingWhatsApp />
+        {/* <FloatingWhatsApp /> — oculto por agora */}
       </div>
     </LanguageProvider>
   );

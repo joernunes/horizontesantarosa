@@ -3,9 +3,15 @@
  * ⚠️ ANTES DE PUBLICAR: confirmar com o cliente todos os valores marcados com TODO.
  */
 
-// WhatsApp da guest house (botões de reserva, chat e rodapé). Só dígitos, com indicativo.
+// WhatsApp da guest house (botões de reserva, formulário e rodapé). Só dígitos, com indicativo.
 export const WHATSAPP_NUMBER = '212669668001';
 export const PHONE_DISPLAY = '+212 669 668 001';
+
+// Web3Forms: envia o pedido por e-mail sem depender do programa de correio do visitante.
+// A chave de acesso é pública (obtém-se em web3forms.com com o e-mail que vai receber os pedidos).
+// Pode ser definida aqui ou na variável de ambiente VITE_WEB3FORMS_KEY. Vazia = usa o mailto: antigo.
+export const WEB3FORMS_KEY: string = ((import.meta as unknown as { env?: Record<string, string> }).env?.VITE_WEB3FORMS_KEY) || '';
+export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 // Email provisório da guest house (trocar por reservas@horizontesantarosa.com quando a caixa existir).
 export const EMAIL = 'nicolastravelagency@gmail.com';

@@ -10,8 +10,8 @@
     <link rel="alternate" hreflang="en" href="__SITE_URL__/en/" />
     <link rel="alternate" hreflang="fr" href="__SITE_URL__/fr/" />
     <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
-    <link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
-    <link rel="apple-touch-icon" href="/images/logo.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <link rel="apple-touch-icon" href="/images/logo.svg" />
     <meta name="theme-color" content="#065f46" />
     <meta property="og:site_name" content="Horizonte Santa Rosa" />
     <meta property="og:type" content="website" />
@@ -32,7 +32,7 @@
       "name": "Horizonte Santa Rosa Guest House",
       "url": "__SITE_URL__/fr/",
       "image": "__SITE_URL__/images/panoramic-view.jpg",
-      "logo": "__SITE_URL__/images/logo.jpg",
+      "logo": "__SITE_URL__/images/logo.svg",
       "description": "Maison d’hôtes sur l’île de Príncipe (São Tomé-et-Príncipe) avec petit-déjeuner maison, Wi-Fi, eau chaude et transfert.",
       "telephone": "+212669668001",
       "priceRange": "50-80 EUR",
@@ -78,13 +78,15 @@
       ]
 }
     </script>
-  <style>#root>main.boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#065f46;color:#fff;text-align:center;font-family:system-ui,sans-serif}#root>main.boot>:not(h1){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#root>main.boot h1{font-size:1.5rem;font-weight:600;margin:0;padding:0 1rem}</style>
-    <noscript><style>#root>main.boot{position:static;display:block;background:#fff;color:#1c1917;text-align:left;max-width:40rem;margin:0 auto;padding:2rem 1rem}#root>main.boot>:not(h1){position:static;width:auto;height:auto;clip:auto;white-space:normal}</style></noscript>
+  <style>#root>main.boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f7f5;color:#294d3c;text-align:center;font-family:system-ui,sans-serif}#root>main.boot>:not(.boot-logo):not(.boot-name){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#root>main.boot .boot-logo{display:block;width:min(28vw,110px);height:auto;animation:boot-pulse 1.6s ease-in-out infinite}#root>main.boot .boot-name{margin:1rem 0 0;font-family:Georgia,serif;font-size:1.15rem;font-weight:600;letter-spacing:.02em;animation:boot-pulse 1.6s ease-in-out infinite}@keyframes boot-pulse{0%,100%{opacity:1}50%{opacity:.35}}@media (prefers-reduced-motion:reduce){#root>main.boot .boot-logo,#root>main.boot .boot-name{animation:none}}</style>
+    <noscript><style>#root>main.boot{position:static;display:block;background:#fff;color:#1c1917;text-align:left;max-width:40rem;margin:0 auto;padding:2rem 1rem}#root>main.boot>:not(.boot-logo):not(.boot-name){position:static;width:auto;height:auto;clip:auto;white-space:normal}#root>main.boot>.boot-logo,#root>main.boot>.boot-name{display:none;animation:none}</style></noscript>
   </head>
   <body>
     <div id="root">
       <!-- Conteúdo mínimo para motores de busca / sem JavaScript. O React substitui-o ao carregar. -->
       <main class="boot">
+        <img class="boot-logo" src="/images/logo.svg" alt="" width="200" height="200" />
+        <p class="boot-name" aria-hidden="true">Horizonte Santa Rosa</p>
         <h1>Horizonte Santa Rosa, maison d’hôtes sur l’île de Príncipe</h1>
         <p>Un séjour simple, paisible et proche de la nature. Petit-déjeuner maison, Wi-Fi, eau chaude et service de transfert.</p>
         <h2>Chambres et tarifs (par nuit)</h2>

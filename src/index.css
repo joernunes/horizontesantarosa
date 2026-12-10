@@ -1,6 +1,60 @@
 @import "tailwindcss";
 
+/* Identidade: Forest #294D3C · White #FFF · Off-White #F5F7F5 · Charcoal #252B26 · Sage #7B887F · Grey-Green #E8ECE9.
+   As cores emerald/stone são remapeadas para esta paleta, para que todo o site a herde. */
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', Georgia, serif;
+
+  --color-forest: #294D3C;
+
+  --color-emerald-50: #F1F5F2;
+  --color-emerald-100: #E1EAE4;
+  --color-emerald-200: #C3D5CA;
+  --color-emerald-300: #9DB8A8;
+  --color-emerald-400: #7FA392;
+  --color-emerald-500: #4A7561;
+  --color-emerald-600: #3A6150;
+  --color-emerald-700: #335746;
+  --color-emerald-800: #294D3C;
+  --color-emerald-900: #213F31;
+  --color-emerald-950: #162A21;
+
+  --color-stone-50: #F5F7F5;
+  --color-stone-100: #EEF1EF;
+  --color-stone-200: #E8ECE9;
+  --color-stone-300: #D3DAD5;
+  --color-stone-400: #A3AEA6;
+  --color-stone-500: #7B887F;
+  --color-stone-600: #5E6B62;
+  --color-stone-700: #444D47;
+  --color-stone-800: #333A35;
+  --color-stone-900: #252B26;
+  --color-stone-950: #181C19;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }
+  h2 { line-height: 1.1; }
+  h1, h2, h3, .font-serif { font-variant-numeric: lining-nums; }
+  html { scroll-behavior: smooth; }
+}
+
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Essonnes Display Italic (licença comercial): colocar o ficheiro em public/fonts/EssonnesDisplay-Italic.woff2 */
+@font-face {
+  font-family: "Essonnes Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Essonnes Display Italic"), local("EssonnesDisplay-Italic"),
+       url("/fonts/EssonnesDisplay-Italic.woff2") format("woff2");
+}
+.font-hero {
+  font-family: "Essonnes Display", "Cormorant Garamond Variable", Georgia, serif;
+  font-style: italic;
 }

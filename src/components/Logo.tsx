@@ -32,6 +32,15 @@ export default function Logo({
     xl: 'text-2xl',
   };
 
+  // Cormorant tem altura de x menor: um passo acima para igualar o peso visual.
+  const serifSizes = {
+    xs: 'text-sm',
+    sm: 'text-base',
+    md: 'text-xl',
+    lg: 'text-2xl',
+    xl: 'text-3xl',
+  };
+
   const subTextSizes = {
     xs: 'text-[8px] tracking-wider',
     sm: 'text-[9px] tracking-widest',
@@ -57,17 +66,17 @@ export default function Logo({
     return (
       <div className={`inline-flex items-center ${className}`}>
         <img
-          src="/images/logo.jpg"
+          src="/images/logo.svg"
           alt="Horizonte Santa Rosa Logo"
           referrerPolicy="no-referrer"
           className={`${emblemSizes[size]} object-contain rounded-full shadow-sm`}
         />
         {showText && (
           <div className="ml-2.5 flex flex-col leading-none">
-            <span className={`font-extrabold tracking-tight ${titleColor} ${textSizes[size]}`}>
+            <span className={`font-serif font-semibold tracking-normal ${titleColor} ${serifSizes[size]}`}>
               Horizonte
             </span>
-            <span className={`font-sans font-bold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
+            <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
               SANTA ROSA
             </span>
           </div>
@@ -174,10 +183,10 @@ export default function Logo({
         {EmblemSvg}
         {showText && (
           <div className="mt-3 flex flex-col items-center leading-tight">
-            <span className={`font-extrabold tracking-tight ${titleColor} ${textSizes[size]}`}>
+            <span className={`font-serif font-semibold tracking-normal ${titleColor} ${serifSizes[size]}`}>
               Horizonte
             </span>
-            <span className={`font-sans font-bold uppercase ${subColor} ${subTextSizes[size]} mt-1`}>
+            <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-1`}>
               SANTA ROSA
             </span>
           </div>
@@ -195,7 +204,7 @@ export default function Logo({
           <span className={`font-extrabold tracking-tight ${titleColor} ${textSizes[size]}`}>
             Horizonte
           </span>
-          <span className={`font-sans font-bold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
+          <span className={`font-sans font-semibold uppercase ${subColor} ${subTextSizes[size]} mt-0.5`}>
             SANTA ROSA
           </span>
         </div>

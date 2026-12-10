@@ -1,81 +1,49 @@
-import { motion } from 'motion/react';
+import type { MouseEvent } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
+/** 01 — The Welcome: fotografia a toda a janela, título serifado itálico centrado, "Começar a explorar" com seta animada. */
 export default function Hero() {
-  const { t } = useLanguage();
+  const { tr } = useLanguage();
+  const explore = (e: MouseEvent<HTMLButtonElement>) => {
+    const next = e.currentTarget.closest('header')?.nextElementSibling;
+    next?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <div className="relative h-screen min-h-[640px] w-full flex items-center justify-center overflow-hidden">
-      <div
-        className="absolute inset-0 z-0 scale-105 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-        style={{ backgroundImage: 'url("/images/hero.jpeg")' }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-900/40 to-stone-950/80" />
+    <header className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-forest">
+      <img
+        src="/images/hero.jpeg"
+        alt={tr('Vista panorâmica sobre a vegetação e a baía na ilha do Príncipe', 'Panoramic view over the vegetation and bay on Príncipe Island', 'Vue panoramique sur la végétation et la baie de l’île de Príncipe')}
+        className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
+        fetchPriority="high"
+      />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pb-28 pt-32 text-center md:pb-32">
+        <h1 className="font-hero text-[2.9rem] font-normal leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          {tr('Um acolhimento caloroso', 'A warm welcome', 'Un accueil chaleureux')}
+          <br />
+          {tr('espera-o no Príncipe', 'awaits in Príncipe', 'vous attend à Príncipe')}
+        </h1>
+        <p className="mt-7 max-w-[38rem] text-base leading-relaxed text-white md:mt-9 md:text-xl md:leading-relaxed">
+          {tr(
+            'Descubra a ilha e sinta-se em casa. Uma casa de hóspedes rodeada de vegetação, em Santa Rosa, para explorar o Príncipe ao seu ritmo.',
+            'Discover the island and feel at home. A guest house surrounded by vegetation, in Santa Rosa, from which to explore Príncipe at your own pace.',
+            'Découvrez l’île et sentez-vous chez vous. Une maison d’hôtes entourée de végétation, à Santa Rosa, pour explorer Príncipe à votre rythme.',
+          )}
+        </p>
       </div>
 
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center pt-16 sm:pt-0">
-        {/* Brand Crest Emblem */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-4 p-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/25 shadow-2xl"
-        >
-          <img
-            src="/images/logo.jpg"
-            alt="Horizonte Santa Rosa"
-            referrerPolicy="no-referrer"
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-contain bg-white p-1 shadow-inner"
-          />
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-stone-200 text-xs sm:text-sm md:text-base tracking-[0.2em] uppercase mb-4 font-medium"
-        >
-          {t('hero.badge')}
-        </motion.h1>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6"
-        >
-          {t('hero.title1')}{' '}<br />{t('hero.title2')}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-base sm:text-lg md:text-xl text-stone-100 max-w-2xl font-light mb-10 leading-relaxed"
-        >
-          {t('hero.subtitle')}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-        >
-          <a
-            href="#reservar"
-            className="px-8 py-4 bg-emerald-800 hover:bg-emerald-700 text-white rounded-full font-semibold transition-all text-center shadow-lg"
-          >
-            {t('hero.ctaBook')}
-          </a>
-          <a
-            href="#servicos"
-            className="px-8 py-4 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white rounded-full font-semibold transition-all text-center border border-white/30"
-          >
-            {t('hero.ctaServices')}
-          </a>
-        </motion.div>
-      </div>
-    </div>
+      {/* Começar a explorar: texto e seta com movimento discreto */}
+      <button type="button" onClick={explore} aria-label={tr('Começar a explorar', 'Start exploring', 'Commencer à explorer')}
+        className="absolute inset-x-0 bottom-8 mx-auto flex w-fit flex-col items-center gap-2 text-white md:bottom-10">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">
+          {tr('Começar a explorar', 'Start exploring', 'Commencer à explorer')}
+        </span>
+        <ArrowDown className="h-5 w-5 motion-safe:animate-[hero-bob_2.2s_ease-in-out_infinite]" />
+      </button>
+    </header>
   );
 }

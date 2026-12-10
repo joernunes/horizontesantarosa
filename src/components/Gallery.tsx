@@ -80,7 +80,7 @@ export default function Gallery() {
                   key={item.src}
                   type="button"
                   onClick={() => setSelectedImage(item)}
-                  className="text-left rounded-xl overflow-hidden bg-stone-100 shadow-sm group relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-800 min-h-[260px]"
+                  className="text-left overflow-hidden bg-stone-100 group relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-800 min-h-[260px]"
                 >
                   <img
                     src={item.src}
@@ -89,11 +89,11 @@ export default function Gallery() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity p-3 rounded-full bg-white/90 text-stone-900 shadow-lg">
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity p-3 bg-white/90 text-stone-900">
                       <ZoomIn className="w-5 h-5" />
                     </div>
                   </div>
-                  <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-stone-900/80 text-white backdrop-blur-sm shadow">
+                  <span className="absolute bottom-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-900/80 text-white backdrop-blur-sm shadow">
                     {item.tag}
                   </span>
                 </button>
@@ -103,10 +103,10 @@ export default function Gallery() {
             return (
               <div
                 key={`${item.title}-${index}`}
-                className="rounded-xl border-2 border-dashed border-stone-200 bg-stone-50/70 p-6 sm:p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden group hover:border-emerald-700/50 hover:bg-stone-50 transition-all duration-300"
+                className="border-2 border-dashed border-stone-200 bg-stone-50/70 p-6 sm:p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden group hover:border-emerald-700/50 hover:bg-stone-50 transition-all duration-300"
               >
                 <div className="flex items-start justify-between">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-stone-200 text-stone-700">
+                  <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-stone-200 text-stone-700">
                     {item.tag}
                   </span>
                   <Camera className="w-4 h-4 text-stone-400 group-hover:text-emerald-700 transition-colors" />
@@ -139,19 +139,19 @@ export default function Gallery() {
         >
           <button
             onClick={() => setSelectedImage(null)}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="absolute top-5 right-5 p-2 bg-white/10 hover:bg-white/20 text-white transition-colors"
             aria-label={tr('Fechar visualizador', 'Close image viewer', 'Fermer la visionneuse')}
           >
             <X className="w-6 h-6" />
           </button>
           <div
-            className="max-w-4xl max-h-[85vh] overflow-hidden rounded-xl flex flex-col items-center"
+            className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col items-center"
             onClick={(event) => event.stopPropagation()}
           >
             <img
               src={selectedImage.src}
               alt={selectedImage.alt}
-              className="max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl"
+              className="max-h-[75vh] w-auto object-contain"
             />
             <p className="mt-4 text-sm sm:text-base text-stone-200 text-center font-light px-4">
               {selectedImage.alt}
