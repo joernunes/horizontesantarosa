@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ROOMS, type RoomId } from '../config';
-import { pagePath } from '../lib/pages';
+import { pagePath, homePath } from '../lib/pages';
 import RoomCarousel from './RoomCarousel';
 import Eyebrow from './Eyebrow';
 
@@ -38,7 +38,7 @@ export default function AccommodationPage() {
       {/* Sub-navegação */}
       <div className="border-b border-stone-200 bg-stone-50 pt-[4.5rem] md:pt-20">
         <ul className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm xl:justify-center md:gap-8" aria-label={t('nav.accommodation')}>
-          <li className="font-semibold text-stone-900">{tr('Horizonte', 'Horizonte', 'Horizonte')} ›</li>
+          <li className="font-semibold text-stone-900"><a href={homePath(lang)} className="hover:text-forest hover:underline hover:underline-offset-4">{tr('Horizonte', 'Horizonte', 'Horizonte')}</a> ›</li>
           {ids.map((id) => (
             <li key={id}>
               <a href={`#${id}`} className="text-stone-600 hover:text-forest hover:underline hover:underline-offset-4">{ROOMS[id].name[lang]}</a>
