@@ -70,9 +70,9 @@ export default function Gallery() {
               >
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/25">
-                  <ZoomIn className="h-6 w-6 text-white opacity-0 drop-shadow transition-opacity group-hover:opacity-100" />
+                  <ZoomIn className="h-4 w-4 text-white opacity-0 drop-shadow transition-opacity group-hover:opacity-100" />
                 </span>
-                <span className="absolute bottom-2 left-2 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-800 sm:bottom-3 sm:left-3">
+                <span className="absolute bottom-1.5 left-1.5 bg-white/90 px-1.5 py-0.5 text-[8px] font-semibold uppercase leading-none tracking-[0.12em] text-stone-800 sm:bottom-2 sm:left-2 sm:px-2 sm:py-1 sm:text-[9px]">
                   {photo.tag}
                 </span>
               </button>
