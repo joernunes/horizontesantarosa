@@ -26,7 +26,7 @@ export default function Experience() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:order-2 lg:col-span-5">
           <img
-            src="/images/guest-house-facade.jpg"
+            src="/images/casa.jpg"
             alt={tr('Fachada e alpendre da casa de hóspedes', 'Guest house facade and front porch', 'Façade et porche de la maison d’hôtes')}
             loading="lazy"
             className="aspect-[4/5] w-full object-cover"

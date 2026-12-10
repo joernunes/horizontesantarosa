@@ -25,14 +25,14 @@ export default function Property() {
 
         <div className="-mx-5 mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-12 md:gap-6 md:overflow-visible md:px-0">
           <img
-            src="/images/guest-house-exterior.jpg"
-            alt={tr('A casa de hóspedes rodeada por árvores e vegetação', 'The guest house surrounded by trees and vegetation', 'La maison d’hôtes entourée d’arbres et de végétation')}
+            src="/images/casa.jpg"
+            alt={tr('Fachada e varanda do bangaló, com portadas e porta verdes', 'Bungalow facade and porch, with green shutters and door', 'Façade et véranda du bungalow, avec volets et porte verts')}
             loading="lazy"
             className="aspect-[4/5] w-[82%] shrink-0 snap-center object-cover md:aspect-[4/3] md:w-full md:col-span-8 md:row-span-2 md:h-full"
           />
           <img
-            src="/images/guest-house-facade.jpg"
-            alt={tr('Fachada e alpendre da casa de hóspedes', 'Guest house facade and front porch', 'Façade et porche de la maison d’hôtes')}
+            src="/images/praia.jpg"
+            alt={tr('Praia de areia clara e água turquesa vista do alto, na ilha do Príncipe', 'Pale sand beach and turquoise water seen from above, on Príncipe Island', 'Plage de sable clair et eau turquoise vue d’en haut, sur l’île de Príncipe')}
             loading="lazy"
             className="aspect-[4/5] w-[82%] shrink-0 snap-center object-cover md:aspect-[4/3] md:w-full md:col-span-4"
           />

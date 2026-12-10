@@ -11,8 +11,8 @@ export default function About() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-7">
           <img
-            src="/images/guest-house-exterior.jpg"
-            alt={t('about.photoExteriorDesc')}
+            src="/images/casa.jpg"
+            alt={tr('Fachada e varanda do bangaló, com portadas e porta verdes', 'Bungalow facade and porch, with green shutters and door', 'Façade et véranda du bungalow, avec volets et porte verts')}
             loading="lazy"
             className="aspect-square w-full object-cover"
           />

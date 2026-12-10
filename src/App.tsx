@@ -15,7 +15,7 @@ import LocationSection from './components/LocationSection';
 import FAQSection from './components/FAQSection';
 import Experience from './components/Experience';
 import Discover from './components/Discover';
-import Property from './components/Property';
+// import Property from './components/Property'; // oculta por agora
 import Arrival from './components/Arrival';
 import FinalCta from './components/FinalCta';
 import AboutPage from './components/AboutPage';
@@ -41,7 +41,7 @@ export default function App() {
           page === 'plan' ? <div className="pt-16 md:pt-20"><BookingSection /><Arrival /><LocationSection /><FAQSection /><HelpSection /></div> : <>
           <Hero />
           <About />
-          <Property />
+          {/* Secção "A Propriedade" ocultada por agora: <Property /> */}
           <Accommodation />
           <Experience />
           <Discover />

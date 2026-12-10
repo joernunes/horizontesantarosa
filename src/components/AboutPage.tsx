@@ -9,7 +9,7 @@ export default function AboutPage() {
     <>
       <header className="relative flex min-h-[55svh] items-end overflow-hidden bg-forest">
         <img
-          src="/images/guest-house-facade.jpg"
+          src="/images/casa.jpg"
           alt={t('about.photoFacadeDesc')}
           className="absolute inset-0 h-full w-full object-cover"
         />
