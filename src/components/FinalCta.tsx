@@ -7,10 +7,10 @@ export default function FinalCta() {
   const { tr, lang } = useLanguage();
 
   return (
-    <section className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden bg-forest text-center text-white">
+    <section className="relative isolate flex min-h-[40svh] items-center justify-center overflow-hidden bg-forest text-center text-white">
       <img src="/images/guest-house-exterior.jpg" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-black/50" />
-      <div className="px-5 py-24">
+      <div className="px-5 py-16 md:py-20">
         <h2 className="text-5xl md:text-7xl">{tr('A sua estadia no Príncipe começa aqui.', 'Your Stay in Príncipe Starts Here.', 'Votre séjour à Príncipe commence ici.')}</h2>
         <p className="mx-auto mt-5 max-w-xl font-light text-white/90 md:text-lg">
           {tr('Venha descobrir a ilha. Teremos todo o gosto em recebê-lo.', 'Come discover the island. We would be happy to welcome you.', 'Venez découvrir l’île. Nous serions heureux de vous accueillir.')}
