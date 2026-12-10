@@ -94,11 +94,11 @@ export default function Gallery() {
           </button>
           {photos.length > 1 && (
             <>
-              <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/10 p-3 text-white transition-colors hover:bg-white/20 sm:left-5" aria-label={tr('Fotografia anterior', 'Previous photo', 'Photo précédente')}>
-                <ChevronLeft className="h-6 w-6" />
+              <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:left-5" aria-label={tr('Fotografia anterior', 'Previous photo', 'Photo précédente')}>
+                <ChevronLeft className="h-5 w-5" />
               </button>
-              <button onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/10 p-3 text-white transition-colors hover:bg-white/20 sm:right-5" aria-label={tr('Fotografia seguinte', 'Next photo', 'Photo suivante')}>
-                <ChevronRight className="h-6 w-6" />
+              <button onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/10 p-2 text-white transition-colors hover:bg-white/20 sm:right-5" aria-label={tr('Fotografia seguinte', 'Next photo', 'Photo suivante')}>
+                <ChevronRight className="h-5 w-5" />
               </button>
             </>
           )}
