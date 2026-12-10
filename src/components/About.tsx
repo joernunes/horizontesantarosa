@@ -14,7 +14,7 @@ export default function About() {
             src="/images/guest-house-exterior.jpg"
             alt={t('about.photoExteriorDesc')}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
+            className="aspect-square w-full object-cover"
           />
         </div>
         <div className="lg:col-span-5">
