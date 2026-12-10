@@ -32,12 +32,6 @@ export default function Gallery() {
     },
     {
       type: 'photo',
-      src: '/images/bangalo-noite.jpg',
-      alt: tr('Fachada do bangaló à noite, com portadas verdes e varanda em madeira', 'Bungalow facade at night, with green shutters and a wooden porch', 'Façade du bungalow la nuit, avec volets verts et véranda en bois'),
-      tag: tr('Casa de Hóspedes', 'Guest House', 'Maison d’hôtes'),
-    },
-    {
-      type: 'photo',
       src: '/images/praia.jpg',
       alt: tr('Praia de areia clara com água turquesa vista do alto, ilha do Príncipe', 'Pale sand beach with turquoise water seen from above, Príncipe Island', 'Plage de sable clair et eau turquoise vue d’en haut, île de Príncipe'),
       tag: tr('Ilha do Príncipe', 'Príncipe Island', 'Île de Príncipe'),

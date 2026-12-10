@@ -13,8 +13,8 @@ export default function Hero() {
   return (
     <header className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-forest">
       <img
-        src="/images/hero.jpeg"
-        alt={tr('Vista panorâmica sobre a vegetação e a baía na ilha do Príncipe', 'Panoramic view over the vegetation and bay on Príncipe Island', 'Vue panoramique sur la végétation et la baie de l’île de Príncipe')}
+        src="/images/hero.jpg"
+        alt={tr('Praia de areia clara e água turquesa vista do alto, rodeada de palmeiras, na ilha do Príncipe', 'Pale sand beach and turquoise water seen from above, surrounded by palm trees, on Príncipe Island', 'Plage de sable clair et eau turquoise vue d’en haut, entourée de palmiers, sur l’île de Príncipe')}
         className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
         fetchPriority="high"
       />
