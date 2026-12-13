@@ -45,6 +45,7 @@ export default function App() {
           <Accommodation />
           <Experience />
           <Discover />
+          <Gallery />
           <FinalCta />
           </>}
         </main>

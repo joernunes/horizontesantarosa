@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,10 +10,13 @@ interface Photo {
   tag: string;
 }
 
+const INITIAL = 7; // fotografias visíveis antes de "Ver mais"
+
 /** Galeria: mosaico que respeita a proporção de cada fotografia (2 colunas no telemóvel, 3 no ecrã grande) e visualizador com setas. */
 export default function Gallery() {
   const { t, tr } = useLanguage();
   const [open, setOpen] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const photos: Photo[] = [
     {
@@ -29,6 +33,71 @@ export default function Gallery() {
       src: '/images/ave.jpg',
       alt: tr('Ave de peito azul e bico vermelho num ramo, entre a vegetação', 'Blue-breasted bird with a red beak on a branch among the vegetation', 'Oiseau à poitrine bleue et au bec rouge sur une branche, dans la végétation'),
       tag: tr('Natureza', 'Nature', 'Nature'),
+    },
+    {
+      src: '/images/exterior-noite-1.jpg',
+      alt: tr('Casa de madeira com portadas verdes, iluminada à noite entre a vegetação', 'Wooden house with green shutters lit up at night among the vegetation', 'Maison en bois aux volets verts, éclairée la nuit au milieu de la végétation'),
+      tag: tr('Exterior', 'Outdoors', 'Extérieur'),
+    },
+    {
+      src: '/images/quarto-cama-1.jpg',
+      alt: tr('Cama de casal com almofadas estampadas junto a uma janela de portadas verdes', 'Double bed with patterned cushions beside a green-shuttered window', 'Lit double avec coussins à motifs près d’une fenêtre à volets verts'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/quarto-colcha-azul.jpg',
+      alt: tr('Cama de casal com colcha azul estampada e cabeceira de madeira', 'Double bed with a blue patterned bedspread and wooden headboard', 'Lit double avec couvre-lit bleu à motifs et tête de lit en bois'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/exterior-jardim.jpg',
+      alt: tr('Entrada da casa vista do jardim, com portadas verdes e plantas', 'House entrance seen from the garden, with green shutters and plants', 'Entrée de la maison vue du jardin, avec volets verts et plantes'),
+      tag: tr('Exterior', 'Outdoors', 'Extérieur'),
+    },
+    {
+      src: '/images/quarto-janelas.jpg',
+      alt: tr('Quarto luminoso com porta e janelas de portadas verdes', 'Bright room with a door and green-shuttered windows', 'Chambre lumineuse avec porte et fenêtres à volets verts'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/casa-de-banho-1.jpg',
+      alt: tr('Casa de banho com lavatório sobre bancada de madeira', 'Bathroom with a basin on a wooden shelf', 'Salle de bain avec vasque sur une tablette en bois'),
+      tag: tr('Casa de banho', 'Bathroom', 'Salle de bain'),
+    },
+    {
+      src: '/images/quarto-cama-2.jpg',
+      alt: tr('Quarto com cama de casal e cabeceira de madeira', 'Room with a double bed and wooden headboard', 'Chambre avec lit double et tête de lit en bois'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/exterior-varanda-noite.jpg',
+      alt: tr('Varanda de madeira com cadeiras, iluminada ao fim do dia', 'Wooden porch with seating, lit up in the evening', 'Véranda en bois avec sièges, éclairée en soirée'),
+      tag: tr('Exterior', 'Outdoors', 'Extérieur'),
+    },
+    {
+      src: '/images/quarto-candeeiro.jpg',
+      alt: tr('Quarto com candeeiro de parede e teto de madeira', 'Room with a wall light and wooden ceiling', 'Chambre avec applique murale et plafond en bois'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/quarto-cama-3.jpg',
+      alt: tr('Cama de casal com cabeceira de madeira e janela com portadas', 'Double bed with wooden headboard and shuttered window', 'Lit double avec tête de lit en bois et fenêtre à volets'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/casa-de-banho-2.jpg',
+      alt: tr('Casa de banho com lavatório de bancada e toalheiro', 'Bathroom with a countertop basin and towel rail', 'Salle de bain avec vasque et porte-serviettes'),
+      tag: tr('Casa de banho', 'Bathroom', 'Salle de bain'),
+    },
+    {
+      src: '/images/quarto-porta-aberta.jpg',
+      alt: tr('Quarto com a porta aberta para o jardim', 'Room with the door open to the garden', 'Chambre dont la porte s’ouvre sur le jardin'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
+    },
+    {
+      src: '/images/quarto-ventoinha.jpg',
+      alt: tr('Quarto espaçoso com ventoinha de parede', 'Spacious room with a wall fan', 'Chambre spacieuse avec ventilateur mural'),
+      tag: tr('Quarto', 'Room', 'Chambre'),
     },
   ];
 
@@ -55,13 +124,19 @@ export default function Gallery() {
     <section id="galeria" className="border-t border-stone-200 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow>{t('gallery.badge')}</Eyebrow>
+          <div className="flex justify-center"><Eyebrow>{t('gallery.badge')}</Eyebrow></div>
           <h2 className="mt-5 text-4xl text-stone-900 md:text-6xl">{t('gallery.title')}</h2>
         </div>
 
         <ul className="mt-12 columns-2 gap-3 sm:gap-4 md:mt-16 md:columns-3 md:gap-5">
-          {photos.map((photo, i) => (
-            <li key={photo.src} className="mb-3 break-inside-avoid sm:mb-4 md:mb-5">
+          {photos.slice(0, showAll ? photos.length : INITIAL).map((photo, i) => (
+            <motion.li
+              key={photo.src}
+              initial={i >= INITIAL ? { opacity: 0, y: 28 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: i >= INITIAL ? (i - INITIAL) * 0.08 : 0, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-3 break-inside-avoid sm:mb-4 md:mb-5"
+            >
               <button
                 type="button"
                 onClick={() => setOpen(i)}
@@ -76,9 +151,23 @@ export default function Gallery() {
                   {photo.tag}
                 </span>
               </button>
-            </li>
+            </motion.li>
           ))}
         </ul>
+
+        <AnimatePresence>
+        {!showAll && photos.length > INITIAL && (
+          <motion.div exit={{ opacity: 0, height: 0, marginTop: 0 }} transition={{ duration: 0.4 }} className="mt-10 flex justify-center overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="border border-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-forest hover:text-white"
+            >
+              {tr('Ver mais', 'See more', 'Voir plus')}
+            </button>
+          </motion.div>
+        )}
+        </AnimatePresence>
       </div>
 
       {current && (
