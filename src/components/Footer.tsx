@@ -49,6 +49,12 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 shrink-0 text-emerald-500" />
+                <a href="tel:+2399907230" className="hover:text-white transition-colors">
+                  +239 9907230
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 shrink-0 text-emerald-500" />
                 <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
                   {EMAIL}

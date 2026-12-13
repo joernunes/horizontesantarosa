@@ -45,7 +45,7 @@ export default function Gallery() {
       tag: tr('Quarto', 'Room', 'Chambre'),
     },
     {
-      src: '/images/quarto-colcha-azul.jpg',
+      src: '/images/quarto-standard.jpg',
       alt: tr('Cama de casal com colcha azul estampada e cabeceira de madeira', 'Double bed with a blue patterned bedspread and wooden headboard', 'Lit double avec couvre-lit bleu à motifs et tête de lit en bois'),
       tag: tr('Quarto', 'Room', 'Chambre'),
     },
@@ -80,7 +80,7 @@ export default function Gallery() {
       tag: tr('Quarto', 'Room', 'Chambre'),
     },
     {
-      src: '/images/quarto-cama-3.jpg',
+      src: '/images/quarto-superior.jpg',
       alt: tr('Cama de casal com cabeceira de madeira e janela com portadas', 'Double bed with wooden headboard and shuttered window', 'Lit double avec tête de lit en bois et fenêtre à volets'),
       tag: tr('Quarto', 'Room', 'Chambre'),
     },

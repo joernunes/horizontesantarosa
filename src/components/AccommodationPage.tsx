@@ -21,6 +21,19 @@ export default function AccommodationPage() {
 
   const { lang, t, tr } = useLanguage();
   const ids = Object.keys(ROOMS) as RoomId[];
+
+  // Fotografias por tipo de quarto (as variantes "+ Transfer" e "+ Assistência Médica" usam as do quarto base). A primeira é a principal.
+  const standardPhotos = [
+    { src: '/images/quarto-standard.jpg', alt: tr('Cama de casal com colcha azul estampada e cabeceira de madeira', 'Double bed with a blue patterned bedspread and wooden headboard', 'Lit double avec couvre-lit bleu à motifs et tête de lit en bois') },
+  ];
+  const superiorPhotos = [
+    { src: '/images/quarto-superior.jpg', alt: tr('Cama de casal com cabeceira de madeira e almofadas estampadas', 'Double bed with wooden headboard and patterned cushions', 'Lit double avec tête de lit en bois et coussins à motifs') },
+    { src: '/images/quarto-cama-1.jpg', alt: tr('Cama de casal com almofadas estampadas junto a uma janela de portadas verdes', 'Double bed with patterned cushions beside a green-shuttered window', 'Lit double avec coussins à motifs près d’une fenêtre à volets verts') },
+    { src: '/images/quarto-cama-2.jpg', alt: tr('Quarto com cama de casal e cabeceira de madeira', 'Room with a double bed and wooden headboard', 'Chambre avec lit double et tête de lit en bois') },
+    { src: '/images/quarto-candeeiro.jpg', alt: tr('Quarto com candeeiro de parede e teto de madeira', 'Room with a wall light and wooden ceiling', 'Chambre avec applique murale et plafond en bois') },
+    { src: '/images/quarto-porta-aberta.jpg', alt: tr('Quarto com a porta aberta para o jardim', 'Room with the door open to the garden', 'Chambre dont la porte s’ouvre sur le jardin') },
+  ];
+  const roomPhotos: Record<RoomId, typeof standardPhotos> = { standard: standardPhotos, transfer: standardPhotos, large: superiorPhotos, premium: superiorPhotos };
   const prices = ids.map((i) => ROOMS[i].price);
   const caps = ids.map((i) => ROOMS[i].capacity);
 
@@ -72,7 +85,7 @@ export default function AccommodationPage() {
           return (
             <article key={id} id={id} className="mx-auto grid max-w-7xl scroll-mt-32 grid-cols-[minmax(0,1fr)] items-center gap-8 px-5 py-14 sm:px-8 md:grid-cols-2 md:gap-12 md:py-20 lg:gap-16">
               <div className={i % 2 ? 'md:order-2' : ''}>
-                <RoomCarousel />
+                <RoomCarousel photos={roomPhotos[id]} />
               </div>
               <div>
                 <h2 className="text-3xl text-stone-900 md:text-5xl">{room.name[lang]}</h2>
