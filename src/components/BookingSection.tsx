@@ -1,4 +1,4 @@
-import { useState, useId, type FormEvent } from 'react';
+import { useState, useId, useEffect, useRef, type FormEvent } from 'react';
 import { MessageCircle, Mail, ArrowRight, Copy, Check, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { pagePath } from '../lib/pages';
@@ -31,6 +31,17 @@ const initialRoom = (): RoomId => {
 export default function BookingSection() {
   const { lang, tr } = useLanguage();
   const [step, setStep] = useState<Step>('stay');
+  const cardRef = useRef<HTMLDivElement>(null);
+  const firstStep = useRef(true);
+
+  // Ao mudar de passo, mantém o ecrã na área do formulário (o conteúdo muda de altura e a página saltava).
+  useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; return; }
+    const el = step === 'sent' ? document.getElementById('reservar') : cardRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 80 || top > window.innerHeight * 0.5) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [step]);
   const [channel, setChannel] = useState<Channel>('whatsapp');
   const [agreed, setAgreed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -235,7 +246,7 @@ export default function BookingSection() {
               <div className={`${summaryOpen ? 'mt-3 block' : 'hidden'} lg:sticky lg:top-24 lg:mt-0 lg:block`}><Summary /></div>
             </div>
 
-            <div className="border border-stone-200 bg-white p-6 sm:p-10 lg:order-1 lg:col-span-3">
+            <div ref={cardRef} className="scroll-mt-24 border border-stone-200 bg-white p-6 sm:p-10 lg:order-1 lg:col-span-3">
               <p className="mb-8 border-b border-stone-200 pb-5 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
                 {tr('Passo', 'Step', 'Étape')} {stepTitle[step][1]} {tr('de', 'of', 'sur')} 3 · <span className="text-stone-900">{stepTitle[step][0]}</span>
               </p>

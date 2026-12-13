@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -29,6 +30,15 @@ import Footer from './components/Footer';
 
 export default function App() {
   const page = currentPage();
+
+  // A página é desenhada por JS: o scroll nativo para #secção falha ao chegar de outra página. Fazemos aqui.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    const timers = [window.setTimeout(go, 150), window.setTimeout(go, 700)]; // 2.ª tentativa: imagens/fontes mudam a altura
+    return () => timers.forEach(window.clearTimeout);
+  }, []);
   return (
     <LanguageProvider>
       <div className="font-sans antialiased text-stone-900 bg-stone-50 selection:bg-emerald-800 selection:text-white relative">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { X, ArrowRight } from 'lucide-react';
@@ -38,6 +38,17 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     transition: { duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.2 + i * 0.07, ease },
   });
 
+  // Ligação para uma secção da página atual: fecha o menu e só depois faz scroll até à secção
+  // (com o menu aberto o body está bloqueado e o scroll nativo para a âncora falha).
+  const go = (href: string) => (e: MouseEvent) => {
+    const [path, hash] = href.split('#');
+    if (!hash || path !== window.location.pathname) { onClose(); return; }
+    e.preventDefault();
+    onClose();
+    window.history.replaceState(null, '', href);
+    window.setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  };
+
   const main = [
     { name: tr('A Casa', 'The Guest House', 'La maison'), href: pagePath('about', lang) },
     { name: tr('Alojamento', 'Accommodation', 'Hébergement'), href: pagePath('accommodation', lang) },
@@ -72,7 +83,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
       </motion.div>
 
       <div className="flex flex-1 flex-col px-5 pb-8 pt-6">
-        <motion.a {...rise(0)} href={`${pagePath('plan', lang)}#reservar`} onClick={onClose}
+        <motion.a {...rise(0)} href={`${pagePath('plan', lang)}#reservar`} onClick={go(`${pagePath('plan', lang)}#reservar`)}
           className="block bg-forest px-4 py-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-emerald-900">
           {tr('Reservar agora', 'Book now', 'Réserver maintenant')}
         </motion.a>
@@ -93,7 +104,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
         <motion.ul {...rise(5)} className="mt-8 space-y-4">
           {secondary.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={onClose} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              <a href={l.href} onClick={l.external ? onClose : go(l.href)} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-600 transition-colors hover:text-forest">
                 {l.name}
               </a>
